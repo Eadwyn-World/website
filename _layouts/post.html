@@ -1,34 +1,148 @@
 ---
-layout: default
+layout: ecosystem
 ---
+{%- comment -%}
+  The reader: one chapter summary of the novel, from _posts.
+  Research notes beside the text come from _data/chapters.yml and are optional.
+  Colours and text sizes are in assets/css/pages/reader.css.
+{%- endcomment -%}
+{%- assign words = "no,one,two,three,four,five,six,seven,eight,nine,ten,eleven,twelve" | split: "," -%}
+{%- assign chapters = site.posts | sort: "date" -%}
 
-<section class="page-hero img"{% if page.image %} style="background-image:url('{{ site.github.url }}/assets/img/{{ page.image }}')"{% endif %}>
-  <div class="fade"></div>
-  <div class="copy wrap">
-    <span class="eb eb-teal">Archives{% if page.categories.size > 0 %} · {{ page.categories | first }}{% endif %}</span>
-    <h1>{{ page.title }}</h1>
-    <p class="post-meta">From <em>The World of Eadwyn</em> by Guillaume Lauzier</p>
-    {% include tag.html kind="fiction" %}
+{%- comment -%} Place of this chapter, and word counts for the page edges. markdownify, because a post not built yet is still Markdown here. {%- endcomment -%}
+{%- assign total = 0 -%}
+{%- for post in chapters -%}
+  {%- assign count = post.content | markdownify | strip_html | number_of_words -%}
+  {%- if post.url == page.url -%}
+    {%- assign number = forloop.index -%}
+    {%- assign before = total -%}
+    {%- assign length = count -%}
+    {%- assign previous_index = forloop.index0 | minus: 1 -%}
+    {%- unless forloop.first -%}{%- assign previous_post = chapters[previous_index] -%}{%- endunless -%}
+    {%- unless forloop.last -%}{%- assign next_post = chapters[forloop.index] -%}{%- endunless -%}
+  {%- endif -%}
+  {%- assign total = total | plus: count -%}
+{%- endfor -%}
+{%- assign minutes = length | divided_by: 200.0 | ceil -%}
+{%- assign read = before | times: 4.0 | divided_by: total -%}
+
+{%- comment -%} One section per heading. A post that starts at ### is split there, and its headings become h2. {%- endcomment -%}
+{%- assign text = content -%}
+{%- unless text contains "<h2" -%}{%- assign text = text | replace: "<h3", "<h2" | replace: "</h3>", "</h2>" -%}{%- endunless -%}
+{%- assign sections = text | split: "<h2" -%}
+{%- assign notes = site.data.chapters[page.slug].notes %}
+<div class="rd" data-reader data-before="{{ before }}" data-words="{{ length }}" data-total="{{ total }}">
+  <div class="rd-bar" data-reader-bar hidden>
+    <div class="rd-bar-in">
+      <p class="rd-place"><span class="rd-wide rd-name">{{ page.title | escape }}</span> <span><span data-percent>0</span>% read</span> <span class="rd-wide" data-left>About {{ minutes }} min left</span></p>
+      <div class="rd-controls">
+        <div class="rd-group" role="group" aria-label="Text size">
+          <button type="button" data-step="-1" aria-label="Smaller text">A&minus;</button>
+          <button type="button" data-step="1" aria-label="Larger text" class="rd-larger">A+</button>
+        </div>
+        <div class="rd-group" role="group" aria-label="Page colour">
+          <button type="button" data-page="parchment" aria-pressed="true">Parchment</button>
+          <button type="button" data-page="bark" aria-pressed="false">Bark</button>
+        </div>
+      </div>
+    </div>
+    <div class="rd-progress" role="progressbar" aria-label="Chapter progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress><div></div></div>
   </div>
-</section>
+  <script>
+    // Runs before the page is drawn: shows the bar and applies the remembered text size and page colour
+    (function () {
+      document.querySelector('[data-reader-bar]').hidden = false;
+      try {
+        var saved = JSON.parse(localStorage.getItem('eadwyn-reader')) || {};
+        var reader = document.querySelector('[data-reader]');
+        if (/^[0-4]$/.test(saved.size)) reader.dataset.size = saved.size;
+        if (saved.page === 'bark') reader.dataset.page = 'bark';
+      } catch (e) { /* nothing remembered */ }
+    })();
+  </script>
 
-<article class="prose wrap">
-  {{ content }}
+  <div class="rd-wrap">
+    <div class="rd-book">
+      <div class="rd-edge rd-edge-left" aria-hidden="true" data-edge="left" style="--w:{{ read | plus: 0.4 | round: 2 }}%"></div>
+      <div class="rd-page">
+        <div class="rd-running"><span>The World of Eadwyn</span><span>Guillaume Lauzier</span></div>
+        <div class="rd-columns">
+          <nav class="rd-nav" aria-label="Chapters">
+            <ol>
+              {%- for post in chapters %}
+              {%- assign post_minutes = post.content | markdownify | strip_html | number_of_words | divided_by: 200.0 | ceil %}
+              <li><a href="{{ site.github.url }}{{ post.url }}"{% if post.url == page.url %} aria-current="page"{% endif %}><span class="rd-n">{{ forloop.index }}</span> <span class="rd-t">{{ post.title | escape }}</span> <span class="rd-min">{{ post_minutes }} min</span></a></li>
+              {%- endfor %}
+            </ol>
+            <p class="rd-more">
+              <a href="{{ site.github.url }}/literature">About the novel</a>
+              <a href="{{ site.github.url }}/archives">All chapters</a>
+              <a href="{{ site.github.url }}/the-world">The living map</a>
+            </p>
+          </nav>
 
-  {% assign posts_in_order = site.posts | sort: 'date' %}
-  <nav class="post-nav" aria-label="More from the Archives">
-    <span class="eb eb-dim">Keep reading</span>
-    {% for post in posts_in_order %}
-      {% if post.url == page.url %}
-        {% unless forloop.last %}{% assign next_post = posts_in_order[forloop.index] %}{% endunless %}
-      {% endif %}
-    {% endfor %}
-    {% if next_post %}<a href="{{ site.github.url }}{{ next_post.url }}">Next chapter: {{ next_post.title }} →</a>{% endif %}
-    <a href="{{ site.github.url }}/archives">All field notes →</a>
-    <a href="{{ site.github.url }}/the-world">Back to the living map →</a>
-  </nav>
+          <article class="rd-article">
+            <header class="rd-head">
+              <div class="rd-kind">{% include tag.html kind="fiction" %}<span>Chapter summary, as published on Eadwyn.com</span></div>
+              <h1>{{ page.title | escape }}</h1>
+              <p>Chapter {{ number }} of {{ chapters.size }}, about {{ minutes }} min to read</p>
+            </header>
 
-  {% if site.data.settings.disqus.comments %}
-    {% include disqus.html %}
-  {% endif %}
-</article>
+            <div class="rd-text" data-text>
+              {%- for part in sections %}
+              {%- assign section = part | strip %}
+              {%- if section != "" %}
+              {%- unless forloop.first %}{% assign section = part | prepend: "<h2" %}{% endunless %}
+              {%- assign section_number = forloop.index0 %}
+              {%- assign beside = "" | split: "" %}
+              {%- for note in notes %}
+                {%- if note.section == section_number %}
+                  {%- assign beside = beside | push: note %}
+                  {%- assign marked = note.quote | prepend: '<span class="rd-quoted">' | append: "</span>" %}
+                  {%- assign section = section | replace_first: note.quote, marked %}
+                {%- endif %}
+              {%- endfor %}
+              <section class="rd-section">
+                <div class="rd-prose">
+{{ section }}
+                </div>
+                {%- if beside.size > 0 %}
+                <div class="rd-notes">
+                  {%- for note in beside %}
+                  <aside class="rd-note" aria-label="Related research: {{ note.quote | escape }}">
+                    <p class="rd-note-quote">“{{ note.quote }}”</p>
+                    <p>{{ note.text }}</p>
+                    <a href="{% include href.html u=note.url %}">{{ note.link }}</a>
+                  </aside>
+                  {%- endfor %}
+                </div>
+                {%- endif %}
+              </section>
+              {%- endif %}
+              {%- endfor %}
+            </div>
+
+            <p class="rd-summary">This page is a summary, and the full text of the chapter is not published on this site.</p>
+
+            <nav class="rd-turn" aria-label="Previous and next chapter">
+              {%- if previous_post %}
+              <a href="{{ site.github.url }}{{ previous_post.url }}" rel="prev">Previous chapter <span>{{ previous_post.title | escape }}</span></a>
+              {%- endif %}
+              {%- if next_post %}
+              <a href="{{ site.github.url }}{{ next_post.url }}" rel="next">Next chapter <span>{{ next_post.title | escape }}</span></a>
+              {%- else %}
+              <a href="{{ site.github.url }}/literature#themes">You have reached the last chapter <span>Themes and ideas in the novel</span></a>
+              {%- endif %}
+            </nav>
+
+            {%- if site.data.settings.disqus.comments %}
+            {% include disqus.html %}
+            {%- endif %}
+          </article>
+        </div>
+      </div>
+      <div class="rd-edge rd-edge-right" aria-hidden="true" data-edge="right" style="--w:{{ 4.4 | minus: read | round: 2 }}%"></div>
+    </div>
+    <p class="rd-caption">The page edges show your place across all {{ words[chapters.size] | default: chapters.size }} chapters: pages read on the left, pages to come on the right.</p>
+  </div>
+</div>

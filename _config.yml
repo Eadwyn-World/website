@@ -26,3 +26,6 @@ collections:
 defaults:
   - scope: {path: "", type: research}
     values: {layout: article, ground: parchment, section: Research, style: article, script: article}
+  # The chapters of the novel open in the reader
+  - scope: {path: "", type: posts}
+    values: {ground: bark, section: Literature, style: reader, script: reader}

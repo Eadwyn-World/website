@@ -1,0 +1,52 @@
+# The "Who needs whom" table on /community. One entry per kind of contributor: a row and a column.
+#   id     short name used inside needs
+#   name   plural, as shown in the table and on the buttons
+#   needs  what this kind asks of every kind, itself included, by id
+#
+# To change a cell, edit its sentence. To add a kind, add an entry and give every entry a line for the new id.
+# The page text says "five kinds" and "the other four": change it too, in pages/community.html.
+
+- id: researchers
+  name: "Researchers"
+  needs:
+    researchers: "Someone willing to replicate the result"
+    developers: "Experiments that can be rerun"
+    biologists: "A warning when a claim goes too far"
+    data: "Recordings with their context attached"
+    writers: "The question put in plain words"
+
+- id: developers
+  name: "Developers"
+  needs:
+    researchers: "A hypothesis worth the computing time"
+    developers: "A careful review of each pull request"
+    biologists: "Labels that respect the organism"
+    data: "Consistent formats and metadata"
+    writers: "Documentation people can follow"
+
+- id: biologists
+  name: "Biologists"
+  needs:
+    researchers: "Study designs that suit small samples"
+    developers: "Tools that survive a week in the field"
+    biologists: "Specialists in other groups of species"
+    data: "Records from more places and seasons"
+    writers: "Accounts that do not overstate"
+
+- id: data
+  name: "Data contributors"
+  needs:
+    researchers: "A protocol before recording starts"
+    developers: "Software that keeps raw data at home"
+    biologists: "Help naming what was recorded"
+    data: "Shared habits of annotation"
+    writers: "Consent forms in clear language"
+
+- id: writers
+  name: "Writers"
+  needs:
+    researchers: "Sources they can cite"
+    developers: "A frank list of what runs today"
+    biologists: "Details that are true to life"
+    data: "Field notes taken first hand"
+    writers: "Editors who argue back"

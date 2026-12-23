@@ -32,6 +32,16 @@
   - {name: "Eadwyn’s journey", note: "The arc of the story. Contains spoilers", url: "/journey"}
 - name: Manifesto
   url: /manifesto
+- name: Community
+  url: /community
+  about: Researchers, engineers, ecologists and writers, working in the open. It is just beginning.
+  items:
+  - {name: Overview, note: "What exists today", url: "/community#overview"}
+  - {name: Who needs whom, note: "Five kinds of contributor", url: "/community#needs"}
+  - {name: Members and researchers, note: "How people will be listed", url: "/community#members"}
+  - {name: Discussions, note: "Questions to open", url: "/community#discussions"}
+  - {name: Events, note: "Readings, reviews, field days", url: "/community#events"}
+  - {name: Your contributor note, note: "Introduce yourself in a few lines", url: "/profile"}
 - name: Contribute
   url: /contribute
   about: Find something useful to do, and see exactly what it involves.

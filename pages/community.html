@@ -1,0 +1,396 @@
+---
+layout: ecosystem
+title: Community
+description: "How the Eadwyn community is meant to work: who needs whom, how people will be listed, questions to open and events to ask for."
+permalink: /community
+ground: ink
+section: Community
+style: community
+script: community
+
+# The table lives in _data/community_needs.yml, the directory in _data/members.yml,
+# the questions in _data/discussions.yml, event formats and dates in _data/events.yml.
+
+# Roles a person in the directory can have, in the order of the filter.
+roles:
+- {name: Member, plural: Members}
+- {name: Researcher, plural: Researchers}
+- {name: Contributor, plural: Contributors}
+
+# Prompts in the emails and issues the page opens.
+introduce: ["My field or craft:", "What I would like to work on:", "What I would need from others:"]
+discuss: ["What I think, and why:", "Evidence or reading:", "What would settle it:"]
+---
+{%- assign eco = site.data.ecosystem -%}
+{%- assign words = "no,one,two,three,four,five,six,seven,eight,nine,ten" | split: "," -%}
+{%- assign kinds = site.data.community_needs -%}
+{%- assign events = site.data.events -%}
+{%- assign event_count = events.scheduled | size -%}
+
+{%- comment %} Real people if there are any. Otherwise the samples, if samples are shown. {% endcomment -%}
+{%- assign people = site.data.members | where_exp: "m", "m.provenance != 'sample'" -%}
+{%- assign listed = people | size -%}
+{%- if listed == 0 and eco.show_samples -%}{%- assign people = site.data.members | where: "provenance", "sample" -%}{%- endif -%}
+{%- assign shown = people | size -%}
+{%- if listed == 0 and shown > 0 %}{% assign preview = true %}{% else %}{% assign preview = false %}{% endif -%}
+{%- assign fields = "" | split: "" -%}
+{%- for p in people %}{% assign fields = fields | concat: p.fields %}{% endfor -%}
+{%- assign fields = fields | uniq -%}
+<div class="cm" data-community>
+
+<section id="overview" class="cm-hero">
+  <div class="w">
+    <h1 class="d1">People who need each other’s evidence.</h1>
+    <div class="split cm-split cm-hero-cols">
+      <div class="cm-intro">
+        <p class="cm-lede">Eadwyn asks a question that no single field can answer. Its community is at the very beginning, and this page describes how it is meant to work while saying plainly which parts exist.</p>
+        <p class="body">Reading never needs an account. That holds for the research, the documentation, the decisions and the novel.</p>
+        {%- capture body %}{% for l in page.introduce %}{{ l | url_encode | replace: '+', '%20' }}%0A%0A{% endfor %}{% endcapture %}
+        <a class="btn pri" href="mailto:{{ eco.email }}?subject=Introducing%20myself&amp;body={{ body }}">Introduce yourself by email</a>
+      </div>
+      <dl class="cm-today" aria-label="What exists today">
+        <div>
+          <dt>Repository</dt>
+          <dd>Public, with its issues open</dd>
+          <dd><a class="link" href="{{ eco.repo }}" aria-label="GitHub: repository">GitHub</a></dd>
+        </div>
+        <div>
+          <dt>Contributor directory</dt>
+          <dd>{% if listed == 0 %}None yet{% elsif listed == 1 %}One person listed{% else %}{{ listed }} people listed{% endif %}</dd>
+          <dd><a class="link" href="#members" aria-label="Details: contributor directory">Details</a></dd>
+        </div>
+        <div>
+          <dt>Events</dt>
+          <dd>{% if event_count == 0 %}None scheduled{% else %}{{ event_count }} scheduled{% endif %}</dd>
+          <dd><a class="link" href="#events" aria-label="Details: events">Details</a></dd>
+        </div>
+        <div>
+          <dt>Code of conduct</dt>
+          <dd>None adopted yet</dd>
+          <dd><a class="link" href="#conduct" aria-label="Details: code of conduct">Details</a></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="needs" class="band cm-sec">
+  <div class="w">
+    <div class="split cm-split">
+      <h2 class="d2">Who needs whom</h2>
+      <p class="body">Five kinds of contributor, and what each one has to ask of the other four. The diagonal is what they ask of their own peers. <span data-js hidden>Choose a profile to light its row and its column.</span></p>
+    </div>
+    <div class="chips cm-who" role="group" aria-label="Contributor profile" data-js hidden>
+      {%- for k in kinds %}
+      <button type="button" class="chip" aria-pressed="{% if k.id == 'biologists' %}true{% else %}false{% endif %}" data-who="{{ k.id }}">{{ k.name | escape }}</button>
+      {%- endfor %}
+    </div>
+    <div class="scroll-x cm-table" tabindex="0" role="region" aria-label="Table of who needs whom">
+      <table data-needs>
+        <caption><span>Read across for what a profile needs. Read down for what others need from it.</span></caption>
+        <thead>
+          <tr>
+            <th scope="col">Who needs it</th>
+            {%- for c in kinds %}
+            <th scope="col" data-col="{{ c.id }}">From {{ c.name | downcase | escape }}</th>
+            {%- endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {%- for r in kinds %}
+          <tr>
+            <th scope="row" data-row="{{ r.id }}">{{ r.name | escape }}</th>
+            {%- for c in kinds %}
+            <td data-row="{{ r.id }}" data-col="{{ c.id }}">{{ r.needs[c.id] | escape }}</td>
+            {%- endfor %}
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+    {%- comment %} Narrow screens only: the chosen profile as two lists, filled from the table by the script. {% endcomment %}
+    <div class="cm-read" aria-live="polite" data-js hidden>
+      <div>
+        <h3><span data-read-name></span> need</h3>
+        <ul data-read="needs"></ul>
+      </div>
+      <div>
+        <h3>Others need from them</h3>
+        <ul data-read="gives"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contributors" class="cm-sec">
+  <div class="w">
+    <h2 class="d2 cm-ways-title">Five ways to belong</h2>
+    <div class="cm-ways">
+      <article>
+        <h3>Researchers and academics</h3>
+        <p>They propose questions, design studies, publish and review. They are the first to be asked how a finding could be wrong.</p>
+        <a class="link" href="{{ site.github.url }}/contribute#propose">Propose a research question</a>
+      </article>
+      <article>
+        <h3>Developers and AI engineers</h3>
+        <p>They work on the services, on aggregation and on inference. The largest open task is replacing simulated local training with a real trainer.</p>
+        <a class="link" href="{{ eco.blob }}docs/architecture/overview.md">Read the architecture overview</a>
+      </article>
+      <article>
+        <h3>Biologists and ecologists</h3>
+        <p>They know the organism. They check interpretations, name the right datasets and can stop a claim that the biology does not support.</p>
+        {%- if eco.show_samples %}
+        <a class="link" href="{{ site.github.url }}/research/shared-representation">Review a research article</a>
+        {%- else %}
+        <a class="link" href="{{ site.github.url }}/research#library">See the research library</a>
+        {%- endif %}
+      </article>
+      <article>
+        <h3>Data contributors</h3>
+        <p>They record, annotate and describe, with consent and provenance attached. A node trains where its data lives, so the recordings themselves stay put.</p>
+        <a class="link" href="{{ site.github.url }}/contribute#data">See what submitting data involves</a>
+      </article>
+      <article>
+        <h3>Writers and thinkers</h3>
+        <p>They write essays, question the vocabulary and care for the literary project. Fiction stays labelled as fiction.</p>
+        <a class="link" href="{{ site.github.url }}/manifesto#disagree">Disagree with the manifesto</a>
+      </article>
+      <div class="cm-both">
+        <p>Most people will be two of these at once. A profile can carry more than one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="members" class="band cm-sec">
+  <div class="w">
+    <div class="split cm-split">
+      <h2 class="d2">Members and researchers</h2>
+      {%- if listed > 0 %}
+      <p class="body">The directory lists people who asked to be listed, by role and by field, with links to their work.</p>
+      {%- else %}
+      <p class="body">The directory will list people who ask to be listed, by role and by field, with links to their work. Nobody is listed yet.{% if preview %} <span data-js hidden>The filters below show how it would be searched.</span>{% endif %}</p>
+      {%- endif %}
+    </div>
+
+    <div class="cm-directory" data-directory{% if preview %} data-preview{% endif %}>
+      {%- if shown > 0 %}
+      <div class="cm-filters" data-js hidden>
+        <div class="field">
+          <label for="cm-q">Search by name, field or method</label>
+          <input id="cm-q" type="search" autocomplete="off" placeholder="For example, field recording">
+        </div>
+        <div id="researchers" class="cm-filter" role="group" aria-labelledby="cm-role">
+          <span id="cm-role">Role</span>
+          <div class="chips">
+            <button type="button" class="chip" aria-pressed="true" data-role="">Everyone</button>
+            {%- for r in page.roles %}
+            <button type="button" class="chip" aria-pressed="false" data-role="{{ r.name }}">{{ r.plural }}</button>
+            {%- endfor %}
+          </div>
+        </div>
+        <div class="cm-filter" role="group" aria-labelledby="cm-field">
+          <span id="cm-field">Field</span>
+          <div class="chips">
+            <button type="button" class="chip" aria-pressed="true" data-field="">Any field</button>
+            {%- for f in fields %}
+            <button type="button" class="chip" aria-pressed="false" data-field="{{ f | escape }}">{{ f | escape }}</button>
+            {%- endfor %}
+          </div>
+        </div>
+      </div>
+      <div class="cm-bar">
+        <p aria-live="polite" data-status>{% if preview %}No people listed yet.{% elsif listed == 1 %}One person is listed.{% else %}{{ listed }} people are listed.{% endif %}</p>
+        {%- if preview %}
+        <button type="button" class="cm-switch" role="switch" aria-checked="false" data-switch data-js hidden><span aria-hidden="true"></span>Preview with sample profiles</button>
+        {%- endif %}
+      </div>
+      {%- endif %}
+
+      {%- if listed == 0 %}
+      <div class="cm-empty" data-empty>
+        <h3>There is no directory yet.</h3>
+        <p class="body">It opens when a code of conduct has been adopted and the first people have agreed to appear in it. Being listed will always be optional, and contributing will never depend on it. If you would like to be among the first, write to us and say what you work on.</p>
+        <a class="link" href="{{ site.github.url }}/profile">Ask to be listed</a>
+      </div>
+      {%- endif %}
+
+      {%- if shown > 0 %}
+      <div class="cm-empty cm-none" data-none hidden>
+        <h3>{% if preview %}None of the {{ words[shown] | default: shown }} samples fits those filters.{% else %}Nobody listed fits those filters.{% endif %}</h3>
+        <button type="button" class="btn" data-clear>Clear the filters</button>
+      </div>
+      {%- if preview %}
+      <p class="body cm-sample-note" data-no-js>The entries below are sample profiles. None of them is a real person.</p>
+      {%- endif %}
+      <div class="cm-people" data-people>
+        {%- for p in people %}
+        <article data-person data-roles="{{ p.roles | join: '|' | escape }}" data-fields="{{ p.fields | join: '|' | escape }}">
+          <div class="cm-person">
+            {%- if preview %}
+            {% include tag.html kind="sample" %}
+            {%- endif %}
+            <h3 data-text>{{ p.name | escape }}</h3>
+            <p>{{ p.roles | join: ", " | escape }}{% if p.institution %}, {{ p.institution | escape }}{% endif %}</p>
+          </div>
+          <div class="cm-work">
+            <p data-text>{{ p.fields | join: ", " | escape }}</p>
+            <p data-text>{{ p.methods | escape }}</p>
+          </div>
+          <div class="cm-seeks">
+            {%- if p.seeks %}
+            <p>Looking for {{ p.seeks | escape }}</p>
+            {%- endif %}
+            {%- if preview %}
+            <a class="link" href="{{ site.github.url }}/profile#sample" aria-label="View sample profile: {{ p.name | escape }}">View sample profile</a>
+            {%- endif %}
+            {%- for l in p.links %}
+            <a class="link" href="{% include href.html u=l.url %}" aria-label="{{ l.label | escape }}: {{ p.name | escape }}">{{ l.label | escape }}</a>
+            {%- endfor %}
+          </div>
+        </article>
+        {%- endfor %}
+      </div>
+      {%- endif %}
+
+      {%- if listed > 0 %}
+      <p class="body cm-ask">Being listed is optional, and contributing never depends on it. <a class="link" href="{{ site.github.url }}/profile">Ask to be listed</a></p>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+
+<section id="discussions" class="cm-sec">
+  <div class="w">
+    <div class="split cm-split">
+      <h2 class="d2">Questions to open</h2>
+      <div>
+        <p class="body">Discussion takes place in GitHub issues, where anyone can read it. These are starting points, chosen by us, and carry no record of activity. Starting one opens a prefilled issue under your own name.</p>
+        <a class="link" href="{{ eco.issues }}">Read existing issues</a>
+      </div>
+    </div>
+    {%- capture body %}{% for l in page.discuss %}{{ l | url_encode | replace: '+', '%20' }}%0A%0A{% endfor %}{% endcapture %}
+    <ul class="cm-questions">
+      {%- for d in site.data.discussions %}
+      <li>
+        <h3>{{ d.question | escape }}</h3>
+        <div>
+          {%- if d.provenance %}
+          {% include tag.html kind=d.provenance %}
+          {%- endif %}
+          <p class="body">{{ d.note | escape }}</p>
+          <a class="link" href="{{ eco.new_issue }}?title={{ d.question | url_encode | replace: '+', '%20' }}&amp;body={{ body }}" aria-label="Start this discussion on GitHub: {{ d.question | escape }}">Start this discussion</a>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section id="events" class="band cm-sec">
+  <div class="w">
+    <div class="split cm-split">
+      {%- if event_count == 0 %}
+      <h2 class="d2">No events are scheduled.</h2>
+      <p class="body">Three formats are planned, and each will run when somebody asks for it, once a code of conduct has been adopted. A request goes to us by email. Once a date is agreed it will be listed here.</p>
+      {%- else %}
+      <h2 class="d2">Scheduled events</h2>
+      <p class="body">There are three formats, and each runs when somebody asks for it. A request goes to us by email. Once a date is agreed it is listed here.</p>
+      {%- endif %}
+    </div>
+    {%- if event_count > 0 %}
+    <ul class="cm-questions cm-scheduled">
+      {%- for e in events.scheduled %}
+      <li>
+        <div>
+          <h3>{{ e.title | escape }}</h3>
+          <p>{% if e.format %}{{ e.format | escape }}, {% endif %}<time datetime="{{ e.date | date: '%Y-%m-%d' }}">{{ e.date | date: "%-d %B %Y" }}</time>{% if e.time %}, {{ e.time | escape }}{% endif %}{% if e.place %}. {{ e.place | escape }}{% endif %}</p>
+        </div>
+        <div>
+          {%- if e.text %}
+          <p class="body">{{ e.text | escape }}</p>
+          {%- endif %}
+          {%- if e.link %}
+          <a class="link" href="{% include href.html u=e.link.url %}" aria-label="{{ e.link.label | escape }}: {{ e.title | escape }}">{{ e.link.label | escape }}</a>
+          {%- endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    <div class="cm-formats">
+      {%- for f in events.formats %}
+      {%- capture body %}{% for l in f.prompts %}{{ l | url_encode | replace: '+', '%20' }}%0A%0A{% endfor %}{% endcapture %}
+      <article>
+        <h3>{{ f.name | escape }}</h3>
+        <p>{{ f.text | escape }}</p>
+        <a class="link" href="mailto:{{ eco.email }}?subject={{ f.subject | url_encode | replace: '+', '%20' }}&amp;body={{ body }}">{{ f.label | escape }}</a>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="recognition" class="cm-sec">
+  <div class="w cm-recognition">
+    <div>
+      <h2 class="d2">How work is recognised</h2>
+      <p class="body cm-byname">By name, next to the work itself. There is no leaderboard, and no points are awarded today. <a href="{{ site.github.url }}/ead">EAD, a token earned by contributing</a>, is only a proposal.</p>
+      <div class="cm-credit">
+        <div><h3>Credit on publications</h3><span class="status">Proposed</span></div>
+        <p class="body">Everyone who shaped a publication is named with what they did: the question, the recording, the analysis, the code, the review. The author list and the wording of roles are still to be agreed.</p>
+        {%- if eco.show_samples %}
+        <a class="link" href="{{ site.github.url }}/research/shared-representation">See a sample article</a>
+        {%- endif %}
+      </div>
+      <div class="cm-credit">
+        <div><h3>Provenance on knowledge items</h3><span class="status status-built">Built</span></div>
+        <p class="body">In the repository, each knowledge item names its contributor and its source. A correction points to the item it corrects, so the person who caught the mistake is credited as well.</p>
+        <a class="link" href="{{ eco.blob }}packages/knowledge-index/src/types.ts">Read the schema on GitHub</a>
+      </div>
+      <div class="cm-credit">
+        <div><h3>An append-only decision log</h3><span class="status status-built">Built</span></div>
+        <p class="body">Reviewers approve or reject a proposed merge and must give a reason. Two approvals are needed by default. Entries are added and never rewritten, including the rejections.</p>
+        <a class="link" href="{{ eco.blob }}packages/shared-protocol/src/governance.ts">Read the contract on GitHub</a>
+      </div>
+    </div>
+    {%- if eco.show_samples %}
+    <figure class="cm-decision">
+      {% include tag.html kind="sample" %}
+      <h3>What one decision records</h3>
+      <dl>
+        <div><dt>Candidate</dt><dd>[CANDIDATE ID]</dd></div>
+        <div><dt>Reviewer</dt><dd>[REVIEWER NAME]</dd></div>
+        <div><dt>Verdict</dt><dd>Reject</dd></div>
+        <div><dt>Rationale</dt><dd>The annotation separates call types by site, so the gain may reflect the microphones. Please repeat with the sites held out.</dd></div>
+        <div><dt>Recorded</dt><dd>[DATE]</dd></div>
+      </dl>
+      <figcaption>The fields are those of the real contract. The entry is invented to show how a rejection is kept as something to learn from.</figcaption>
+    </figure>
+    {%- endif %}
+  </div>
+</section>
+
+<section id="conduct" class="cm-conduct">
+  <div class="w">
+    <div class="split cm-split">
+      <div>
+        <h2>Code of conduct</h2>
+        <p class="body">None has been adopted. One is needed before the directory opens or the first event is held, and it has to name the person who receives reports. Until then, a concern about anyone’s behaviour can be sent by email.</p>
+        <a class="link" href="mailto:{{ eco.email }}?subject=A%20concern%20about%20conduct">Report a concern</a>
+      </div>
+      <div>
+        <h2>When you need an account</h2>
+        <p class="body">Never to read. You need a GitHub account to open an issue or a pull request, because that work carries your name. Eadwyn itself has no accounts. Anyone who wants to be listed can <a href="{{ site.github.url }}/profile">write a contributor note</a> and email it to us.</p>
+        <div class="btns">
+          <a class="btn pri" href="{{ site.github.url }}/contribute">Find something to do</a>
+          {%- if eco.show_samples %}
+          <a class="link" href="{{ site.github.url }}/profile#sample">See a sample profile</a>
+          {%- endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>

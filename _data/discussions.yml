@@ -1,0 +1,27 @@
+# "Questions to open" on /community. Each one links to a prefilled GitHub issue.
+# These are starting points: list no replies, dates or activity here.
+#
+# To add one, copy an entry.
+#   question    also the title of the issue
+#   note        who it is for, or why it is open
+#   provenance  only "repository", for a question the model repository itself names as open. Otherwise leave it out
+
+- question: "What would count as evidence that a signal is communication?"
+  note: "For every field here. The answer decides what we are allowed to claim."
+
+- question: "Can two kinds of signal share a structure without sharing a function?"
+  note: "For representation learning, statistics and ecology."
+
+- question: "How should a recording be annotated before anyone interprets it?"
+  note: "For bioacoustics, fieldwork and data contributors."
+
+- question: "When should the location of a species be withheld?"
+  note: "For ecologists, archivists and conservation bodies."
+
+- question: "Which licence should the code carry?"
+  note: "Named as an open decision in the README. No licence file has been added."
+  provenance: repository
+
+- question: "How should a new node be admitted to the federation?"
+  note: "Registration is open today. Signed heartbeats and rate limits are the stated next steps."
+  provenance: repository

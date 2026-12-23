@@ -1,0 +1,23 @@
+# The choices on /profile, where a visitor writes a contributor note.
+# The research interests come from _data/research_fields.yml.
+#
+# To add a choice, copy an entry.
+#   name   the words on the button
+#   text   the words used in the note, after "is" for a role and after "Open to" for a collaboration
+# The role without a text asks the visitor for their own words. Keep one of those at most.
+
+roles:
+- {name: "Researcher", text: "a researcher"}
+- {name: "Developer", text: "a developer"}
+- {name: "Biologist or ecologist", text: "a biologist or ecologist"}
+- {name: "Data contributor", text: "a data contributor"}
+- {name: "Writer", text: "a writer"}
+- {name: "Other", text: ""}
+
+collaborations:
+- {name: "Review work", text: "reviewing work"}
+- {name: "Co-author a paper", text: "co-authoring a paper"}
+- {name: "Share recordings or data", text: "sharing recordings or data"}
+- {name: "Join fieldwork", text: "joining fieldwork"}
+- {name: "Write code together", text: "writing code together"}
+- {name: "Exchange essays", text: "exchanging essays"}
