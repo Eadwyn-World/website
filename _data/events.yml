@@ -1,0 +1,38 @@
+# Events on /community.
+#
+# scheduled: events with an agreed date, in date order. While the list is empty the page says that none are scheduled.
+# The site also says that a code of conduct is adopted before the first event.
+# When it is adopted, also change the "Code of conduct" row at the top of pages/community.html and the
+# section with id conduct: both say that none exists.
+# To add an event, replace the [] with:
+#
+#   scheduled:
+#   - title: "What is being read, reviewed or visited"
+#     format: "Reading group"
+#     date: 2027-01-31
+#     time: "18:00 to 19:00 UTC"            # optional
+#     place: "Online"                       # optional
+#     text: "One or two sentences."         # optional
+#     link: {label: "How to join", url: "https://example.org"}     # optional
+#
+# Delete an event once it is over.
+scheduled: []
+
+# formats: the kinds of event on offer. Each link opens an email with this subject and these prompts.
+# The page text says "three formats": change it too if you add one.
+formats:
+- name: "Reading group"
+  text: "One paper or one chapter, read beforehand. An hour online, led by whoever proposed the text, with notes published afterwards."
+  label: "Suggest a text"
+  subject: "Reading group request"
+  prompts: ["The paper or chapter:","Why it matters here:","Times that suit me:"]
+- name: "Open review"
+  text: "A draft, a method or a proposed merge, examined in front of an audience. The author speaks last, and the objections are kept."
+  label: "Offer something for review"
+  subject: "Open review request"
+  prompts: ["What I would like reviewed:","Where it can be read:","The expertise it needs:"]
+- name: "Field day"
+  text: "A small group at one site with one instrument and one protocol. The host sets the rules of the place, and disturbance is kept to a minimum."
+  label: "Propose a site"
+  subject: "Field day request"
+  prompts: ["The place, and who cares for it:","What could be recorded there:","Permissions needed:"]

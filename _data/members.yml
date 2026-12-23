@@ -1,0 +1,55 @@
+# People in the directory on /community.
+#
+# To list a real person, first have their written agreement to appear, with the exact text of the entry.
+# The site also says that a code of conduct is adopted before the directory opens.
+# When it is adopted, also change the "Code of conduct" row at the top of pages/community.html and the
+# section with id conduct: both say that none exists.
+# Then add an entry like this, without a provenance line:
+#
+#   - name: "Name as they want it to appear"
+#     roles: [Researcher, Contributor]      # one or more of Member, Researcher, Contributor
+#     institution: "Where they work"        # optional
+#     fields: ["Bioacoustics"]              # one or more. New fields become filter buttons by themselves
+#     methods: "Field recording, playback experiments"
+#     seeks: "a statistician for small samples"     # optional, completes "Looking for ..."
+#     links:                                # optional, their own work
+#     - {label: "Publications", url: "https://example.org"}
+#
+# As soon as one real person is here, the directory lists real people only: the samples, the
+# "Preview with sample profiles" switch and the "no directory yet" message all disappear.
+# If somebody asks to be removed, delete the entry.
+#
+# Entries marked "provenance: sample" show the format. They are nobody, and appear only while
+# show_samples in _data/ecosystem.yml is true.
+
+- name: "[RESEARCHER NAME]"
+  provenance: sample
+  roles: [Researcher]
+  institution: "[INSTITUTION]"
+  fields: ["Bioacoustics"]
+  methods: "Field recording, playback experiments"
+  seeks: "a statistician for small samples"
+
+- name: "[ENGINEER NAME]"
+  provenance: sample
+  roles: [Contributor]
+  institution: "[INSTITUTION]"
+  fields: ["Machine learning"]
+  methods: "Federated training, evaluation"
+  seeks: "a biologist to check labels"
+
+- name: "[PHYSIOLOGIST NAME]"
+  provenance: sample
+  roles: [Researcher]
+  institution: "[INSTITUTION]"
+  fields: ["Plant signalling"]
+  methods: "Surface electrodes, controlled wounding"
+  seeks: "an open format for voltage traces"
+
+- name: "[WRITER NAME]"
+  provenance: sample
+  roles: [Member]
+  institution: "[INSTITUTION]"
+  fields: ["Philosophy"]
+  methods: "Essays, close reading"
+  seeks: "a reading group on meaning"

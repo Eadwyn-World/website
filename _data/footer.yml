@@ -18,6 +18,7 @@
 - name: Take part
   links:
   - {name: Contribute, url: "/contribute"}
+  - {name: Community, url: "/community"}
   - {name: How work is reviewed, url: "/contribute#governance"}
   - {name: About, url: "/about"}
   - {name: Contact, url: "/contact"}

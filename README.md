@@ -11,6 +11,8 @@ The site at [eadwyn.com](https://eadwyn.com), built with Jekyll on GitHub Pages.
 | Fields, methods and open questions | `_data/research_fields.yml`, `_data/research_methods.yml`, `_data/research_questions.yml` |
 | Model layers, status, releases, benchmarks | `_data/model.yml` |
 | Open tasks, contributor profiles | `_data/opportunities.yml`, `_data/contributor_profiles.yml` |
+| Community: who needs whom, people, discussions, events | `_data/community_needs.yml`, `_data/members.yml`, `_data/discussions.yml`, `_data/events.yml` |
+| Contributor note choices | `_data/profile_options.yml` |
 | Home page domains | `_data/domains.yml` |
 | Privacy notice (update it before adding any script, embed or form) | `pages/privacy.md` |
 | Themes and chapter notes of the novel | `_data/themes.yml`, `_data/chapters.yml`, `_posts/` |
