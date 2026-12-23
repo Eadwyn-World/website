@@ -9,7 +9,7 @@ description: About Eadwyn, a research initiative and a novel by Guillaume Lauzie
 
 **The World of Eadwyn** is a speculative-fiction universe created by **Guillaume Lauzier** — a future where architecture breathes, economies stay local, and a regenerative currency ties technology back to the health of the world it runs on.
 
-It started as a book, *The World of Eadwyn*, and has grown into an ongoing project: an open [research initiative](/research) with a [model in development](/model), a [Manifesto](/manifesto) for the research, which grew out of [an earlier one](/first-manifesto) drawn from the book; lore chapters in the [Archives](/archives); a proposal, [$EAD](/ead), to recognise the people who contribute; and a [living map](/the-world) that's slowly being charted. The map, the journey and the archives belong to one continuous fiction, expanding as new chapters are written. The research and model pages do not.
+It started as a book, *The World of Eadwyn*, and has grown into an ongoing project: an open [research initiative](/research) with a [model in development](/model), a [Manifesto](/manifesto) for the research, which grew out of [an earlier one](/first-manifesto) drawn from the book; lore chapters in the [Archives](/archives); a proposal, [EAD](/ead), to recognise the people who contribute; and a [living map](/the-world) that's slowly being charted. The map, the journey and the archives belong to one continuous fiction, expanding as new chapters are written. The research and model pages do not.
 
 ## The Idea
 
