@@ -1,0 +1,286 @@
+---
+layout: ecosystem
+title: Your contributor note
+description: "Write a few plain lines about who you are, what you know and what you are looking into, then send them by email or keep them."
+permalink: /profile
+ground: ink
+section: Community
+style: profile
+script: profile
+
+# Roles and kinds of collaboration live in _data/profile_options.yml, research interests in _data/research_fields.yml.
+# Everything below is the sample profile. It is hidden when show_samples is false in _data/ecosystem.yml.
+
+# The contributions of the sample profile. The filter offers each kind it finds here.
+ledger:
+- {kind: "Review", what: "Second reading of “What would count as a shared representation?”", where: "Read the review", url: "/research/shared-representation"}
+- {kind: "Annotation", what: "Dawn chorus at [SITE]: calls and context labelled, meaning left open", where: "Research library", url: "/research#library"}
+- {kind: "Pull request", what: "[PULL REQUEST TITLE], in packages/shared-protocol", where: "Pull requests on GitHub", url: "https://github.com/Eadwyn-World/model/pulls"}
+- {kind: "Essay", what: "[ESSAY TITLE], on what a recording leaves out", where: "Research library", url: "/research#library"}
+- {kind: "Annotation", what: "Electrode trace from [SPECIES]: suspected artefacts marked", where: "Research library", url: "/research#library"}
+- {kind: "Review", what: "Comments on “Annotating dawn choruses without naming the meaning”", where: "Research library", url: "/research#e-dawn-chorus"}
+
+# trace is a schematic line drawn in a box of 360 by 110; color is text, amber or teal.
+interests:
+- name: "Bioacoustics"
+  text: "Dawn choruses, and how much of a labelled call survives when the recording moves to a different site."
+  color: text
+  trace: "M10 33q45 14 90 -2M118 60q28 19 56 12M192 41q45 41 90 41"
+- name: "Ecological Systems"
+  text: "Soundscapes across a season, read against weather and land use."
+  color: amber
+  trace: "M0 56.2L12 19.0L24 21.2L36 43.5L48 49.4L60 69.4L72 87.8L84 94.5L96 56.7L108 35.6L120 38.1L132 27.2L144 19.7L156 58.0L168 92.3L180 81.6L192 73.2L204 67.2L216 49.4L228 11.7L240 15.7L252 52.0L264 65.5L276 81.7L288 89.5L300 81.7L312 40.0L324 13.0L336 28.2L348 44.3L360 49.3"
+- name: "Plant Electrophysiology"
+  text: "A newer interest. Looking for someone experienced with electrode artefacts."
+  color: teal
+  trace: "M0 82.5L90 81.9L95 79.2L101 11.0L108 49.5L120 94.6L138 83.6L228 82.1L233 79.2L239 11.0L246 49.5L258 94.6L276 83.6L360 82.5"
+---
+{%- assign eco = site.data.ecosystem %}
+{%- assign options = site.data.profile_options %}
+{%- assign fields = site.data.research_fields %}
+<section class="pf-write">
+  <div class="w">
+    <div class="pf-head">
+      <h1 class="d1">Write your contributor note</h1>
+      <div class="pf-intro">
+        <p>At the back of a journal, each contributor gets a few plain lines: who they are, what they know, what they are looking into. This is the same thing for Eadwyn. <span data-js hidden>Fill in what you like and the note writes itself alongside.</span></p>
+        <p>The contributor directory is not open yet. You can ask to be listed when it opens. Being listed is optional, and contributing never depends on it.</p>
+      </div>
+    </div>
+
+    <div class="pf-cols">
+      {%- comment %} Without JavaScript: what to write, and a plain email link. {% endcomment %}
+      <div class="pf-form" data-no-js>
+        <div class="pf-part">
+          <h2>What to put in a note</h2>
+          <ul class="pf-guide rows">
+            <li><strong>Name.</strong> As you would sign a paper or an essay. A pen name is fine.</li>
+            <li><strong>One or more roles.</strong> For example {% for r in options.roles %}{% if r.text != "" %}{{ r.text | escape }}, {% endif %}{% endfor %}or something else in your own words.</li>
+            <li><strong>Areas of expertise.</strong> Optional. What could someone ask you about? Experience outside a university counts.</li>
+            <li><strong>Research interests.</strong> Optional. Any of the fields of the library: {% for f in fields %}{{ f.name | escape }}{% unless forloop.last %}, {% endunless %}{% endfor %}.</li>
+            <li><strong>Collaboration.</strong> Optional. What you would be glad to be asked about, such as {% for c in options.collaborations %}{% if forloop.last %} or {% endif %}{{ c.text | escape }}{% unless forloop.last or forloop.rindex == 2 %}, {% endunless %}{% endfor %}.</li>
+            <li><strong>GitHub username.</strong> Optional. It lets readers follow pull requests back to you.</li>
+          </ul>
+        </div>
+        <div class="pf-part">
+          <h2>Send your note</h2>
+          <p class="pf-help">Write it in an email to <a href="mailto:{{ eco.email }}">{{ eco.email }}</a>. If you are listed, the note would be public.</p>
+          <a class="btn pri" href="mailto:{{ eco.email }}?subject=Please%20list%20me%20in%20the%20contributor%20directory">Send it by email</a>
+        </div>
+      </div>
+
+      <form class="pf-form" autocomplete="off" novalidate data-note-form data-js data-email="{{ eco.email }}" hidden>
+        <div class="pf-part">
+          <div class="pf-part-head">
+            <h2>Name and roles</h2>
+            <p class="pf-help">Choose as many roles as apply. They describe what you do here and give no extra permissions.</p>
+          </div>
+          <div class="pf-field">
+            <label for="pf-name">Name</label>
+            <p id="pf-name-help">As you would sign a paper or an essay. A pen name is fine.</p>
+            <input id="pf-name" type="text" autocomplete="name" maxlength="120" aria-required="true" aria-describedby="pf-name-help pf-name-error">
+            <p class="pf-error" id="pf-name-error" hidden>A name is needed.</p>
+          </div>
+          <p class="pf-error" id="pf-roles-error" hidden>Choose at least one role.</p>
+          <div class="chips" id="pf-roles" role="group" aria-label="Roles, at least one" aria-describedby="pf-roles-error" data-choices="roles">
+            {%- for r in options.roles %}
+            <button type="button" class="chip" aria-pressed="false" data-text="{{ r.text | escape }}"{% if r.text == "" %} data-own aria-expanded="false" aria-controls="pf-own-field"{% endif %}>{{ r.name | escape }}</button>
+            {%- endfor %}
+          </div>
+          <div class="pf-field" id="pf-own-field" hidden>
+            <label for="pf-own">Your role, in your own words</label>
+            <p id="pf-own-help">Written as it should read in the note, for example: a sound archivist.</p>
+            <input id="pf-own" type="text" maxlength="120" aria-required="true" aria-describedby="pf-own-help pf-own-error">
+            <p class="pf-error" id="pf-own-error" hidden>Write your role in a few words.</p>
+          </div>
+        </div>
+
+        <div class="pf-part">
+          <div class="pf-part-head">
+            <h2>Areas of expertise</h2>
+            <p class="pf-help" id="pf-expertise-help">Optional. What could someone ask you about? Separate areas with commas. Experience outside a university counts.</p>
+          </div>
+          <div class="pf-field">
+            <label for="pf-expertise">Expertise</label>
+            <input id="pf-expertise" type="text" maxlength="300" aria-describedby="pf-expertise-help">
+          </div>
+        </div>
+
+        <div class="pf-part">
+          <div class="pf-part-head">
+            <h2>Research interests</h2>
+            <p class="pf-help">Optional. The {% if fields.size == 12 %}twelve {% endif %}fields of the library. Curiosity is enough to choose one.</p>
+          </div>
+          <div class="chips" role="group" aria-label="Research interests" data-choices="fields">
+            {%- for f in fields %}
+            <button type="button" class="chip" aria-pressed="false" data-text="{{ f.name | escape }}">{{ f.name | escape }}</button>
+            {%- endfor %}
+          </div>
+        </div>
+
+        <div class="pf-part">
+          <div class="pf-part-head">
+            <h2>Collaboration</h2>
+            <p class="pf-help">Optional. What you would be glad to be asked about.</p>
+          </div>
+          <div class="chips" role="group" aria-label="Collaboration interests" data-choices="collaborations">
+            {%- for c in options.collaborations %}
+            <button type="button" class="chip" aria-pressed="false" data-text="{{ c.text | escape }}">{{ c.name | escape }}</button>
+            {%- endfor %}
+          </div>
+        </div>
+
+        <div class="pf-part">
+          <div class="pf-part-head">
+            <h2>GitHub profile</h2>
+            <p class="pf-help" id="pf-github-help">Optional. It lets readers follow pull requests back to you.</p>
+          </div>
+          <div class="pf-field">
+            <label for="pf-github">GitHub username</label>
+            <input id="pf-github" type="text" maxlength="100" autocapitalize="none" spellcheck="false" aria-describedby="pf-github-help pf-github-error">
+            <p class="pf-error" id="pf-github-error" hidden>Only letters, digits and single hyphens, 39 characters at most. Correct it or leave it empty.</p>
+          </div>
+        </div>
+
+        <div class="pf-part">
+          <div class="pf-part-head">
+            <h2>Send it, or keep it</h2>
+            <p class="pf-help">Nothing typed here is sent or saved by this site. It reaches Eadwyn only if you send the email yourself, and the email asks for the note to be listed when the directory opens. If you are listed, the note would be public.</p>
+          </div>
+          <div class="btns">
+            <a class="btn pri" href="mailto:{{ eco.email }}" data-send>Send it by email</a>
+            <button type="button" class="btn" data-copy>Copy the note</button>
+            <button type="button" class="link" data-clear>Clear everything</button>
+          </div>
+          <p class="pf-status" role="status" data-status></p>
+          <pre class="pf-plain" tabindex="0" aria-label="The note as plain text" data-plain hidden></pre>
+        </div>
+      </form>
+
+      {%- comment %} The script rewrites the name, the note and the facts. As written here they are the empty template. {% endcomment %}
+      <aside class="pf-preview" aria-label="Preview of your note">
+        <p class="pf-preview-label">How your note will read</p>
+        <p class="pf-name pf-blank" data-name>[YOUR NAME]</p>
+        <p class="pf-note" data-note>is <span class="pf-blank">[ONE OR MORE ROLES]</span>, with expertise in <span class="pf-blank">[AREAS OF EXPERTISE]</span>. Research interests are <span class="pf-blank">[FIELDS]</span>. Open to <span class="pf-blank">[KINDS OF COLLABORATION]</span>.</p>
+        <dl class="pf-facts" data-github-row>
+          <div><dt>GitHub</dt><dd>github.com/<span class="pf-blank" data-github>[USERNAME]</span></dd></div>
+        </dl>
+        <p class="quiet">Optional parts you skip are left out of the note. <span data-js hidden>What you type stays in this page until you send or copy it.</span></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% if eco.show_samples -%}
+<section id="sample" class="pf-sample" aria-labelledby="pf-sample-title">
+  <div class="sec band">
+    <div class="w">
+      <div class="pf-sample-head">
+        {% include tag.html kind="sample" %}
+        <h2 class="d2" id="pf-sample-title">How a listed profile could look</h2>
+        <p class="body">Nobody is listed yet, and this person does not exist. The sample shows how a note could open a profile once the directory does, with signed work gathered under it.</p>
+      </div>
+      <div class="pf-member">
+        <div class="pf-member-note">
+          <h3>[MEMBER NAME]</h3>
+          <p>is a biologist or ecologist and a data contributor at [INSTITUTION], with expertise in field recording, acoustic ecology and annotation. Research interests are bioacoustics, ecological systems and plant electrophysiology. <em>Open to reviewing work and to joining fieldwork.</em></p>
+        </div>
+        <dl class="pf-facts">
+          <div><dt>Roles</dt><dd>Biologist or ecologist, Data contributor</dd></div>
+          <div><dt>GitHub</dt><dd>github.com/[USERNAME]</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="w pf-stack">
+      <div class="pf-ledger-head">
+        <div class="pf-title">
+          {% include tag.html kind="sample" %}
+          <h4 class="d2">Contributions</h4>
+          <p class="body">A dated record of signed work, newest first. Each line points to the thing itself, so a reader can judge it directly.</p>
+        </div>
+        <div class="chips" role="group" aria-label="Kind of contribution" data-kinds data-js hidden>
+          <button type="button" class="chip" aria-pressed="true" data-kind="">All</button>
+          {%- assign groups = page.ledger | group_by: "kind" %}
+          {%- for g in groups %}
+          <button type="button" class="chip" aria-pressed="false" data-kind="{{ g.name | escape }}">{{ g.name | escape }}</button>
+          {%- endfor %}
+        </div>
+      </div>
+      <p class="pf-sr" aria-live="polite" data-kind-count></p>
+      <ol class="pf-ledger" aria-label="Contribution ledger">
+        {%- for l in page.ledger %}
+        <li data-entry="{{ l.kind | escape }}">
+          <span class="pf-date">[DATE]</span>
+          <span class="pf-kind">{{ l.kind | escape }}</span>
+          <span class="pf-what">{{ l.what | escape }}</span>
+          <a class="link" href="{% include href.html u=l.url %}">{{ l.where | escape }}</a>
+        </li>
+        {%- endfor %}
+      </ol>
+      <p class="pf-small">Links go to the place where this kind of work is kept. A ledger like this does not total, rank or score contributions.</p>
+    </div>
+  </div>
+
+  <div class="sec pf-interests-sec">
+    <div class="w pf-stack">
+      <div class="pf-title">
+        {% include tag.html kind="sample" %}
+        <h4 class="d2">Research interests</h4>
+      </div>
+      <ul class="pf-interests">
+        {%- for i in page.interests %}
+        <li>
+          <h5>{{ i.name | escape }}</h5>
+          <p>{{ i.text | escape }}</p>
+          <svg class="pf-trace-{{ i.color }}" aria-hidden="true" viewBox="0 0 360 110" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="{{ i.trace }}"/></svg>
+        </li>
+        {%- endfor %}
+      </ul>
+      <p class="quiet">Traces are schematic, not recorded data.</p>
+    </div>
+  </div>
+
+  <div class="pf-works-sec">
+    <div class="w pf-works">
+      <div>
+        {% include tag.html kind="sample" %}
+        <h4>Publications</h4>
+        <div class="pf-work">
+          <h5>What would count as a shared representation?</h5>
+          <span>Literature review, with [AUTHOR NAME], [DATE]</span>
+          <p>Contributed the section on comparing recordings made under different field conditions.</p>
+          <a class="link" href="{{ site.github.url }}/research/shared-representation">Read the review</a>
+        </div>
+      </div>
+      <div>
+        {% include tag.html kind="sample" %}
+        <h4>Projects</h4>
+        <div class="pf-work">
+          <h5>Annotating dawn choruses without naming the meaning</h5>
+          <span>Research proposal, [DATE]</span>
+          <p>Drafting the labelling scheme and looking for a second annotator to test it.</p>
+          <a class="link" href="{{ site.github.url }}/research#e-dawn-chorus">See it in the library</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section id="open" class="sec band pf-open">
+  <div class="w split">
+    <div class="pf-title">
+      <h2 class="d2">Never needs an account</h2>
+      <p class="body">Eadwyn has no accounts. Everything it publishes is open to read without one, and without a contributor note.</p>
+      <a class="link" href="{{ site.github.url }}/research">Start reading</a>
+    </div>
+    <ul class="pf-guide rows">
+      <li><strong>Reading.</strong> Research, the manifesto, the published chapters.</li>
+      <li><strong>Documentation.</strong> Architecture, node roles and every recorded decision.</li>
+      <li><strong>Code.</strong> Browse or clone the public repository. Issues and pull requests use your GitHub account, with nothing further from Eadwyn.</li>
+    </ul>
+  </div>
+</section>

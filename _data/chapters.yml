@@ -1,4 +1,4 @@
-# What the Literature page adds to each chapter post.
+# What the Literature page and the reader add to each chapter post.
 #
 # Title, link, order and reading time come from the posts in _posts. Each key here is
 # the post's file name without its date. A post without an entry still appears, with
@@ -6,28 +6,91 @@
 #   summary  two or three sentences
 #   image    a file in assets/img/site, 900 x 303
 #   alt      what the picture shows
+#   notes    research notes beside the text in the reader (_layouts/post.html). Optional. Each one has
+#     section  the heading it belongs to: 1 is the first heading, 0 is the text before any heading
+#     quote    words copied exactly from that section, which get a dotted underline. Use the curly
+#              quotes and apostrophes the page shows, and stay inside one line of the post
+#     text     one or two sentences on what research knows
+#     url      a page here ("/research?field=Fungal%20Networks#map", with a name from
+#              research_fields.yml) or a full address
+#     link     the words of the link
 
 the-world:
   summary: "Spires draped in moss and ivy, floors that move heat, streets that change with the weather. The chapter introduces the place before any of its people."
   image: the-world.jpg
   alt: "Planted terraces above a river city at dawn"
+  notes:
+    - section: 1
+      quote: "photosensitive algae walls"
+      text: "Single-celled algae do sense light and swim toward or away from it. How a cell turns a signal into a decision is a live subject in biology."
+      url: "/research?field=Microbiology#map"
+      link: "Research on cellular signalling"
+    - section: 3
+      quote: "linking sensors that optimize resources"
+      text: "Field stations already record sound, weather and soil. How much of an ecosystem’s state such records capture is an open question."
+      url: "/research?field=Environmental%20Intelligence#map"
+      link: "Research on environmental signals"
 
 technology-nature:
   summary: "Buildings grown from mycelium and algae, power drawn from wind and rivers, farms that return what they take."
   image: technology-nature.jpg
   alt: "A dense garden city at night, traced by strips of light"
+  notes:
+    - section: 1
+      quote: "mycelium and algae"
+      text: "Electrical spikes have been recorded in fungal mycelium. What they do for the fungus is still being worked out."
+      url: "/research?field=Fungal%20Networks#map"
+      link: "Research on fungal systems"
+    - section: 3
+      quote: "enriching soil and boosting biodiversity"
+      text: "Many bacteria release and sense shared molecules, and change behaviour once enough of them are present. This is called quorum sensing."
+      url: "/research?field=Microbiology#map"
+      link: "Research on microbial systems"
 
 growth-discovery:
   summary: "The grid fails and the aquaponic systems collapse. Eadwyn gives up on perfection and starts to learn from what broke."
   image: growth-discovery.jpg
   alt: "Misty terraces beside a river, with mountains behind"
+  notes:
+    - section: 1
+      quote: "confront the possibility that perfection is unattainable"
+      text: "Some ecosystems recover more slowly as they approach a sudden shift. How reliably that warning can be read in field data is debated."
+      url: "/research?field=Ecological%20Systems#map"
+      link: "Research on ecological intelligence"
+    - section: 5
+      quote: "complexity and uncertainty as inherent to progress"
+      text: "The research side of Eadwyn makes a similar commitment: say how sure you are, and what would change your mind."
+      url: "/manifesto#ethics"
+      link: "Scientific ethics in the Manifesto"
 
 localized-economy:
   summary: "Food, energy and water made within a few miles of where they are used, and time and effort in the place of money."
   image: localized-economy.jpg
   alt: "Planted spires over a waterway at dusk"
+  notes:
+    - section: 2
+      quote: "transparent, decentralized grid"
+      text: "The Eadwyn repository contains a federation in which nodes keep their data, send signed updates, and people approve each merge. Local training is still simulated."
+      url: "/model#architecture"
+      link: "How the federation works"
+    - section: 4
+      quote: "natural and microbial systems"
+      text: "Microbial communities divide chemical work between species. How they stay coordinated without a centre is an active question."
+      url: "/research?field=Microbiology#map"
+      link: "Research on microbial systems"
 
 catalyst-pods:
   summary: "Living laboratories where architects, biologists, engineers and dreamers work on survival together."
   image: catalyst-pods.jpg
   alt: "White rounded pods raised among forest trees"
+  notes:
+    - section: 1
+      quote: "nodes in a global network"
+      text: "Fungal networks can link the roots of different plants. How much passes between those plants in a real forest is contested."
+      url: "/research?field=Fungal%20Networks#map"
+      link: "Research on biological networks"
+    - section: 1
+      quote: "listen again to the planet"
+      text: "Ecologists record whole soundscapes to follow change over time. What a soundscape can and cannot say about ecosystem health is still being tested."
+      url: "/research?field=Bioacoustics#map"
+      link: "Research on bioacoustics"
