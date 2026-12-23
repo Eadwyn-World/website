@@ -1,0 +1,365 @@
+---
+layout: ecosystem
+title: Model
+description: Eadwyn is building an open multimodal foundation model for studying communication across life. The platform that will train it runs today; nothing has been released.
+permalink: /model
+ground: ink
+section: Model
+style: model
+script: model
+---
+{%- assign eco = site.data.ecosystem -%}
+{%- assign model = site.data.model -%}
+{%- comment -%} The sample release joins the table only while there is no real one. {%- endcomment -%}
+{%- assign releases = model.releases -%}
+{%- assign preview = false -%}
+{%- if releases.size == 0 and eco.show_samples -%}
+  {%- assign preview = true -%}
+  {%- assign releases = releases | push: model.sample_release -%}
+{%- endif -%}
+
+<section class="w md-hero">
+  <h1 class="serif md-title">One model, many kinds of signal.</h1>
+  <div class="md-intro">
+    <p class="md-lede">Eadwyn is building an open multimodal foundation model for studying communication across life. The platform that will train it runs today. The model has not been trained, and nothing has been released.</p>
+    <div class="btns">
+      <a class="btn pri" href="#documentation">Run the platform</a>
+      <a class="btn" href="{{ eco.repo }}">Open the repository</a>
+    </div>
+  </div>
+</section>
+
+<nav class="md-index" aria-label="On this page">
+  <div class="w">
+    <a href="#overview">Overview</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#families">Families</a>
+    <a href="#releases">Releases</a>
+    <a href="#benchmarks">Benchmarks</a>
+    <a href="#documentation">Documentation</a>
+    <a href="#github">GitHub</a>
+  </div>
+</nav>
+
+<section id="overview" class="md-sec">
+  <div class="w">
+    <h2 class="d2 md-question">Can very different living signals be studied by one model without being mistaken for language?</h2>
+    <div class="split md-split md-aims">
+      <p>That is the scientific objective. Sound, voltage, chemistry and seasonal change each have their own instruments and specialists. We want to know whether they share any structure that can be measured, and we want a model that can report that they do not.</p>
+      <p>The technical direction is federated. Recordings stay with the people and places that made them. Each node trains locally and sends back a signed update to the weights. People read every proposed merge before it becomes a version.</p>
+    </div>
+    <div class="md-status">
+      {%- for group in model.status %}
+      <div class="md-status-{{ group.name | slugify }}">
+        <h3 class="serif">{{ group.name }}</h3>
+        <ul>
+          {%- for item in group.items %}
+          <li>{{ item }}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endfor %}
+    </div>
+    <p class="md-none">There are no released weights, no benchmark results, no published dataset and, for now, no LICENSE file.</p>
+  </div>
+</section>
+
+<section id="architecture" class="md-sec band">
+  <div class="w">
+    <div class="split md-split md-head">
+      <h2 class="d2">Six layers, one of them built.</h2>
+      <p class="md-side-note">Signals enter at the top and rest on the infrastructure at the bottom. Dashed lines are proposed design. Solid lines are running code. Choose a layer to read what it does and what we have not settled.</p>
+    </div>
+
+    {%- comment -%} Bands and their descriptions. model.js shows one description at a time; without it all are open. {%- endcomment %}
+    <div class="md-arch" role="group" aria-label="Model architecture, six layers from input to infrastructure" data-arch>
+      <div class="md-signals" aria-hidden="true">
+        <span></span>
+        <span class="md-signal-names"><span>Acoustic</span><span>Electrical</span><span>Molecular</span><span>Ecological</span><span>Language</span></span>
+      </div>
+      {%- for layer in model.layers %}
+      {%- assign state = layer.status | slugify %}
+      <button type="button" class="md-band md-is-{{ state }}" id="layer-{{ forloop.index }}" aria-controls="layer-{{ forloop.index }}-text" data-band disabled>
+        <span class="md-band-text">
+          <span class="serif md-band-name">{{ layer.name }}</span>
+          <span class="md-band-short">{{ layer.short }}</span>
+          <span class="md-band-status">{{ layer.status }}</span>
+        </span>
+        <span class="md-band-art">
+          <svg aria-hidden="true" viewBox="0 0 600 120" preserveAspectRatio="none">
+            {%- if layer.trace %}<path class="trace" d="{{ layer.trace }}"/>{% endif %}
+            {%- if layer.dash %}<path class="dash" d="{{ layer.dash }}"/>{% endif %}
+            {%- if layer.solid %}<path class="solid" d="{{ layer.solid }}"/>{% endif %}
+            {%- if layer.dots %}<path class="dots" d="{{ layer.dots }}"/>{% endif %}
+          </svg>
+        </span>
+      </button>
+      <div class="md-panel md-is-{{ state }}" id="layer-{{ forloop.index }}-text" data-panel{% if forloop.index == 3 %} data-first{% endif %}>
+        <h3 class="serif">{{ layer.name }}</h3>
+        <div>
+          <p class="md-label">What it does</p>
+          <p>{{ layer.does }}</p>
+        </div>
+        <div>
+          <p class="md-label">Open design question</p>
+          <p class="serif md-ask">{{ layer.ask }}</p>
+        </div>
+        <div>
+          <p class="md-label">Status: <span class="md-word">{{ layer.status }}</span></p>
+          <p class="md-state">{{ layer.state }}</p>
+        </div>
+        <div>
+          <p class="md-label">{% if layer.status == 'Proposed' %}Closest thing in the repository{% else %}In the repository{% endif %}</p>
+          <ul>
+            {%- for path in layer.paths %}
+            <li><a class="link md-path" href="{{ eco.blob }}{{ path }}">{{ path }}</a></li>
+            {%- endfor %}
+          </ul>
+        </div>
+      </div>
+      {%- endfor %}
+      <p class="quiet md-arch-note">Traces are schematic, not recorded data. In the alignment layer, the cross marks a pair that failed its test.</p>
+    </div>
+
+    <div class="md-round">
+      <h3 class="d3">One federated round</h3>
+      <p class="md-round-note">This is the part that runs. The command <code>pnpm demo:round</code> takes three mock nodes through all six steps on your own machine.</p>
+      <ol class="md-steps">
+        {%- for step in model.round %}
+        <li>
+          <svg{% if step.simulated %} class="simulated"{% endif %} aria-hidden="true" width="132" height="60" viewBox="0 0 132 60">{{ step.art }}</svg>
+          <h4 class="serif">{{ forloop.index }}. {{ step.name }}</h4>
+          <span class="md-who">{{ step.who }}</span>
+          <p>{{ step.text }}</p>
+          <a href="{{ eco.blob }}{{ step.path }}">{{ step.path }}</a>
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="families" class="md-sec">
+  <div class="w">
+    <div class="split md-split md-head">
+      <h2 class="d2">Five planned families.</h2>
+      <p class="md-side-note">Each family pairs one kind of signal with a first question narrow enough to fail. All five are proposed. None has a trained model or a dataset.</p>
+    </div>
+    <div class="md-families">
+      {%- for family in model.families %}
+      <article>
+        <svg class="md-tone-{{ family.tone }}" aria-hidden="true" viewBox="0 0 360 110" preserveAspectRatio="none"><path d="{{ family.trace }}"/></svg>
+        <div>
+          <h3 class="serif">{{ family.name }}</h3>
+          <p class="md-family-status">{{ family.status }}</p>
+        </div>
+        <p class="md-input"><span>Input</span>{{ family.input }}</p>
+        <p class="serif md-first"><span>First question</span>{{ family.question }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="releases" class="md-sec band">
+  <div class="w">
+    <div class="md-release-head">
+      <div>
+        {%- if model.releases.size == 0 %}
+        <h2 class="d2">No model has been released.</h2>
+        <p>When one is, it will be listed here with everything needed to check it. No version will appear without a model card, a changelog and an evaluation.</p>
+        {%- else %}
+        <h2 class="d2">Model releases.</h2>
+        <p>No version appears without a model card, a changelog and an evaluation.</p>
+        {%- endif %}
+      </div>
+      {%- if preview %}
+      <button type="button" class="md-preview" data-preview data-label-on="Remove the sample release" hidden>Preview with a sample release</button>
+      {%- endif %}
+    </div>
+
+    <div class="scroll-x md-release-table" tabindex="0" role="region" aria-label="Model releases">
+      <table class="md-table">
+        <caption>
+          {%- if model.releases.size == 0 -%}
+          <span data-empty>Model releases. The list is empty.</span>
+          {%- if preview %}<span data-sample hidden>Sample entry shown to preview the layout. It is not a release.</span>{% endif %}
+          {%- else -%}
+          Model releases, newest first.
+          {%- endif -%}
+        </caption>
+        <thead>
+          <tr><th scope="col">Version</th><th scope="col">Release date</th><th scope="col">Model card</th><th scope="col">Changelog</th><th scope="col">Weights</th><th scope="col">Evaluation</th></tr>
+        </thead>
+        <tbody>
+          {%- if model.releases.size == 0 %}
+          <tr class="md-empty" data-empty><th scope="row">None</th><td>None</td><td>None written</td><td>Empty</td><td>None to download</td><td>Not run</td></tr>
+          {%- endif %}
+          {%- for release in releases %}
+          <tr{% if preview %} data-sample hidden{% endif %}>
+            <th scope="row">{{ release.version }}{% if preview %}<br>{% include tag.html kind="sample" %}{% endif %}</th>
+            <td class="md-date">{{ release.date | date: "%-d %B %Y" }}</td>
+            <td>{% if release.card_url %}<a class="md-a" href="{{ release.card_url }}">{{ release.card }}</a>{% else %}{{ release.card }}{% endif %}<br>{{ release.card_note }}</td>
+            <td>
+              {%- unless preview %}<a class="md-a" href="#changelog-{{ forloop.index }}" data-log-link>Read changelog</a>{% endunless -%}
+              <button type="button" class="md-log-button" data-log aria-controls="changelog-{{ forloop.index }}" aria-expanded="false" hidden><span data-log-word>Read changelog</span></button>
+            </td>
+            <td class="md-any">{% if release.file_url %}<a class="md-a" href="{{ release.file_url }}">{{ release.file }}</a>{% else %}{{ release.file }}{% endif %}<br>{{ release.size }}<br>sha256 {{ release.sha256 }}</td>
+            <td>{% if release.evaluation_url %}<a class="md-a" href="{{ release.evaluation_url }}">{{ release.protocol }}</a>{% else %}{{ release.protocol }}{% endif %}<br>{{ release.score }}, {{ release.interval }}</td>
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {%- for release in releases %}
+    <div class="split md-split md-log{% if preview %} md-log-sample{% endif %}" id="changelog-{{ forloop.index }}"{% if preview %} hidden{% endif %}>
+      <div class="md-log-text">
+        {%- if preview %}{% include tag.html kind="sample" %}{% endif %}
+        <h3 class="serif">Changelog for {{ release.version }}</h3>
+        <p>{{ release.summary }}</p>
+        <p>{{ release.problems }}</p>
+      </div>
+      <dl>
+        {%- for row in release.record %}
+        <div><dt>{{ row.name }}</dt><dd>{{ row.value }}</dd></div>
+        {%- endfor %}
+      </dl>
+    </div>
+    {%- endfor %}
+    <p class="md-record">A version’s number, parent, changelog, licence and checkpoint are already defined in <a class="md-a" href="{{ eco.blob }}packages/shared-protocol/src/model.ts">packages/shared-protocol/src/model.ts</a>. The model card and the evaluation are not yet. The version numbers you will see when you run the platform locally are test data.</p>
+  </div>
+</section>
+
+<section id="benchmarks" class="md-sec">
+  <div class="w">
+    <div class="split md-split">
+      <div>
+        {%- if model.benchmarks.size == 0 %}
+        <h2 class="d2">There are no results yet, so here are the rules.</h2>
+        <p class="md-rules-note">We would like the evaluation protocol to be argued over before there is a score to defend. It is a proposed draft and is not in the repository yet.</p>
+        {%- else %}
+        <h2 class="d2">Benchmark results, and the rules behind them.</h2>
+        {%- endif %}
+        <ol class="md-rules">
+          {%- for rule in model.protocol %}
+          <li>
+            <span class="serif md-number" aria-hidden="true">{{ forloop.index }}</span>
+            <div>
+              <h3 class="serif">{{ rule.name }}</h3>
+              <p>{{ rule.text }}</p>
+            </div>
+          </li>
+          {%- endfor %}
+        </ol>
+        <a class="link md-comment" href="{{ eco.new_issue }}?title=Evaluation%20protocol%3A%20">Comment on the protocol in a GitHub issue</a>
+      </div>
+      <div class="md-sheets">
+        {%- if model.benchmarks.size == 0 %}
+        <div class="md-sheet on-parchment">
+          <h3 class="d3">What a result must report</h3>
+          <p>A blank sheet. If a line cannot be filled in, the result is not listed.</p>
+          <dl>
+            {%- for line in model.sheet %}
+            <div><dt>{{ line.name }}</dt><dd>{{ line.blank }}</dd></div>
+            {%- endfor %}
+          </dl>
+        </div>
+        {%- endif %}
+        {%- for result in model.benchmarks %}
+        <div class="md-sheet on-parchment">
+          <h3 class="d3">{{ result.name }}</h3>
+          <dl>
+            {%- for line in model.sheet %}
+            <div><dt>{{ line.name }}</dt><dd>{{ result[line.id] }}</dd></div>
+            {%- endfor %}
+          </dl>
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="documentation" class="md-sec band">
+  <div class="w">
+    <div class="split md-split md-head">
+      <h2 class="d2">Run it yourself.</h2>
+      <p class="md-side-note">You need Node 22.12 or later and pnpm 10. No account and no configuration file are required for a local run.</p>
+    </div>
+    <div class="chips md-topics" role="group" aria-label="Documentation topic" data-topics hidden>
+      {%- for guide in model.guides %}
+      <button type="button" class="chip" aria-pressed="false" aria-controls="guide-{{ forloop.index }}">{{ guide.name }}</button>
+      {%- endfor %}
+    </div>
+    <div class="split md-split md-docs">
+      <div class="md-guides" data-guides>
+        {%- for guide in model.guides %}
+        <div class="md-guide" id="guide-{{ forloop.index }}">
+          <p class="md-guide-name" data-guide-name>{{ guide.name }}</p>
+          <p class="md-guide-intro">{{ guide.intro }}</p>
+          {%- for block in guide.blocks %}
+          <div>
+            <div class="md-code-head">
+              <h3 class="serif">{{ block.name }}</h3>
+              <button type="button" class="md-copy" data-copy="{{ block.name }}" aria-label="Copy: {{ block.name }}" hidden>Copy</button>
+            </div>
+            <pre><code>{{ block.code | escape }}</code></pre>
+            <p class="md-code-note">{{ block.note }}</p>
+          </div>
+          {%- endfor %}
+        </div>
+        {%- endfor %}
+      </div>
+      <div class="md-reference">
+        <h3 class="serif" id="services">Services and ports</h3>
+        <div class="scroll-x" tabindex="0" role="region" aria-labelledby="services">
+          <table class="md-table md-services">
+            <thead><tr><th scope="col">Service</th><th scope="col">Port</th><th scope="col">What it holds</th></tr></thead>
+            <tbody>
+              {%- for service in model.services %}
+              <tr><th scope="row"><a class="md-a" href="{{ eco.blob }}{{ service.path }}">{{ service.path }}</a></th><td class="md-port">{{ service.port }}</td><td>{{ service.holds }}</td></tr>
+              {%- endfor %}
+            </tbody>
+          </table>
+        </div>
+        <h3 class="serif md-reading">Longer reading</h3>
+        <ul>
+          {%- for doc in model.reading %}
+          <li><a class="link" href="{{ eco.blob }}{{ doc.path }}">{{ doc.name }}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="github" class="md-sec">
+  <div class="w">
+    <div class="split md-split">
+      <div class="md-licence">
+        <h2 class="d2">The code is public. Its licence is still missing.</h2>
+        <p>The repository has no LICENSE file. The project is meant to be open source, and Apache-2.0 is the licence declared for model versions, but the maintainers have not yet chosen one for the code. Until they do, you can read it, and permission to reuse it has not been formally given.</p>
+        <p>The first commits are dated 23 September 2026.</p>
+        <div class="btns md-licence-links">
+          <a class="btn pri" href="{{ site.github.url }}/contribute">How to contribute</a>
+          <a class="link" href="{{ eco.new_issue }}?title=Choose%20a%20licence%20for%20the%20code">Raise the licence question</a>
+        </div>
+        <p class="quiet">The second link opens a prefilled GitHub issue. You need a GitHub account to post it.</p>
+      </div>
+      <div>
+        <ul class="md-links">
+          {%- for item in model.repository %}
+          <li><a href="{% if item.path %}{{ eco.blob }}{{ item.path }}{% else %}{{ item.url }}{% endif %}"><span class="serif">{{ item.name }}</span><span>{{ item.note }}</span></a></li>
+          {%- endfor %}
+        </ul>
+        <h3 class="serif md-waiting-title">Work that is waiting</h3>
+        <ul class="md-waiting">
+          {%- for item in model.waiting %}
+          <li>{{ item }}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

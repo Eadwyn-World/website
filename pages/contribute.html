@@ -1,0 +1,416 @@
+---
+layout: ecosystem
+title: Contribute
+description: "The open work of the initiative. Every task says when it is done."
+permalink: /contribute
+ground: ink
+section: Contribute
+style: contribute
+script: contribute
+
+# Tasks live in _data/opportunities.yml, profiles in _data/contributor_profiles.yml,
+# the data checklist in _data/data_checklist.yml, the proposal form in _data/proposal_steps.yml.
+
+# The kinds a task may have, in the order of the filter. ?kind= takes the name in lower case with hyphens.
+kinds: [Research question, Research task, Model and code, Experiment, Data, Collaboration, Writing]
+
+# Draft policies, each shown with the status Proposed.
+policies:
+- {name: "Proposal evaluation", text: "Two readers answer three things in public: is the question clear, could the method answer it, and is the risk acceptable? They accept it, return it with changes, or decline it with reasons."}
+- {name: "Scientific review", text: "At least one reviewer works in the field concerned. Reviews are signed unless the reviewer asks for anonymity, and they are published with the author’s reply."}
+- {name: "Maintainers’ duties", text: "Maintainers acknowledge an issue, explain a refusal, declare their own interests, and step back from decisions about their own work."}
+- {name: "Attribution", text: "Contributors are named with what they did, unless they prefer otherwise. The code already lets an update list the knowledge items it learned from, and each item names its contributor."}
+- {name: "Dataset licensing", text: "Each dataset keeps its own licence. One without clear terms for model training is not used, and a withdrawal applies to all future rounds."}
+- {name: "Feedback", text: "Anyone may question a decision in the same issue. A reviewer who was not part of the first decision answers it."}
+
+# What a partner agreement would settle.
+terms:
+- {name: "The question", text: "What is being asked, and who may change it."}
+- {name: "The data", text: "Where it stays, who can read it, and what may be derived from it."}
+- {name: "Publication", text: "That null results are published, and who is named."}
+- {name: "Costs", text: "Who pays for equipment, time and travel."}
+- {name: "Leaving", text: "How either side stops, and what happens to shared work."}
+---
+{%- assign eco = site.data.ecosystem -%}
+{%- assign tasks = site.data.opportunities -%}
+{%- unless eco.show_samples -%}{%- assign tasks = tasks | where: "provenance", "repository" -%}{%- endunless -%}
+{%- assign priorities = tasks | where_exp: "t", "t.priority" | sort: "priority" -%}
+<div class="ct" data-contribute data-new-issue="{{ eco.new_issue }}">
+
+<section class="ct-hero">
+  <div class="w ct-cols ct-cols-end">
+    <div class="ct-intro">
+      <h1 class="d1">Every task here says when it is done.</h1>
+      <p class="ct-lede">This is the open work of the initiative: code{% if site.data.ecosystem.show_samples %}, questions, data and writing{% else %} and questions{% endif %}. Each entry carries one sentence that describes the finished result, so you can judge the size of it before you begin.</p>
+      <div class="btns">
+        <a class="btn pri" href="#board">See the open work</a>
+        <a class="link" href="#propose">Propose research</a>
+        <a class="link" href="#data">Submit data</a>
+      </div>
+    </div>
+    <div class="ct-priorities">
+      <h2 class="d3">Current priorities</h2>
+      <p>The repository names each of these as open. The order is a proposal.</p>
+      <ol class="rows">
+        {%- for t in priorities %}
+        <li>
+          <a class="link" href="#task-{{ t.id }}">{{ t.title | escape }}</a>
+          <p>{{ t.why | escape }}</p>
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="board" class="band ct-board">
+  <div class="w">
+    <div class="ct-profiles">
+      <h2 class="d2"><span data-no-js>Open work</span><span data-js hidden>I am a</span></h2>
+      <div class="chips" role="group" aria-label="Choose a profile to bring matching work to the top" data-js hidden>
+        {%- for p in site.data.contributor_profiles %}
+        <button type="button" class="chip" aria-pressed="false" data-profile="{{ p.id }}" data-heading="{{ p.heading | escape }}">{{ p.name | escape }}</button>
+        {%- endfor %}
+      </div>
+      <p class="body" aria-live="polite" data-profile-line data-js hidden>Choose the closest description and matching work moves to the top. Nothing is hidden from you.</p>
+    </div>
+
+    <div class="ct-layout">
+      <div class="ct-filters ct-stick">
+        <div role="group" aria-label="Filter by kind of work" data-js hidden>
+          <p class="ct-filter-name">Kind of work</p>
+          <div class="ct-options">
+            <button type="button" aria-pressed="true" data-kind=""><span>All kinds</span><span data-n></span></button>
+            {%- for k in page.kinds %}
+            <button type="button" aria-pressed="false" data-kind="{{ k | slugify }}"><span>{{ k }}</span><span data-n></span></button>
+            {%- endfor %}
+          </div>
+        </div>
+        {%- if eco.show_samples %}
+        <div role="group" aria-label="Filter by source">
+          <div data-js hidden>
+            <p class="ct-filter-name">Where it comes from</p>
+            <div class="ct-options">
+              <button type="button" aria-pressed="true" data-source=""><span>Both</span><span data-n></span></button>
+              <button type="button" aria-pressed="false" data-source="repository"><span>In the repository</span><span data-n></span></button>
+              <button type="button" aria-pressed="false" data-source="sample"><span>Sample entry</span><span data-n></span></button>
+            </div>
+          </div>
+          <p class="quiet ct-source-note">Repository tasks are named in its README and architecture documents. Sample entries show the kind of work we expect to post, and nobody is waiting on them yet.</p>
+        </div>
+        {%- endif %}
+      </div>
+
+      <div class="ct-results">
+        <p class="ct-sr" aria-live="polite" data-count></p>
+        <div data-group="first">
+          <h3 class="d3">Open work</h3>
+          <div class="ct-tasks">
+            {%- for t in tasks %}
+            {%- if t.provenance == 'repository' %}{% assign real = true %}{% else %}{% assign real = false %}{% endif %}
+            {%- if real %}{% assign issue_title = t.title %}{% else %}{% assign issue_title = 'Task suggestion: ' | append: t.title %}{% endif %}
+{%- capture issue_body -%}
+{% if real %}I would like to help with this task from the Contribute page.{% else %}This is a sample entry on the Contribute page. I would like to see it become a real task.{% endif %}
+
+**Done when**
+{{ t.done }}
+
+**What is needed**
+{{ t.need }}{% if real %}
+
+Starting point: {{ eco.blob }}{{ t.path }}{% endif %}
+
+**How I would approach it**
+
+{% endcapture %}
+            <article id="task-{{ t.id }}" class="ct-task ct-{{ t.provenance }}" data-task="{{ t.id }}" data-kind-of="{{ t.kind | slugify }}" data-from="{{ t.provenance }}" data-who="{{ t.who | join: ' ' }}">
+              <div class="ct-task-head">
+                <div class="ct-task-name">
+                  {% include tag.html kind=t.provenance %}
+                  <h4>{{ t.title | escape }}</h4>
+                  <span class="ct-kind">{{ t.kind }}</span>
+                </div>
+                <div class="ct-task-done">
+                  <span>Done when</span>
+                  <p>{{ t.done | escape }} <i aria-hidden="true"></i></p>
+                </div>
+              </div>
+              <details name="task"{% if t.priority == 1 %} open{% endif %}>
+                <summary><span class="ct-when-closed">See what it involves</span><span class="ct-when-open">Close the details</span></summary>
+                <div class="ct-panel">
+                  <dl>
+                    <div><dt>What is needed</dt><dd>{{ t.need | escape }}</dd></div>
+                    <div><dt>Who can contribute</dt><dd>{{ t.can | escape }}</dd></div>
+                    <div><dt>Required skills</dt><dd>{{ t.skills | escape }}</dd></div>
+                    <div><dt>Expected outcome</dt><dd>{{ t.outcome | escape }}</dd></div>
+                    <div><dt>How to take part</dt><dd>{{ t.how | escape }}</dd></div>
+                  </dl>
+                  <div class="btns">
+                    <a class="btn pri" href="{{ eco.new_issue }}?title={{ issue_title | url_encode | replace: '+', '%20' }}&amp;body={{ issue_body | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener">{% if real %}Take this up on GitHub{% else %}Suggest making this real{% endif %}</a>
+                    {% if real %}<a class="link" href="{{ eco.blob }}{{ t.path }}">{{ t.path }}</a>{% else %}<a class="link" href="{% include href.html u=t.link.url %}">{{ t.link.label | escape }}</a>{% endif %}
+                  </div>
+                  <p class="quiet">The button opens a prefilled GitHub issue. Nothing is posted until you submit it there.</p>
+                </div>
+              </details>
+            </article>
+            {%- endfor %}
+          </div>
+        </div>
+        <div data-group="rest" hidden>
+          <h3 class="d3">Other open work</h3>
+          <div class="ct-tasks"></div>
+        </div>
+        <div class="ct-none" data-none hidden>
+          <p data-none-for="repository">The repository lists no open work of this kind yet.</p>
+          {%- if eco.show_samples %}
+          <p data-none-for="sample" hidden>There is no sample entry of this kind.</p>
+          {%- endif %}
+          <button type="button" class="btn" data-clear>Show all open work</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="propose" class="sec">
+  <div class="w ct-cols">
+    <div class="ct-propose-text">
+      <h2 class="d2">Propose research</h2>
+      <p class="body"><span data-no-js>A few short answers turn</span><span data-js hidden>Four short steps turn</span> a question into a proposal other people can read, test and improve. A half-formed question is welcome if you can say what would prove it wrong.</p>
+      <p class="body">Eadwyn has no accounts, so you do not need one here. What you type stays on this page until you choose to open it as a public GitHub issue. Posting there takes a free GitHub account<span data-no-js>.</span><span data-js hidden>; without one, the last step gives you the whole proposal as text to keep or pass on.</span></p>
+    </div>
+
+    <div class="ct-form">
+      {%- comment %} Without JavaScript: one plain form that opens the same issue. {% endcomment %}
+      <form action="{{ eco.new_issue }}" method="get" target="_blank" rel="noopener" data-no-js>
+        <label class="ct-field" for="plain-title">
+          <span>Working title</span>
+          <span id="plain-title-help">Plain words, one line.</span>
+          <input id="plain-title" name="title" type="text" maxlength="200" value="Research proposal: " required>
+        </label>
+        <label class="ct-field" for="plain-body">
+          <span>Proposal</span>
+          <span>Write under each heading. This form holds 4,000 characters, because GitHub refuses longer links. A longer proposal can be finished in the issue itself.</span>
+          <textarea id="plain-body" name="body" rows="22" maxlength="4000" required>
+{%- for s in site.data.proposal_steps -%}
+{%- if s.involves %}## Involves
+({{ s.involves | join: ' / ' }})
+
+{% endif -%}
+{%- for f in s.fields -%}
+{%- unless f.id == 'title' %}## {{ f.label }}
+({{ f.help }})
+
+{% endunless -%}
+{%- endfor -%}
+{%- endfor -%}
+</textarea>
+        </label>
+        <button type="submit" class="btn pri">Open as a GitHub issue</button>
+      </form>
+
+      <form novalidate data-proposal data-js hidden>
+        <ol class="ct-steps" aria-label="Steps">
+          {%- for s in site.data.proposal_steps %}
+          <li><button type="button" data-go="{{ forloop.index0 }}"{% if forloop.first %} aria-current="step"{% endif %}>{{ forloop.index }}. {{ s.name }}</button></li>
+          {%- endfor %}
+          {%- assign review = site.data.proposal_steps | size %}
+          <li><button type="button" data-go="{{ review }}">{{ review | plus: 1 }}. Review</button></li>
+        </ol>
+
+        {%- for s in site.data.proposal_steps %}
+        <div data-step{% unless forloop.first %} hidden{% endunless %}>
+          <h3 class="d3" tabindex="-1">{{ s.title | escape }}</h3>
+          {%- if s.involves %}
+          <div class="ct-involves" role="group" aria-label="What the work involves" data-involves>
+            <p>What does the work involve?</p>
+            <div class="chips">
+              {%- for i in s.involves %}
+              <button type="button" class="chip" aria-pressed="false">{{ i | escape }}</button>
+              {%- endfor %}
+            </div>
+            <p class="ct-error" role="alert" hidden>Choose the closest description.</p>
+          </div>
+          {%- endif %}
+          {%- for f in s.fields %}
+          <div class="ct-field">
+            <label for="p-{{ f.id }}">{{ f.label | escape }}</label>
+            <span id="p-{{ f.id }}-help">{{ f.help | escape }}</span>
+            {%- capture attrs %}id="p-{{ f.id }}" data-field="{{ f.id }}" data-label="{{ f.label | escape }}" data-min="{{ f.min }}"{% if f.only_if_involved %} data-only-if-involved{% endif %} aria-describedby="p-{{ f.id }}-help"{% endcapture %}
+            {% if f.rows == 1 %}<input type="text" maxlength="200" {{ attrs }}>{% else %}<textarea rows="{{ f.rows }}" {{ attrs }}></textarea>{% endif %}
+            <span class="ct-error" id="p-{{ f.id }}-error" role="alert" hidden>{{ f.error | escape }}</span>
+          </div>
+          {%- endfor %}
+        </div>
+        {%- endfor %}
+
+        <div data-step hidden>
+          <h3 class="d3" tabindex="-1">Read it once as a stranger would</h3>
+          <dl class="ct-summary" data-summary></dl>
+          <p class="ct-too-long" data-too-long hidden>The proposal is too long to travel in a link. The issue will open with its title, and you can paste the plain text below into it.</p>
+          <div class="btns">
+            <a class="btn pri" href="{{ eco.new_issue }}" target="_blank" rel="noopener" data-send>Open as a GitHub issue</a>
+            <button type="button" class="link" aria-expanded="false" aria-controls="p-plain" data-plain-toggle>Show as plain text</button>
+          </div>
+          <p class="body ct-sent" role="status" data-sent></p>
+          <pre id="p-plain" tabindex="0" role="region" aria-label="Proposal as plain text" data-plain hidden></pre>
+        </div>
+
+        <div class="btns ct-move">
+          <button type="submit" class="btn pri" data-next>Continue</button>
+          <button type="button" class="btn ct-back" data-back hidden>Back</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% assign ask_count = 0 -%}
+{%- capture missing -%}
+{%- for c in site.data.data_checklist -%}{%- for i in c.items -%}{%- assign ask_count = ask_count | plus: 1 -%}{{ i.missing }}{% unless forloop.last and forloop.parentloop.last %}, {% endunless %}{%- endfor -%}{%- endfor -%}
+{%- endcapture -%}
+{%- capture data_body -%}
+**What the data is**
+
+**Who holds it, and under what licence**
+
+**Checklist**
+{% for c in site.data.data_checklist %}{% for i in c.items %}- [ ] {{ i.text }}
+{% endfor %}{% endfor %}
+Please do not attach raw data or exact locations of sensitive species or sites.
+{%- endcapture -%}
+<section id="data" class="band sec">
+  <div class="w">
+    <div class="split ct-data-head">
+      <h2 class="d2">Submit data</h2>
+      <p class="body">You submit a description of the data, and the recordings stay with you. The federation is designed to train where data lives, and its protocol has no field for raw data. Eadwyn hosts no dataset today, so please do not attach files to the issue.</p>
+    </div>
+    <div class="ct-layout" data-checklist data-body="{{ data_body | escape }}">
+      <div class="ct-checks">
+        {%- for c in site.data.data_checklist %}
+        <div role="group" aria-label="{{ c.name | escape }}">
+          <h3 class="d3">{{ c.name | escape }}</h3>
+          <div class="ct-check-list">
+            {%- for i in c.items %}
+            <label><input type="checkbox" autocomplete="off" data-missing="{{ i.missing | escape }}" data-js hidden><span>{{ i.text | escape }}</span></label>
+            {%- endfor %}
+          </div>
+        </div>
+        {%- endfor %}
+      </div>
+      <div class="ct-verdict ct-stick" data-verdict>
+        <p class="ct-check-count" data-js hidden><span data-done>0</span> of {{ ask_count }} confirmed</p>
+        <p class="ct-check-result" role="status" data-result data-js hidden>Missing: {{ missing }}.</p>
+        <p data-result-note>You can ask for help with a gap. An honest “unknown” is more useful than a guess.</p>
+        <a class="btn pri" href="{{ eco.new_issue }}?title={{ 'Dataset submission: [NAME]' | url_encode | replace: '+', '%20' }}&amp;body={{ data_body | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener" data-data-link>Describe the dataset</a>
+        <p class="quiet">Opens a prefilled public GitHub issue with this checklist. Leave out exact locations of sensitive species or sites. The checklist is proposed policy and gives no legal clearance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="governance" class="sec">
+  <div class="w">
+    <h2 class="d2 ct-gov-title">How a contribution is reviewed</h2>
+    <div class="ct-cols">
+      <div class="ct-rule">
+        <span class="status status-built">Built</span>
+        <h3 class="d3">Two people must approve a model merge. One rejection ends it.</h3>
+        <div class="ct-votes">
+          <div>
+            <svg aria-hidden="true" width="68" height="30" viewBox="0 0 68 30" fill="none" stroke-width="1.6"><path class="ct-box" d="M1 1h28v28H1zM39 1h28v28H39z"/><path class="ct-yes" d="M8 15l5 5 9-11M46 15l5 5 9-11"/></svg>
+            <p><strong>Two approvals</strong><br><span>Approved. Governance asks the coordinator to publish.</span></p>
+          </div>
+          <div>
+            <svg aria-hidden="true" width="68" height="30" viewBox="0 0 68 30" fill="none" stroke-width="1.6"><path class="ct-box" d="M1 1h28v28H1zM39 1h28v28H39z"/><path class="ct-yes" d="M8 15l5 5 9-11"/></svg>
+            <p><strong>One approval</strong><br><span>Pending. It waits for a second reviewer.</span></p>
+          </div>
+          <div>
+            <svg aria-hidden="true" width="68" height="30" viewBox="0 0 68 30" fill="none" stroke-width="1.6"><path class="ct-box" d="M1 1h28v28H1zM39 1h28v28H39z"/><path class="ct-yes" d="M8 15l5 5 9-11"/><path class="ct-no" d="M47 9l12 12M59 9l-12 12"/></svg>
+            <p><strong>One rejection</strong><br><span>Rejected, even after one approval. The record stays in the log.</span></p>
+          </div>
+        </div>
+        <p class="ct-rule-note">Each reviewer decides once and writes a rationale. Decisions are appended to a log and never overwritten, and a rejected candidate cannot return to review. These numbers are the default settings of the governance service.</p>
+        <a class="link" href="{{ eco.blob }}apps/governance/src/domain/review.ts">Read the rule in the code</a>
+      </div>
+      <div class="ct-policies">
+        <p class="body">Everything outside model merges is a proposal, open to change until maintainers adopt it in the repository.</p>
+        <ul class="rows">
+          {%- for p in page.policies %}
+          <li>
+            <h3 class="serif">{{ p.name | escape }}</h3>
+            <span class="status">Proposed</span>
+            <p>{{ p.text | escape }}</p>
+          </li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guidelines" class="sec ct-guidelines">
+  <div class="w">
+    <h2 class="d2">Contribution guidelines</h2>
+    <p class="body">The repository has no CONTRIBUTING file yet. The commands below are real, and the writing and data guidance is a first draft for maintainers to adopt.</p>
+    <div class="ct-guides">
+      <div>
+        <h3 class="d3">Code</h3>
+        <ul>
+          <li>Open an issue before a large change, and quote the “done when” sentence.</li>
+          <li>Run <code>pnpm check</code> for lint, types and tests, and <code>pnpm demo:round</code> for a full federated round.</li>
+          <li>Pull requests run the same checks. Contract tests run on Node and inside the Workers runtime.</li>
+          <li>A change to a structural decision comes with a record in <code>docs/decisions</code>.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="d3">Research and writing</h3>
+        <ul>
+          <li>Separate what was observed from what it might mean.</li>
+          <li>Say what result would count against the idea.</li>
+          <li>Cite sources a reader can reach, and name the uncertainty beside the claim.</li>
+          <li>Say “signal” until there is evidence for “communication”. Mark fiction as fiction.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="d3">Conduct and credit</h3>
+        <ul>
+          <li>Criticise the work with reasons, and leave the person out of it.</li>
+          <li>Disclose funding, affiliations and any use of generative tools.</li>
+          <li>List everyone who contributed and what they did, with their permission.</li>
+          <li>No LICENSE file exists yet. Ask in the issue about terms before you give substantial work.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% capture partner_body -%}
+**Who we are**
+
+**The question we would like to work on**
+
+**What data or site we have, and where it must stay**
+
+**What we would need from Eadwyn**
+{% endcapture -%}
+<section id="partner" class="band sec">
+  <div class="w split">
+    <div class="ct-partner">
+      <h2 class="d2">Become a research partner</h2>
+      <p class="body">For laboratories, field stations, archives and community groups that want to work on a question over months. No partnership has been announced. A first conversation settles whether the question, the data and the people fit.</p>
+      <a class="btn pri" href="{{ eco.new_issue }}?title={{ 'Research partner: [INSTITUTION]' | url_encode | replace: '+', '%20' }}&amp;body={{ partner_body | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener">Start a partner issue</a>
+      <p class="quiet">Opens a prefilled public GitHub issue. Keep confidential details out of it. For a private first message, write to <a href="mailto:{{ eco.email }}">{{ eco.email }}</a>.</p>
+    </div>
+    <div>
+      <h3 class="d3 ct-terms-title">What we would agree in writing first</h3>
+      <ul class="rows ct-terms">
+        {%- for t in page.terms %}
+        <li><span>{{ t.name | escape }}</span><span>{{ t.text | escape }}</span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+</div>

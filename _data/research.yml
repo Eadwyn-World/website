@@ -1,0 +1,177 @@
+# The research library. One entry per item, newest first; samples last.
+#
+# provenance: repository  a real document in the model repository, at the url below
+#             published   an article on this site (a file in _research); needs a date
+#             sample      placeholder showing the format. Never presented as real.
+#                         Hide all of them with show_samples in _data/ecosystem.yml.
+# url starting with "/" is a page on this site; leave url out to show an outline instead.
+# minutes, tags and outline are optional.
+
+- id: architecture
+  provenance: repository
+  title: "Architecture overview: how the federation learns"
+  type: "Technical report"
+  field: "Multimodal AI"
+  author: "Eadwyn maintainers"
+  date: "23 September 2026"
+  minutes: 5
+  summary: "Nodes learn locally, only signed updates travel, and people decide every merge. The contracts, services and trust boundaries behind that loop."
+  tags: ["federation","services","trust boundaries"]
+  url: "https://github.com/Eadwyn-World/model/blob/HEAD/docs/architecture/overview.md"
+  link: "Read on GitHub"
+
+- id: node-roles
+  provenance: repository
+  title: "Node roles: what a training node is trusted to do"
+  type: "Technical report"
+  field: "Multimodal AI"
+  author: "Eadwyn maintainers"
+  date: "23 September 2026"
+  minutes: 2
+  summary: "Pods, homes, field devices and labs, and the narrow set of things each may do in a round."
+  tags: ["nodes","identity","training rounds"]
+  url: "https://github.com/Eadwyn-World/model/blob/HEAD/docs/architecture/node-roles.md"
+  link: "Read on GitHub"
+
+- id: philosophy
+  provenance: repository
+  title: "The philosophy of the Eadwyn model"
+  type: "Statement of principles"
+  field: "Multimodal AI"
+  author: "Eadwyn maintainers"
+  date: "23 September 2026"
+  minutes: 5
+  summary: "Eight commitments the code has to keep, with the place in the repository where each one lives. The commitments are drawn from the novel, and the page says so."
+  tags: ["governance","provenance","commons"]
+  url: "https://github.com/Eadwyn-World/model/blob/HEAD/docs/philosophy.md"
+  link: "Read on GitHub"
+
+- id: adr-1
+  provenance: repository
+  title: "ADR 0001: One repository, multiple deployable services"
+  type: "Decision record"
+  field: "Multimodal AI"
+  author: "Eadwyn maintainers"
+  date: "23 September 2026"
+  minutes: 2
+  summary: "Why the platform is one codebase with separate deployables, and why the lines between proposing, reviewing and serving stay visible."
+  tags: ["monorepo","contracts","decisions"]
+  url: "https://github.com/Eadwyn-World/model/blob/HEAD/docs/decisions/0001-monorepo.md"
+  link: "Read on GitHub"
+
+- id: adr-3
+  provenance: repository
+  title: "ADR 0003: Run the platform on Cloudflare Workers"
+  type: "Decision record"
+  field: "Multimodal AI"
+  author: "Eadwyn maintainers"
+  date: "23 September 2026"
+  minutes: 3
+  summary: "How each service gained a second runtime while its logic stayed portable, and what that choice costs an operator."
+  tags: ["infrastructure","storage","decisions"]
+  url: "https://github.com/Eadwyn-World/model/blob/HEAD/docs/decisions/0003-cloudflare.md"
+  link: "Read on GitHub"
+
+- id: deploy
+  provenance: repository
+  title: "Deploying Eadwyn on Cloudflare"
+  type: "Technical guide"
+  field: "Multimodal AI"
+  author: "Eadwyn maintainers"
+  date: "23 September 2026"
+  minutes: 7
+  summary: "A runbook for local development, one-time account setup and deployment. Training stays on the nodes throughout."
+  tags: ["deployment","operations","runbook"]
+  url: "https://github.com/Eadwyn-World/model/blob/HEAD/docs/deploy/cloudflare.md"
+  link: "Read on GitHub"
+
+- id: shared-representation
+  provenance: sample
+  title: "What would count as a shared representation?"
+  type: "Literature review"
+  field: "Representation Learning"
+  author: "[AUTHOR NAME], [INSTITUTION]"
+  date: "[DATE]"
+  minutes: 5
+  summary: "Two signals can land close together in a model and still have nothing to say to each other. A review of what evidence would be needed."
+  tags: ["evidence","alignment","controls"]
+  url: "/research/shared-representation"
+  link: "Read the review"
+
+- id: dawn-chorus
+  provenance: sample
+  title: "Annotating dawn choruses without naming the meaning"
+  type: "Research proposal"
+  field: "Bioacoustics"
+  author: "[AUTHOR NAME], [INSTITUTION]"
+  date: "[DATE]"
+  minutes: 4
+  summary: "A labelling scheme that records context and behaviour and leaves interpretation as a separate, reviewable layer."
+  tags: ["annotation","birdsong","metadata"]
+  outline:
+    - "The problem with labels that already contain an interpretation"
+    - "Three layers: sound, context, interpretation"
+    - "How two annotators would be compared"
+    - "What the proposal needs: recordings, consent, reviewers"
+
+- id: electrode-drift
+  provenance: sample
+  title: "Telling fungal spikes from electrode drift"
+  type: "Research note"
+  field: "Fungal Networks"
+  author: "[AUTHOR NAME], [INSTITUTION]"
+  date: "[DATE]"
+  minutes: 3
+  summary: "A short note on the controls a mycelial recording needs before anyone counts a spike."
+  tags: ["controls","mycelium","artefacts"]
+  outline:
+    - "Common sources of slow voltage change"
+    - "Dead-substrate and no-substrate controls"
+    - "What a reader should be able to check in the raw trace"
+
+- id: wound-response
+  provenance: sample
+  title: "Does a wound response survive a change of electrode?"
+  type: "Experiment"
+  field: "Plant Electrophysiology"
+  author: "[AUTHOR NAME], [INSTITUTION]"
+  date: "[DATE]"
+  minutes: 5
+  summary: "A design that records the same leaf wound with surface and inserted electrodes, with the analysis fixed before recording."
+  tags: ["replication","preregistration","plants"]
+  outline:
+    - "Question and prediction, stated in advance"
+    - "Plants, instruments and calibration"
+    - "Analysis plan and stopping rule"
+    - "Results: [NOT RUN]"
+
+- id: logger-datasheet
+  provenance: sample
+  title: "A datasheet for tide, light and pressure loggers"
+  type: "Dataset documentation"
+  field: "Environmental Intelligence"
+  author: "[AUTHOR NAME], [INSTITUTION]"
+  date: "[DATE]"
+  minutes: 4
+  summary: "The documentation a background-conditions dataset would carry: instruments, drift, gaps, permissions and licence."
+  tags: ["datasheet","calibration","licensing"]
+  outline:
+    - "Where, when and with which instruments"
+    - "Calibration dates and known drift"
+    - "Gaps, and how they are marked"
+    - "Permissions, licence and a contact for withdrawal"
+
+- id: whistle
+  provenance: sample
+  title: "What a whistle can and cannot tell us"
+  type: "Accessible essay"
+  field: "Animal Communication"
+  author: "[AUTHOR NAME], [INSTITUTION]"
+  date: "[DATE]"
+  minutes: 5
+  summary: "For readers new to the field: how researchers move from hearing a pattern to testing whether another animal uses it."
+  tags: ["introduction","dolphins","inference"]
+  outline:
+    - "Hearing a pattern is the easy part"
+    - "Playback, and why it matters"
+    - "The gap between use and meaning"

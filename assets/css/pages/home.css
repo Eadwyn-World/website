@@ -1,0 +1,101 @@
+/* Home. Classes start with hm-. Shared classes and colours come from _sass/ecosystem/_base.scss. */
+
+.hm-sec { padding: clamp(72px, 7.5vw, 108px) 0; }
+.hm-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+.hm-stack .btns { gap: 14px 24px; }
+.hm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Signal drawings */
+.hm-trace svg, .hm-domain svg { display: block; width: 100%; fill: none; stroke: var(--text); stroke-width: 1.4; }
+.eco .hm-teal { stroke: var(--teal); }
+.eco .hm-amber { stroke: var(--amber); }
+
+/* Opening */
+.hm-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 64px;
+  min-height: 820px;
+  padding-top: clamp(72px, 9vw, 128px);
+  background:
+    linear-gradient(90deg, rgba(11, 21, 17, .9) 0%, rgba(11, 21, 17, .6) 46%, rgba(11, 21, 17, .12) 80%),
+    linear-gradient(180deg, rgba(11, 21, 17, .1) 50%, #0b1511 92%),
+    url(../../img/site/the-world.jpg) 60% 0 / cover no-repeat;
+}
+.hm-hero-text { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+.hm-hero h1 { max-width: 9.5ch; font-weight: 300; font-size: clamp(54px, 9.2vw, 136px); line-height: .94; letter-spacing: -.025em; }
+.hm-hero-text p { max-width: 54ch; font-size: clamp(18px, 1.5vw, 21px); }
+.hm-hero .link { color: var(--text); }
+
+.hm-strip { padding: 26px 0 30px; border-top: 1px solid var(--rule); background: var(--bg); }
+.hm-traces { display: flex; flex-direction: column; gap: 6px; }
+.hm-trace { display: grid; grid-template-columns: minmax(118px, 176px) minmax(0, 1fr); align-items: center; gap: 16px; font-size: 14px; font-weight: 500; }
+.hm-trace svg { height: 40px; }
+.eco .hm-strip .quiet { margin-top: 18px; }
+
+/* The question */
+.hm-question { padding: clamp(88px, 9vw, 130px) 0; }
+.hm-question .w { display: flex; flex-direction: column; gap: 40px; }
+.hm-ask { max-width: 19ch; font-style: italic; font-weight: 300; font-size: clamp(36px, 5.6vw, 82px); line-height: 1.08; letter-spacing: -.015em; text-wrap: balance; }
+.hm-answer { align-self: flex-end; max-width: 46ch; color: var(--body); font-size: 18px; line-height: 1.7; }
+
+/* Domains */
+.hm-domains { padding-bottom: clamp(72px, 7.5vw, 108px); }
+.hm-domains > .w { display: flex; flex-direction: column; gap: 48px; }
+.hm-domains .split { align-items: end; }
+.hm-filter { position: relative; display: flex; flex-direction: column; gap: 14px; }
+.hm-filter .body, .hm-stack .body { max-width: 52ch; }
+.hm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 24px 40px; }
+.hm-domain { display: flex; flex-direction: column; gap: 18px; padding: 28px 0 40px; border-top: 1px solid var(--text); transition: opacity .25s ease; }
+.hm-domain[data-dim] { opacity: .24; }
+.hm-domain svg { height: 110px; }
+.hm-domain h3 { line-height: 1.12; }
+
+/* Model */
+.hm-facts { width: 100%; font-size: 16px; }
+.hm-facts > div { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(0, 2fr); gap: 20px; padding: 14px 0; }
+.hm-facts dt { color: var(--quiet); }
+.hm-layers { align-self: start; }
+.hm-layers > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; padding: 18px 0; }
+.hm-layers .serif { font-size: 24px; line-height: 1.2; }
+.hm-layers .status { padding-top: 6px; }
+.hm-layers .status:not(.status-built, .status-partly) { color: var(--quiet); }
+.hm-layers p { grid-column: 1 / -1; color: #b9b4a5; font-size: 16px; }
+
+/* Library */
+.hm-library > .w { display: flex; flex-direction: column; gap: 40px; }
+.hm-library-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
+.hm-entry { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px 48px; }
+.rows > .hm-entry { padding: 32px 0; }
+.hm-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; color: #b9b4a5; font-size: 15px; line-height: 1.5; }
+.hm-entry h3 { line-height: 1.18; text-wrap: pretty; }
+.hm-entry .body { margin-bottom: 6px; }
+
+/* The novel */
+.hm-novel { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); align-items: center; gap: 56px clamp(40px, 7vw, 112px); }
+.eco .hm-novel img { display: block; width: 100%; max-width: 400px; height: auto; aspect-ratio: 330 / 520; object-fit: cover; border-radius: 0 120px 0 0; }
+.hm-novel .hm-stack { gap: 26px; }
+.hm-blurb { max-width: 36ch; font-size: 23px; line-height: 1.5; }
+.hm-aside { max-width: 54ch; color: var(--quiet); }
+
+/* The manifesto */
+.hm-manifesto { padding: clamp(80px, 9vw, 130px) 0; }
+.hm-manifesto > .w { display: flex; flex-direction: column; gap: 44px; }
+.hm-manifesto .split { align-items: end; }
+.hm-creed { max-width: 17ch; font-weight: 300; font-size: clamp(38px, 6vw, 88px); line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; }
+.hm-creed-note { max-width: 52ch; color: #4a4336; font-size: 19px; line-height: 1.7; }
+
+/* Ways in */
+.hm-stack .hm-account { max-width: 46ch; }
+.hm-roles > li { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 6px 40px; padding: 22px 0; }
+.hm-roles .serif { font-size: 26px; line-height: 1.2; }
+.hm-roles p { color: var(--body); }
+
+@media (max-width: 1200px) {
+  .hm-hero {
+    background:
+      linear-gradient(180deg, rgba(11, 21, 17, .62) 0%, rgba(11, 21, 17, .7) 60%, #0b1511 92%),
+      url(../../img/site/the-world.jpg) 62% 0 / cover no-repeat;
+  }
+}

@@ -7,10 +7,22 @@ permalink:           /:title
 plugins:             [jekyll-sitemap, jekyll-feed, jekyll-seo-tag]
 
 # Customise atom feed settings (this is where Jekyll-Feed gets configuration information)
-title:		           "The World of Eadwyn"
-description:	       "Eadwyn is a visionary world where nature, technology, and humanity evolve as one."
+title:		           "Eadwyn"
+tagline:             "Beyond Human Language"
+description:	       "An open research initiative exploring the foundations of communication and intelligence across biological life, ecosystems and human language."
 author:              "Eadwyn"
 
 # RSS 2.0 can be used instead of Atom by uncommenting following two lines
 #feed:
 #  path: rss-feed.xml
+
+# Research articles: one file each in _research, shown at /research/<name>
+collections:
+  research:
+    output: true
+    permalink: /research/:name
+
+# What every research article needs, so its file holds only its own content
+defaults:
+  - scope: {path: "", type: research}
+    values: {layout: article, ground: parchment, section: Research, style: article, script: article}

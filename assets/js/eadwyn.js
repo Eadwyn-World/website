@@ -1,17 +1,6 @@
 (function () {
   'use strict';
 
-  // Mobile menu
-  var nav = document.querySelector('.nav');
-  var toggle = document.querySelector('.nav-toggle');
-  if (nav && toggle) {
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.textContent = open ? 'Close' : 'Menu';
-    });
-  }
-
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Statements fade up one per scroll stop

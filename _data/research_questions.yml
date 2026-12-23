@@ -1,0 +1,31 @@
+# Open questions at the foot of /research. Each one links to a prefilled GitHub issue.
+#
+# question   the question, as one sentence
+# helps      what would help answer it
+# fields     names from research_fields.yml
+#
+# If you add or remove one, also change the word "Six" in pages/research.html.
+
+- question: "What evidence would show that two very different signals share structure, and do not merely sit close together in a model?"
+  helps: "A test that fails on matched noise and on shuffled pairs, and passes on recordings from a site the model has never seen."
+  fields: ["Representation Learning", "Multimodal AI"]
+
+- question: "How can a signal be annotated so that its interpretation stays separate from its description?"
+  helps: "Annotators who disagree about meaning and still agree about what was recorded, when, and in what context."
+  fields: ["Bioacoustics", "Animal Communication"]
+
+- question: "Which properties of plant electrical activity can be reproduced across electrodes, species and laboratories?"
+  helps: "The same protocol run in at least two laboratories, with raw traces and failed runs published."
+  fields: ["Plant Electrophysiology"]
+
+- question: "Do spike-like events in fungal recordings carry information that other parts of the network use?"
+  helps: "A change downstream that follows the event, and disappears when the event is blocked."
+  fields: ["Fungal Networks", "Microbiology"]
+
+- question: "Can a model trained where the data lives learn as well as one trained on pooled data, when every site records differently?"
+  helps: "A comparison on an openly licensed dataset, with the result reported for each site as well as on average."
+  fields: ["Multimodal AI"]
+
+- question: "How much of what looks like communication is a shared response to the same environment?"
+  helps: "Recordings that carry temperature, light and pressure, so the common cause can be tested first."
+  fields: ["Environmental Intelligence", "Ecological Systems"]

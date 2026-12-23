@@ -4,6 +4,8 @@ title: Journey
 eyebrow: Narrative
 subtitle: Eadwyn's own arc — from a perfect idea to a resilient one.
 permalink: /journey
+description: The arc of the novel The World of Eadwyn. Fiction.
+fiction: true
 ---
 
 Every world needs someone who believed in it first. In *The World of Eadwyn*, that person is Eadwyn themself — a contemplative innovator shaped by displacement and exclusion, who sets out to build a civilization where technology and nature no longer compete.
@@ -29,5 +31,5 @@ The story doesn't close with an answer. It closes with a better question: *how d
 ## Continue the Journey
 
 - **[The World](/the-world)** — the setting this story unfolds in.
-- **[Archives](/archives)** — read the source chapters in full.
-- **[The Book](/book)** — the complete account by Guillaume Lauzier.
+- **[Archives](/archives)** — read the chapter summaries.
+- **[The Book](/literature)** — about the novel by Guillaume Lauzier.

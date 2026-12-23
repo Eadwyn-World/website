@@ -1,85 +1,205 @@
 ---
-layout: default
+layout: ecosystem
 title: Manifesto
-description: What we hold to be true — seven statements drawn from The World of Eadwyn.
+description: "Why we study signals across the living world, how we intend to go about it, and what would make us stop and think again."
 permalink: /manifesto
-theme: parchment
+ground: parchment
+section: Manifesto
+style: manifesto
+script: manifesto
+
+# Shown as "in draft" until this is filled in, for example: adopted: "the maintainers, 1 March 2027"
+adopted:
+
+# Parts a reader can object to, at the foot of the page. "issue" ends the title of the GitHub issue.
+parts:
+  - {name: Vision, issue: a disagreement with vision}
+  - {name: Philosophy, issue: a disagreement with philosophy}
+  - {name: Principles, issue: a disagreement with principles}
+  - {name: Ethics, issue: a disagreement with ethics}
+  - {name: Ambition, issue: a disagreement with ambition}
+  - {name: Something missing, issue: something is missing}
+issue_body: "The sentence I disagree with:\n\nWhy I think it is wrong or incomplete:\n\nEvidence or argument that would settle it:\n"
 ---
+{%- assign base = site.github.url -%}
+{%- assign eco = site.data.ecosystem -%}
+{%- capture issue_url -%}
+  {{ eco.new_issue }}?body={{ page.issue_body | url_encode | replace: "+", "%20" }}&amp;title={{ "Manifesto: " | url_encode | replace: "+", "%20" }}
+{%- endcapture -%}
 
-<div class="manifesto parch" data-grow-host>
-  <svg class="manifesto-vine" style="height:100%" viewBox="0 0 60 2600" preserveAspectRatio="none" data-grow aria-hidden="true">
-    <path d="M30 0C10 200 50 400 30 600S10 1000 30 1200s20 400 0 600-20 400 0 600" fill="none" stroke="#3f8a5a" stroke-opacity=".22" stroke-width="3" stroke-dasharray="6 10"></path>
-    <path class="grow" data-bud-path d="M30 0C10 200 50 400 30 600S10 1000 30 1200s20 400 0 600-20 400 0 600" fill="none" stroke="#3f8a5a" stroke-width="3"></path>
-  </svg>
-  <span class="vine-leaf" style="top:6.92%;left:calc(var(--vine-x) + -16px);--r:-35deg" aria-hidden="true"></span>
-  <span class="vine-leaf" style="top:16.15%;left:calc(var(--vine-x) + 16px);--r:30deg" aria-hidden="true"></span>
-  <span class="vine-leaf" style="top:26.92%;left:calc(var(--vine-x) + -16px);--r:-30deg" aria-hidden="true"></span>
-  <span class="vine-leaf" style="top:37.69%;left:calc(var(--vine-x) + 16px);--r:30deg" aria-hidden="true"></span>
-  <span class="vine-leaf" style="top:54.62%;left:calc(var(--vine-x) + -16px);--r:-30deg" aria-hidden="true"></span>
-  <span class="vine-leaf" style="top:65.38%;left:calc(var(--vine-x) + 16px);--r:30deg" aria-hidden="true"></span>
-  <span class="vine-leaf" style="top:76.92%;left:calc(var(--vine-x) + -16px);--r:-30deg" aria-hidden="true"></span>
-  <span class="vine-leaf" style="top:88.46%;left:calc(var(--vine-x) + 16px);--r:30deg" aria-hidden="true"></span>
-  <span class="vine-bud" data-grow-bud aria-hidden="true"></span>
-  <svg class="deco" style="right:-160px;top:-80px;width:620px;height:400px;color:rgba(63,138,90,.18);transform:rotate(-160deg) scaleX(-1)" aria-hidden="true"><use href="#frond" width="620" height="400"></use></svg>
+<svg class="mf-symbols" width="0" height="0" aria-hidden="true">
+  <symbol id="mf-leaf" viewBox="0 0 60 40"><path fill="#2f6b45" d="M0 2C6 26 28 38 58 38C54 14 30 -2 0 2Z"/><path fill="none" stroke="#efe6d3" stroke-width="1.2" d="M4 5C20 12 36 22 50 33"/></symbol>
+</svg>
 
-  <header class="decl">
-    <span class="eb eb-moss">The Eadwyn Manifesto</span>
-    <h1 class="sf-light">What we hold to be true.</h1>
-    <p class="intro">Seven statements, drawn from <em>The World of Eadwyn</em>. Scroll slowly.</p>
-  </header>
-
-  <section class="decl reveal">
-    <span class="eb" style="color:rgba(29,26,20,.4)">I</span>
-    <p class="stmt">Nothing is static.</p>
-    <p class="src">The architecture, roads, and even society evolve with the seasons and needs. — <a href="{{ site.github.url }}/archives/the-world" style="color:inherit">The World</a></p>
-  </section>
-
-  <section class="decl reveal">
-    <span class="eb" style="color:rgba(29,26,20,.4)">II</span>
-    <p class="stmt">Technology must serve nature.</p>
-    <p class="src">Supporting human needs while restoring ecosystems. — <a href="{{ site.github.url }}/archives/technology-nature" style="color:inherit">Integration of Technology and Nature</a></p>
-  </section>
-
-  <section class="decl reveal">
-    <span class="eb" style="color:rgba(29,26,20,.4)">III</span>
-    <p class="stmt">A partnership, not a power struggle.</p>
-  </section>
-
-  <div class="breath img" style="background-image:url('{{ site.github.url }}/assets/img/The-World.png')">
-    <div class="fade"></div>
-    <svg class="deco" style="left:-60px;bottom:-30px;width:420px;height:273px;color:#efe6d3;opacity:.9" aria-hidden="true"><use href="#frond" width="420" height="273"></use></svg>
-    <span class="eb" style="position:absolute;right:var(--pad-r);bottom:60px;color:rgba(239,230,211,.8)">a breath</span>
+<section class="mf mf-opening">
+  <div class="mf-vine" aria-hidden="true">
+    <svg class="mf-stem" viewBox="0 0 60 1000" preserveAspectRatio="none" style="--w:4"><path vector-effect="non-scaling-stroke" d="M30.0 620C30.0 631 31.1 641 32.9 652C34.7 662 37.3 673 39.7 683C42.1 694 44.0 704 44.0 715C44.0 726 43.3 736 42.1 747C40.9 757 39.1 768 37.0 778C34.9 789 32.4 799 30.0 810C27.6 821 25.1 831 23.0 842C20.9 852 19.1 863 17.9 873C16.7 884 16.0 894 16.0 905C16.0 916 17.9 926 20.3 937C22.7 947 25.3 958 27.1 968C28.9 979 30.0 989 30.0 1000"/></svg>
+    <span class="mf-seed"></span>
   </div>
-
-  <section class="decl reveal">
-    <span class="eb" style="color:rgba(29,26,20,.4)">IV</span>
-    <p class="stmt">Balance is dynamic, not a fixed state.</p>
-    <p class="src">Capable of weathering disruptions. — <a href="{{ site.github.url }}/archives/growth-discovery" style="color:inherit">Growth and Discovery</a></p>
-  </section>
-
-  <section class="decl reveal">
-    <span class="eb" style="color:rgba(29,26,20,.4)">V</span>
-    <p class="stmt">Failure is a teacher.</p>
-  </section>
-
-  <section class="decl reveal">
-    <span class="eb" style="color:rgba(29,26,20,.4)">VI</span>
-    <p class="stmt long">Wealth is measured not by what you own, but by what you grow.</p>
-    <p class="src">— <a href="{{ site.github.url }}/ead" style="color:inherit">$EAD</a></p>
-  </section>
-
-  <section class="decl reveal">
-    <svg class="deco" style="left:50%;bottom:0;width:400px;height:200px;transform:translateX(-50%);color:rgba(63,138,90,.35)" aria-hidden="true"><use href="#roots" width="400" height="200"></use></svg>
-    <span class="eb" style="color:rgba(29,26,20,.4)">VII</span>
-    <p class="stmt">Every Catalyst Pod is a seed of the future.</p>
-    <p class="src">A place where life designs itself anew. — <a href="{{ site.github.url }}/archives/catalyst-pods" style="color:inherit">Catalyst Pods</a></p>
-  </section>
-
-  <div class="manifesto-sign">
-    <p class="hand">— Eadwyn</p>
-    <div class="btns" style="justify-content:center">
-      <a class="btn dk" href="{{ site.github.url }}/book">Read the book</a>
-      <a class="btn dk" href="{{ site.github.url }}/ai-model">Contribute to the AI Model</a>
+  <div class="mf-in">
+    <h1 class="serif">What we believe is worth asking.</h1>
+    <div class="mf-pair mf-end">
+      <div>
+        <p class="mf-read">This is the Eadwyn manifesto, in five parts. It says why we study signals across the living world, how we intend to go about it, and what would make us stop and think again.</p>
+        <p class="mf-small">{% if page.adopted %}Second manifesto. Adopted by {{ page.adopted }}.{% else %}Second manifesto, in draft.{% endif %} About four minutes to read.</p>
+      </div>
+      <nav aria-label="Parts of the manifesto">
+        <ul class="mf-parts">
+          <li><a href="#vision"><span>Our vision</span><span>Why Eadwyn exists</span></a></li>
+          <li><a href="#philosophy"><span>Our philosophy</span><span>Beyond a single framework</span></a></li>
+          <li><a href="#principles"><span>Principles</span><span>What we hold ourselves to</span></a></li>
+          <li><a href="#ethics"><span>Scientific ethics</span><span>Humility, consent and care</span></a></li>
+          <li><a href="#ambition"><span>Long-term ambition</span><span>Better tools to understand life</span></a></li>
+        </ul>
+      </nav>
     </div>
   </div>
-</div>
+</section>
+
+<section id="vision" class="mf" aria-labelledby="vision-h">
+  <div class="mf-vine" aria-hidden="true">
+    <svg class="mf-stem" viewBox="0 0 60 1000" preserveAspectRatio="none" style="--w:3.8"><path vector-effect="non-scaling-stroke" d="M30.0 0C30.0 14 30.5 28 31.5 42C32.4 56 33.7 69 35.0 83C36.3 97 37.7 111 38.6 125C39.5 139 39.9 153 39.7 167C39.5 181 38.5 194 36.8 208C35.1 222 32.4 236 30.0 250C27.6 264 25.1 278 23.0 292C20.9 306 19.1 319 17.9 333C16.7 347 16.0 361 16.0 375C16.0 389 16.7 403 17.9 417C19.1 431 20.9 444 23.0 458C25.1 472 27.6 486 30.0 500C32.4 514 34.9 528 37.0 542C39.1 556 40.9 569 42.1 583C43.3 597 44.0 611 44.0 625C44.0 639 43.3 653 42.1 667C40.9 681 39.1 694 37.0 708C34.9 722 32.4 736 30.0 750C27.6 764 24.9 778 23.2 792C21.5 806 20.5 819 20.3 833C20.1 847 20.5 861 21.4 875C22.3 889 23.7 903 25.0 917C26.3 931 27.6 944 28.5 958C29.5 972 30.0 986 30.0 1000"/></svg>
+    <svg class="mf-leaf mf-left" viewBox="0 0 60 40" style="--x:27.1%;--y:36%"><use href="#mf-leaf"/></svg>
+  </div>
+  <div class="mf-in">
+    <h2 id="vision-h" class="mf-h2">Why Eadwyn exists</h2>
+    <p class="mf-say">Living things exchanged signals long before anyone spoke.</p>
+    <div class="mf-aside">
+      <p class="mf-read">A bacterium releases a molecule and changes its behaviour when enough of its neighbours have done the same. A wounded leaf sends an electrical change through the rest of the plant. A thrush repeats a phrase at dusk, and another thrush answers or stays quiet. These events can be measured, and each has specialists who have given their careers to it.</p>
+      <p class="mf-read">Those specialists seldom have the chance to compare their evidence directly. Eadwyn exists to put the signals side by side, with their contexts attached, and to ask which similarities survive close inspection. Some will turn out to be accidents of measurement, and we would count learning that as a result. Whether the word communication covers all of it is one of the questions.</p>
+    </div>
+  </div>
+</section>
+
+<section id="philosophy" class="mf" aria-labelledby="philosophy-h">
+  <div class="mf-vine" aria-hidden="true">
+    <svg class="mf-stem" viewBox="0 0 60 1000" preserveAspectRatio="none" style="--w:3.4"><path vector-effect="non-scaling-stroke" d="M30.0 0C30.0 9 30.4 19 31.0 28C31.6 37 32.5 46 33.4 56C34.3 65 35.2 74 35.8 83C36.4 93 36.8 102 36.6 111C36.5 120 35.9 130 34.7 139C33.6 148 32.0 157 30.0 167C28.0 176 25.8 185 23.6 194C21.4 204 19.1 213 17.9 222C16.7 231 16.0 241 16.0 250C16.0 259 16.7 269 17.9 278C19.1 287 20.9 296 23.0 306C25.1 315 27.6 324 30.0 333C32.4 343 34.9 352 37.0 361C39.1 370 40.9 380 42.1 389C43.3 398 44.0 407 44.0 417C44.0 426 43.3 435 42.1 444C40.9 454 39.1 463 37.0 472C34.9 481 32.4 491 30.0 500C27.6 509 25.1 519 23.0 528C20.9 537 19.1 546 17.9 556C16.7 565 16.0 574 16.0 583C16.0 593 16.7 602 17.9 611C19.1 620 20.9 630 23.0 639C25.1 648 27.6 657 30.0 667C32.4 676 34.9 685 37.0 694C39.1 704 40.9 713 42.1 722C43.3 731 44.0 741 44.0 750C44.0 759 43.3 769 42.1 778C40.9 787 38.6 796 36.4 806C34.2 815 32.0 824 30.0 833C28.0 843 26.4 852 25.3 861C24.1 870 23.5 880 23.4 889C23.2 898 23.6 907 24.2 917C24.8 926 25.7 935 26.6 944C27.5 954 28.4 963 29.0 972C29.6 981 30.0 991 30.0 1000"/></svg>
+    <svg class="mf-leaf mf-left" viewBox="0 0 60 40" style="--x:37.1%;--y:20%"><use href="#mf-leaf"/></svg>
+    <svg class="mf-leaf mf-left" viewBox="0 0 60 40" style="--x:47.1%;--y:66%"><use href="#mf-leaf"/></svg>
+  </div>
+  <div class="mf-in">
+    <h2 id="philosophy-h" class="mf-h2">Beyond a single framework</h2>
+    <p class="mf-read">Human language is the only system of communication we know from the inside. It is natural to reach for it first, and then to describe everything else by what it lacks: no grammar, no vocabulary, no speaker. A forest measured that way will always look like a failed conversation.</p>
+    <p class="mf-say mf-italic">Language is one of the things signals can become. It makes a poor ruler for all the others.</p>
+    <div class="mf-pair">
+      <p class="mf-read">Other frames are already in use. Information theory asks how far one event reduces our uncertainty about another. Ecology asks what a signal does for the organism that sends it and the one that receives it. Physiology asks what carries it, and at what cost. None of these requires meaning in our sense, and none rules it out. We use them together, and we say which one we are using.</p>
+      <p class="mf-read">Biological and ecological information deserves this attention for its own sake. It shapes how a root finds water, how a flock turns and how a forest recovers from fire. It is also disappearing. When a species or a habitat is lost its signals go with it, often before anyone has recorded them.</p>
+    </div>
+  </div>
+</section>
+
+<section id="principles" class="mf" aria-labelledby="principles-h">
+  <div class="mf-vine" aria-hidden="true">
+    <svg class="mf-stem" viewBox="0 0 60 1000" preserveAspectRatio="none" style="--w:3"><path vector-effect="non-scaling-stroke" d="M30.0 0C30.0 9 30.4 19 31.0 28C31.6 37 32.5 46 33.4 56C34.3 65 35.2 74 35.8 83C36.4 93 36.8 102 36.6 111C36.5 120 35.9 130 34.7 139C33.6 148 32.0 157 30.0 167C28.0 176 25.8 185 23.6 194C21.4 204 19.1 213 17.9 222C16.7 231 16.0 241 16.0 250C16.0 259 16.7 269 17.9 278C19.1 287 20.9 296 23.0 306C25.1 315 27.6 324 30.0 333C32.4 343 34.9 352 37.0 361C39.1 370 40.9 380 42.1 389C43.3 398 44.0 407 44.0 417C44.0 426 43.3 435 42.1 444C40.9 454 39.1 463 37.0 472C34.9 481 32.4 491 30.0 500C27.6 509 25.1 519 23.0 528C20.9 537 19.1 546 17.9 556C16.7 565 16.0 574 16.0 583C16.0 593 16.7 602 17.9 611C19.1 620 20.9 630 23.0 639C25.1 648 27.6 657 30.0 667C32.4 676 34.9 685 37.0 694C39.1 704 40.9 713 42.1 722C43.3 731 44.0 741 44.0 750C44.0 759 43.3 769 42.1 778C40.9 787 38.6 796 36.4 806C34.2 815 32.0 824 30.0 833C28.0 843 26.4 852 25.3 861C24.1 870 23.5 880 23.4 889C23.2 898 23.6 907 24.2 917C24.8 926 25.7 935 26.6 944C27.5 954 28.4 963 29.0 972C29.6 981 30.0 991 30.0 1000"/></svg>
+    <svg class="mf-leaf mf-left" viewBox="0 0 60 40" style="--x:45.0%;--y:18%"><use href="#mf-leaf"/></svg>
+    <svg class="mf-leaf" viewBox="0 0 60 40" style="--x:50.0%;--y:50%"><use href="#mf-leaf"/></svg>
+    <svg class="mf-leaf" viewBox="0 0 60 40" style="--x:51.2%;--y:83%"><use href="#mf-leaf"/></svg>
+  </div>
+  <div class="mf-in">
+    <h2 id="principles-h" class="mf-h2">What we hold ourselves to</h2>
+    <dl class="mf-principles">
+      <div class="mf-pair"><dt>Work across fields</dt><dd>No single discipline owns this question. A claim about plants should be read by a plant physiologist, a claim about structure by a linguist or a statistician, and a claim about a model by someone able to run it.</dd></div>
+      <div class="mf-pair"><dt>Keep the science open</dt><dd>Methods, code and failed attempts belong in public. Data is open where consent and conservation allow it. Where it is closed, we say why.</dd></div>
+      <div class="mf-pair"><dt>Keep the source attached</dt><dd>Every recording, observation and correction should carry who made it, where and how. A finding that has lost its origin cannot be checked.</dd></div>
+      <div class="mf-pair"><dt>Separate what was seen from what it may mean</dt><dd>Observation and interpretation are recorded apart, so that the second can change without damaging the first.</dd></div>
+      <div class="mf-pair"><dt>Leave the decision to people</dt><dd>A model can rank, group and predict. Named reviewers decide whether to accept what it proposes, and they write down their reasons.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="ethics" class="mf" aria-labelledby="ethics-h">
+  <div class="mf-vine" aria-hidden="true">
+    <svg class="mf-stem" viewBox="0 0 60 1000" preserveAspectRatio="none" style="--w:2.6"><path vector-effect="non-scaling-stroke" d="M30.0 0C30.0 9 30.4 19 31.0 28C31.6 37 32.5 46 33.4 56C34.3 65 35.2 74 35.8 83C36.4 93 36.8 102 36.6 111C36.5 120 35.9 130 34.7 139C33.6 148 32.0 157 30.0 167C28.0 176 25.8 185 23.6 194C21.4 204 19.1 213 17.9 222C16.7 231 16.0 241 16.0 250C16.0 259 16.7 269 17.9 278C19.1 287 20.9 296 23.0 306C25.1 315 27.6 324 30.0 333C32.4 343 34.9 352 37.0 361C39.1 370 40.9 380 42.1 389C43.3 398 44.0 407 44.0 417C44.0 426 43.3 435 42.1 444C40.9 454 39.1 463 37.0 472C34.9 481 32.4 491 30.0 500C27.6 509 25.1 519 23.0 528C20.9 537 19.1 546 17.9 556C16.7 565 16.0 574 16.0 583C16.0 593 16.7 602 17.9 611C19.1 620 20.9 630 23.0 639C25.1 648 27.6 657 30.0 667C32.4 676 34.9 685 37.0 694C39.1 704 40.9 713 42.1 722C43.3 731 44.0 741 44.0 750C44.0 759 43.3 769 42.1 778C40.9 787 38.6 796 36.4 806C34.2 815 32.0 824 30.0 833C28.0 843 26.4 852 25.3 861C24.1 870 23.5 880 23.4 889C23.2 898 23.6 907 24.2 917C24.8 926 25.7 935 26.6 944C27.5 954 28.4 963 29.0 972C29.6 981 30.0 991 30.0 1000"/></svg>
+    <svg class="mf-leaf" viewBox="0 0 60 40" style="--x:52.3%;--y:16%"><use href="#mf-leaf"/></svg>
+    <svg class="mf-leaf" viewBox="0 0 60 40" style="--x:68.0%;--y:38%"><use href="#mf-leaf"/></svg>
+    <svg class="mf-leaf mf-left" viewBox="0 0 60 40" style="--x:32.0%;--y:62%"><use href="#mf-leaf"/></svg>
+    <svg class="mf-leaf mf-left" viewBox="0 0 60 40" style="--x:42.3%;--y:86%"><use href="#mf-leaf"/></svg>
+  </div>
+  <div class="mf-in">
+    <div class="mf-pair">
+      <div>
+        <h2 id="ethics-h" class="mf-h2">Humility, consent and care</h2>
+        <p class="mf-say">A pattern found by a model is a reason to look again.</p>
+      </div>
+      <div>
+        <p class="mf-read">A system trained on enough data will find structure, and some of that structure will be our own habits reflected back. So we write down what would change our minds before we look, and we report negative results. We do not say that an animal, a plant or a fungus has spoken, because nobody has shown it. When we do not know, we write that we do not know.</p>
+        <p class="mf-read">Respect comes before curiosity. No recording is worth a disturbed nest. The location of a rare species is withheld when publishing it could do harm. Knowledge held by a community stays under that community’s terms, including the right to refuse. The living world is more than a source of training data, and a study that leaves a place poorer has failed, whatever it published.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ambition" class="mf" aria-labelledby="ambition-h">
+  <div class="mf-vine" aria-hidden="true">
+    <svg class="mf-stem" viewBox="0 0 60 1000" preserveAspectRatio="none" style="--w:2.2"><path vector-effect="non-scaling-stroke" d="M30.0 0C30.0 7 30.3 14 30.7 21C31.2 28 31.9 35 32.5 42C33.2 49 33.9 56 34.4 62C34.8 69 35.1 76 35.0 83C34.9 90 34.5 97 33.6 104C32.7 111 31.5 118 30.0 125C28.5 132 26.8 139 25.0 146C23.3 153 21.6 160 20.3 167C19.0 174 18.0 181 17.6 188C17.1 194 17.3 201 18.2 208C19.0 215 20.9 222 23.0 229C25.1 236 27.6 243 30.0 250C32.4 257 34.9 264 37.0 271C39.1 278 40.9 285 42.1 292C43.3 299 44.0 306 44.0 312C44.0 319 43.3 326 42.1 333C40.9 340 39.1 347 37.0 354C34.9 361 32.4 368 30.0 375C27.6 382 25.1 389 23.0 396C20.9 403 19.1 410 17.9 417C16.7 424 16.0 431 16.0 438C16.0 444 16.7 451 17.9 458C19.1 465 20.9 472 23.0 479C25.1 486 27.6 493 30.0 500C32.4 507 34.9 514 37.0 521C39.1 528 40.9 535 42.1 542C43.3 549 44.0 556 44.0 562C44.0 569 43.3 576 42.1 583C40.9 590 39.1 597 37.0 604C34.9 611 32.4 618 30.0 625C27.6 632 25.1 639 23.0 646C20.9 653 19.1 660 17.9 667C16.7 674 16.0 681 16.0 688C16.0 694 16.7 701 17.9 708C19.1 715 20.9 722 23.0 729C25.1 736 27.6 743 30.0 750C32.4 757 34.9 764 37.0 771C39.1 778 41.0 785 41.8 792C42.7 799 42.9 806 42.4 812C42.0 819 41.0 826 39.7 833C38.4 840 36.7 847 35.0 854C33.2 861 31.5 868 30.0 875C28.5 882 27.3 889 26.4 896C25.5 903 25.1 910 25.0 917C24.9 924 25.2 931 25.6 938C26.1 944 26.8 951 27.5 958C28.1 965 28.8 972 29.3 979C29.7 986 30.0 993 30.0 1000"/></svg>
+    <svg class="mf-leaf" viewBox="0 0 60 40" style="--x:51.7%;--y:12%"><use href="#mf-leaf"/></svg>
+    <svg class="mf-leaf" viewBox="0 0 60 40" style="--x:72.2%;--y:30%"><use href="#mf-leaf"/></svg>
+    <svg class="mf-leaf mf-left" viewBox="0 0 60 40" style="--x:50.0%;--y:50%"><use href="#mf-leaf"/></svg>
+    <svg class="mf-leaf mf-left" viewBox="0 0 60 40" style="--x:27.1%;--y:68%"><use href="#mf-leaf"/></svg>
+    <svg class="mf-leaf mf-left" viewBox="0 0 60 40" style="--x:48.3%;--y:88%"><use href="#mf-leaf"/></svg>
+  </div>
+  <div class="mf-in">
+    <h2 id="ambition-h" class="mf-h2">Better tools to understand life</h2>
+    <div class="mf-pair">
+      <p class="mf-read">The long work is to build instruments. The microscope left the cell unexplained, and gave people something they could look at and argue about together. We would like a shared model of living signals to do the same: to let a marine biologist test an idea borrowed from a mycologist, and to show where two systems share a form and where the likeness breaks. No such model has been trained yet. What exists today is the platform on which one could be trained, reviewed and corrected.</p>
+      <p class="mf-read">This may take decades, and our central hope may be wrong. There may be no common structure to find. We would then have careful records, open tools, and people from different fields who have learnt to read each other’s evidence. That would still be worth leaving behind.</p>
+    </div>
+    <p class="mf-say">We would like to understand life better than we do, and to leave it no worse for our having asked.</p>
+  </div>
+</section>
+
+<section id="lineage" class="mf" aria-labelledby="lineage-h">
+  <div class="mf-vine" aria-hidden="true">
+    <svg class="mf-stem" viewBox="0 0 60 1000" preserveAspectRatio="none" style="--w:1.9"><path vector-effect="non-scaling-stroke" d="M30.0 0C30.0 28 31.1 56 32.9 83C34.7 111 37.3 139 39.7 167C42.1 194 44.0 222 44.0 250C44.0 278 43.3 306 42.1 333C40.9 361 39.1 389 37.0 417C34.9 444 32.4 472 30.0 500C27.6 528 25.1 556 23.0 583C20.9 611 19.1 639 17.9 667C16.7 694 16.0 722 16.0 750C16.0 778 17.9 806 20.3 833C22.7 861 25.3 889 27.1 917C28.9 944 30.0 972 30.0 1000"/></svg>
+  </div>
+  <div class="mf-in">
+    <div class="mf-pair mf-ruled">
+      <div>
+        <h2 id="lineage-h" class="mf-h2">Where this began</h2>
+        <p class="mf-note">The first manifesto was called <em>What we hold to be true</em>. It was seven statements drawn from the novel <em>The World of Eadwyn</em> by Guillaume Lauzier. This one is written for the research, so it asks more and asserts less. We keep two of the seven in view: the first as a rule about our own claims, the second as a test for anything we build.</p>
+        <div class="mf-links">
+          <a class="link" href="{{ base }}/first-manifesto">Read the first manifesto</a>
+          <a class="link" href="{{ base }}/literature">About the novel</a>
+        </div>
+      </div>
+      <div>
+        {% include tag.html kind="fiction" %}
+        <blockquote>
+          <p>“Nothing is static.”</p>
+          <p>“Technology must serve nature.”</p>
+        </blockquote>
+        <p class="mf-small">From the first Eadwyn manifesto</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="disagree" class="mf" aria-labelledby="disagree-h">
+  <div class="mf-vine" aria-hidden="true">
+    <svg class="mf-stem mf-dashed" viewBox="0 0 60 1000" preserveAspectRatio="none" style="--w:1.9"><path vector-effect="non-scaling-stroke" d="M30.0 0C30.0 14 30.5 28 31.5 42C32.4 56 33.7 69 35.0 83C36.3 97 37.7 111 38.6 125C39.5 139 39.9 153 39.7 167C39.5 181 38.5 194 36.8 208C35.1 222 32.4 236 30.0 250C27.6 264 25.1 278 23.0 292C20.9 306 19.1 319 17.9 333C16.7 347 16.0 361 16.0 375C16.0 389 16.7 403 17.9 417C19.1 431 20.9 444 23.0 458C25.1 472 27.6 486 30.0 500C32.4 514 34.9 528 37.0 542C39.1 556 40.9 569 42.1 583C43.3 597 44.0 611 44.0 625C44.0 639 43.3 653 42.1 667C40.9 681 39.1 694 37.0 708C34.9 722 32.4 736 30.0 750C27.6 764 24.9 778 23.2 792C21.5 806 20.5 819 20.3 833C20.1 847 20.5 861 21.4 875C22.3 889 23.7 903 25.0 917C26.3 931 27.6 944 28.5 958C29.5 972 30.0 986 30.0 1000"/></svg>
+  </div>
+  <div class="mf-in">
+    <div class="mf-pair mf-ruled">
+      <div>
+        <h2 id="disagree-h" class="d2">Tell us where this is wrong.</h2>
+        <p class="mf-note">A manifesto about being open to correction has to be correctable. The vine beside this text is solid as far as the text goes. The dashed part is for what readers change.</p>
+      </div>
+      <div data-disagree>
+        <div class="mf-which" role="group" aria-labelledby="which" data-js hidden>
+          <p id="which">Which part do you disagree with?</p>
+          <div class="chips">
+            {%- for p in page.parts %}
+            <button class="chip" type="button" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" data-issue="{{ p.issue }}">{{ p.name }}</button>
+            {%- endfor %}
+          </div>
+        </div>
+        <p class="mf-small" data-js hidden aria-live="polite">Your issue will be titled <strong data-title>Manifesto: {{ page.parts.first.issue }}</strong> and will ask for the sentence, your objection and what would settle it.</p>
+        <div class="btns">
+          <a class="btn pri" href="{{ issue_url }}" data-send>Open a prefilled GitHub issue</a>
+          <a class="link" href="mailto:{{ eco.email }}?subject=Disagreement%20with%20the%20manifesto">Write to us instead</a>
+        </div>
+        <p class="mf-small">Issues are public and need a GitHub account. Email needs neither. You can also <a href="{{ eco.issues }}">read what others have raised</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>

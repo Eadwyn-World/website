@@ -1,0 +1,65 @@
+/* Manifesto. A vine grows down the left edge, one piece per section, thinner towards the end. */
+
+.mf { display: grid; grid-template-columns: clamp(24px, 9vw, 130px) minmax(0, 1fr); column-gap: clamp(16px, 3vw, 48px); max-width: 1440px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+.eco main .mf[id] { scroll-margin-top: 16px; }
+.mf-in { min-width: 0; padding: clamp(64px, 7.5vw, 108px) 0; }
+.mf-opening .mf-in { padding: clamp(64px, 8vw, 116px) 0; }
+
+.mf-symbols { position: absolute; }
+.mf-vine { position: relative; }
+.eco .mf-stem { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; fill: none; stroke: var(--link); stroke-width: var(--w); stroke-linecap: round; }
+.mf-dashed { stroke-dasharray: 6 11; }
+.eco .mf-leaf { position: absolute; left: var(--x); top: var(--y); width: clamp(19px, 3.2vw, 46px); max-width: none; height: auto; transform: translate(0, -5%); }
+.eco .mf-left { transform: translate(-100%, -5%) scaleX(-1); }
+.mf-seed { position: absolute; left: 50%; top: 62%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--link); }
+
+/* Text */
+.eco .mf h1 { max-width: 10ch; font-weight: 300; font-size: clamp(52px, 8.6vw, 124px); line-height: .97; letter-spacing: -.025em; text-wrap: balance; }
+.eco .mf-h2 { font: 400 clamp(27px, 2.3vw, 32px)/1.15 Spectral, Georgia, serif; color: var(--link); }
+.eco .mf-read { max-width: 33em; font: 400 clamp(19px, 1.5vw, 21px)/1.62 Spectral, Georgia, serif; color: var(--body); text-wrap: pretty; }
+.eco .mf-say { max-width: 19ch; font: 300 clamp(36px, 5vw, 70px)/1.08 Spectral, Georgia, serif; letter-spacing: -.018em; text-wrap: balance; }
+.eco .mf-note { max-width: 52ch; font-size: 18px; line-height: 1.65; color: var(--body); }
+.eco .mf-small { max-width: 56ch; font-size: 15px; color: var(--quiet); }
+.mf-small strong { font-weight: 600; color: var(--text); }
+.mf-small a, .mf .link { color: var(--text); }
+
+/* Two columns that stack on their own */
+.mf-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 32px clamp(40px, 6vw, 96px); align-items: start; }
+.mf-pair > div { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; min-width: 0; }
+
+.eco .mf-end { align-items: end; margin-top: clamp(44px, 5vw, 72px); }
+.eco .mf-end > div { gap: 18px; }
+.eco .mf-parts { border-bottom: 1px solid var(--rule); }
+.mf-parts li { border-top: 1px solid var(--rule); }
+.mf-parts a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; padding: 12px 0; color: var(--text); text-decoration: none; }
+.mf-parts a:hover span:first-child { text-decoration: underline; text-underline-offset: 5px; }
+.mf-parts span:first-child { font-weight: 600; }
+.mf-parts span:last-child { color: var(--quiet); }
+
+.eco #vision .mf-say, .eco #philosophy .mf-h2 + .mf-read, .eco #ambition .mf-pair { margin-top: 26px; }
+.mf-aside { display: flex; flex-direction: column; gap: 24px; width: fit-content; margin: clamp(36px, 4vw, 60px) 0 0 auto; }
+.eco .mf-italic { max-width: 24ch; margin: clamp(40px, 5vw, 72px) 0; font-style: italic; font-size: clamp(34px, 4.6vw, 64px); }
+.eco #ethics .mf-say { max-width: 13ch; font-size: clamp(36px, 4.4vw, 62px); }
+.eco #ambition .mf-say { max-width: 17ch; margin-top: clamp(52px, 6vw, 88px); font-size: clamp(40px, 6.4vw, 92px); }
+
+.eco .mf-principles { margin-top: 32px; border-bottom: 1px solid var(--rule); }
+.eco .mf-principles .mf-pair { row-gap: 10px; padding: 28px 0 30px; border-top: 1px solid var(--rule); }
+.mf-principles dt { font: 300 clamp(28px, 2.9vw, 42px)/1.12 Spectral, Georgia, serif; letter-spacing: -.01em; text-wrap: balance; }
+.mf-principles dd { max-width: 56ch; font-size: 18px; line-height: 1.65; color: var(--body); }
+
+/* Where this began, and how to disagree */
+.eco #lineage .mf-in { padding: 0 0 clamp(56px, 6vw, 88px); }
+.eco #disagree .mf-in { padding: 0 0 clamp(72px, 8vw, 120px); }
+.mf-ruled { padding-top: 32px; border-top: 1px solid var(--text); }
+.eco #lineage .mf-h2 { color: var(--text); }
+.eco #lineage .mf-note { max-width: 52ch; }
+.eco .mf-ruled > div { gap: 22px; }
+.eco #lineage .mf-ruled > div:first-child { gap: 18px; }
+.mf-links { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.mf blockquote { font: italic 300 clamp(30px, 3.4vw, 48px)/1.15 Spectral, Georgia, serif; }
+.eco .mf blockquote p + p { margin-top: 14px; }
+.eco #disagree .mf-note { max-width: 48ch; }
+.mf-which { display: flex; flex-direction: column; gap: 12px; }
+.mf-which > p { font-weight: 600; }
+.eco #disagree [aria-live] { font-size: 16px; }
+.eco #disagree .btns { gap: 14px 24px; }

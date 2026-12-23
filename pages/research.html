@@ -1,0 +1,350 @@
+---
+layout: ecosystem
+title: "Research"
+description: "Twelve fields study how living things and their surroundings exchange signals. Eadwyn's documents, methods and open questions, in one searchable library."
+permalink: /research
+ground: ink
+section: Research
+style: research
+script: research
+---
+{%- comment -%}
+  Everything here is rendered from _data: research (the library), research_fields, research_methods,
+  research_questions and experiment_record. The script only selects, filters, sorts and toggles.
+{%- endcomment -%}
+{%- assign base = site.github.url -%}
+{%- assign fields = site.data.research_fields -%}
+{%- assign methods = site.data.research_methods -%}
+{%- assign entries = site.data.research -%}
+{%- unless site.data.ecosystem.show_samples -%}
+  {%- assign entries = entries | where_exp: "e", "e.provenance != 'sample'" -%}
+{%- endunless -%}
+{%- assign samples = entries | where: "provenance", "sample" -%}
+{%- assign types = entries | map: "type" | uniq | sort -%}
+{%- assign field_names = fields | map: "name" | sort -%}
+{%- capture total -%}{{ entries.size }} {% if entries.size == 1 %}entry{% else %}entries{% endif %}{%- endcapture -%}
+
+<script>
+  // Shows the controls before first paint. If research.js never arrives, the plain page comes back.
+  (function (root) {
+    root.classList.add('rs-js');
+    addEventListener('load', function () {
+      if (!root.hasAttribute('data-rs-ready')) root.classList.remove('rs-js');
+    });
+  })(document.documentElement);
+</script>
+
+<section class="rs-hero">
+  <div class="w rs-hero-in">
+    <div class="rs-pair">
+      <h1 class="d1 rs-h1">Research</h1>
+      <p class="rs-lede">Twelve fields study how living things and their surroundings exchange signals. This is where Eadwyn keeps its documents, its methods and the questions it cannot answer yet.{% if samples.size > 0 %} Entries marked as samples show the format until real work replaces them.{% endif %}</p>
+    </div>
+    <div class="rs-find">
+      <div class="rs-find-form rs-if-js" role="search">
+        <label class="rs-label" for="rs-q">Search the library</label>
+        <div class="rs-bar">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"></circle><path d="M15 15l6 6"></path></svg>
+          <input id="rs-q" type="search" autocomplete="off" placeholder="Title, field, method or tag" data-search>
+          <button type="button" class="rs-bar-clear" data-clear-search hidden>Clear</button>
+        </div>
+        <div class="rs-peek" data-peek hidden></div>
+      </div>
+      <div class="rs-find-foot">
+        <a class="link" href="#library" data-jump>Browse all {{ total }}</a>
+        <nav class="rs-toc" aria-label="On this page">
+          <a href="#map">Research map</a>
+          <a href="#experiments">Experiments</a>
+          <a href="#datasets">Datasets</a>
+          <a href="#questions">Open questions</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="map" class="rs-map-sec">
+  <div class="w rs-stack">
+    <div class="rs-head">
+      <h2 class="d2 rs-map-h">Twelve fields, joined by the methods they share.</h2>
+      <p class="rs-intro">Each thread is a method, and it runs through every field that uses it.<span class="rs-if-js"> Choose a field to follow its threads. The library below will narrow to that field.</span></p>
+    </div>
+    <div class="rs-cols">
+      <div class="rs-figure">
+        {%- comment -%} One set of buttons. Wide screens place them on the picture; narrow ones list them beside it. {%- endcomment -%}
+        <div class="rs-map rs-if-js" role="group" aria-label="Research map, twelve fields" data-map>
+          <svg class="rs-wide" aria-hidden="true" viewBox="0 0 820 660" preserveAspectRatio="none">
+            {%- for m in methods %}
+            <path class="rs-thread rs-{{ m.tone }} rs-{{ m.line }}" data-method="{{ m.name }}" vector-effect="non-scaling-stroke" d="{{ m.path }}"></path>
+            {%- endfor %}
+          </svg>
+          {%- for m in methods %}
+          <span class="rs-wide rs-thread-name" aria-hidden="true" data-method="{{ m.name }}" style="--x:{{ m.label_x }};--y:{{ m.label_y }}">{{ m.name }}</span>
+          {%- endfor %}
+          <div class="rs-picks">
+            {%- for f in fields %}
+            <button type="button" class="rs-pick" aria-pressed="false" data-pick="{{ f.name }}" style="--x:{{ f.x }};--y:{{ f.y }}">{{ f.name }}</button>
+            {%- endfor %}
+          </div>
+          {%- assign list_height = fields.size | times: 50 %}
+          <svg class="rs-narrow" aria-hidden="true" viewBox="0 0 200 {{ list_height }}" preserveAspectRatio="none">
+            {%- for m in methods %}
+            {%- assign x = forloop.index0 | times: 25 | plus: 12 %}
+            {%- assign first = nil %}
+            {%- capture dots %}{% for f in fields %}{% if m.fields contains f.name %}{% assign y = forloop.index0 | times: 50 | plus: 25 %}{% unless first %}{% assign first = y %}{% endunless %}{% assign last = y %}M{{ x }} {{ y }}h.01{% endif %}{% endfor %}{% endcapture %}
+            <g class="rs-{{ m.tone }}" data-method="{{ m.name }}">
+              <path class="rs-thread rs-{{ m.line }}" vector-effect="non-scaling-stroke" d="M{{ x }} {{ first }}V{{ last }}"></path>
+              <path class="rs-dots" vector-effect="non-scaling-stroke" d="{{ dots }}"></path>
+            </g>
+            {%- endfor %}
+          </svg>
+        </div>
+        <p class="rs-note">The threads are an editorial judgement about method. They do not record collaborations or results, and other groupings are possible.</p>
+      </div>
+
+      <div class="rs-aside" aria-live="polite">
+        <div class="rs-panel" data-methods>
+          <h3 class="d3">Eight shared methods</h3>
+          <p>Two fields on the same thread can read each other’s methods sections. That is a modest kind of common ground, and a practical place to begin.</p>
+          <ul class="rs-legend">
+            {%- for m in methods %}
+            <li>
+              <svg class="rs-{{ m.tone }}" aria-hidden="true" viewBox="0 0 34 8"><path class="rs-{{ m.line }}" d="M0 4H34"></path></svg>
+              <span>{{ m.name }} <span class="rs-dim">({{ m.fields.size }} fields)</span></span>
+            </li>
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- for f in fields %}
+        {%- assign filed = entries | where: "field", f.name %}
+        <div class="rs-panel rs-field" data-panel="{{ f.name }}">
+          <h3 class="d3 rs-field-h">{{ f.name }}</h3>
+          <p>{{ f.description }}</p>
+          <div>
+            <h4>Shared methods</h4>
+            <ul class="rs-shared">
+              {%- for m in methods %}{% if m.fields contains f.name %}
+              <li><span class="rs-method rs-{{ m.tone }}">{{ m.name }}</span> with {% assign sep = "" %}{% for other in m.fields %}{% unless other == f.name %}{{ sep }}{{ other }}{% assign sep = ", " %}{% endunless %}{% endfor %}</li>
+              {%- endif %}{% endfor %}
+            </ul>
+          </div>
+          <div>
+            <h4>Open questions</h4>
+            <ul class="rs-asks">
+              {%- for q in f.questions %}
+              <li>{{ q }}</li>
+              {%- endfor %}
+            </ul>
+          </div>
+          <div class="rs-field-foot">
+            <a class="link" href="#library">{% if filed.size == 0 %}No entries in the library yet{% else %}See {{ filed.size }} {% if filed.size == 1 %}entry{% else %}entries{% endif %} in the library{% endif %}</a>
+            <button type="button" class="link rs-reset rs-if-js" data-clear-field>Show all fields</button>
+          </div>
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="library" class="sec rs-lib">
+  <div class="w rs-lib-in" data-library>
+    <div class="rs-side">
+      <h2 class="d2">Library</h2>
+      <div class="rs-filters rs-if-js">
+        <div class="field">
+          <label for="rs-q2">Search text</label>
+          <input id="rs-q2" type="search" autocomplete="off" placeholder="Title, field or tag" data-search>
+        </div>
+        <div class="field">
+          <label for="rs-type">Content type</label>
+          <select id="rs-type" autocomplete="off" data-filter="type">
+            <option value="">All types</option>
+            {%- for t in types %}
+            <option value="{{ t }}">{{ t }}</option>
+            {%- endfor %}
+          </select>
+        </div>
+        <div class="field">
+          <label for="rs-field">Field</label>
+          <select id="rs-field" autocomplete="off" data-filter="field">
+            <option value="">All twelve fields</option>
+            {%- for name in field_names %}
+            <option value="{{ name }}">{{ name }}</option>
+            {%- endfor %}
+          </select>
+        </div>
+        {%- if samples.size > 0 %}
+        <div class="field">
+          <span class="rs-label" id="rs-prov">Provenance</span>
+          <div class="rs-seg" role="group" aria-labelledby="rs-prov">
+            <button type="button" aria-pressed="true" data-real="false">Include samples</button>
+            <button type="button" aria-pressed="false" data-real="true">Real only</button>
+          </div>
+        </div>
+        {%- endif %}
+        <div class="field">
+          <label for="rs-sort">Sort by</label>
+          <select id="rs-sort" autocomplete="off" data-filter="sort"{% if samples.size > 0 %} aria-describedby="rs-sort-note"{% endif %}>
+            <option value="new">Date, newest first</option>
+            <option value="old">Date, oldest first</option>
+            <option value="az">Title, A to Z</option>
+            <option value="za">Title, Z to A</option>
+          </select>
+          {%- if samples.size > 0 %}
+          <span class="rs-hint" id="rs-sort-note">Samples have no date and are listed last when sorting by date.</span>
+          {%- endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="rs-main">
+      <div class="rs-bar2">
+        <p class="rs-count" role="status" tabindex="-1" data-count>{{ total }}</p>
+        <button type="button" class="link" data-clear hidden>Clear search and filters</button>
+      </div>
+      <div class="rs-list" data-list>
+        {%- for e in entries %}
+        <article id="e-{{ e.id }}" class="rs-entry" data-entry data-provenance="{{ e.provenance }}" data-type="{{ e.type }}" data-field="{{ e.field }}"{% if e.provenance != "sample" %} data-date="{{ e.date | date: '%Y-%m-%d' }}"{% endif %} data-uses="{% for m in methods %}{% if m.fields contains e.field %}{{ m.name }} {% endif %}{% endfor %}">
+          <div class="rs-kind">{% include tag.html kind=e.provenance %}<span data-text>{{ e.type | escape }}, {{ e.field | escape }}</span></div>
+          <h3 data-text data-title>{{ e.title | escape }}</h3>
+          <p class="rs-sum" data-text>{{ e.summary | escape }}</p>
+          <div class="rs-entry-foot">
+            <p class="rs-meta"><span data-text>{{ e.author | escape }}</span><br>{{ e.date }}{% if e.minutes %}, {{ e.minutes }} min{% endif %}{% if e.tags %}<br>Tags: <span data-text>{{ e.tags | join: ", " | escape }}</span>{% endif %}</p>
+            {%- if e.url %}
+            <a class="link" href="{% include href.html u=e.url %}" aria-label="{{ e.link }}: {{ e.title | escape }}">{{ e.link }}</a>
+            {%- elsif e.outline %}
+            <button type="button" class="link rs-if-js" aria-expanded="false" aria-controls="o-{{ e.id }}" aria-label="Show the outline: {{ e.title | escape }}" data-toggle>Show the outline</button>
+            {%- endif %}
+          </div>
+          {%- if e.outline and e.url == nil %}
+          <div class="rs-outline" id="o-{{ e.id }}">
+            <p>Outline only. This sample shows the format and has no full text.</p>
+            <ul>
+              {%- for line in e.outline %}
+              <li>{{ line | escape }}</li>
+              {%- endfor %}
+            </ul>
+          </div>
+          {%- endif %}
+        </article>
+        {%- endfor %}
+        <div class="rs-empty" data-empty hidden>
+          <h3 class="d3" data-empty-title>No entry matches this search.</h3>
+          <p data-empty-body></p>
+          <div class="btns">
+            <button type="button" class="btn pri" data-clear>Show every entry</button>
+            <a class="link" href="{{ base }}/contribute#propose">Propose an entry</a>
+          </div>
+        </div>
+      </div>
+      <p class="rs-note">Platform documents are filed under Multimodal AI, the field the model belongs to. Their reading times come from real word counts, code and tables included, at 200 words a minute.{% if samples.size > 0 %} Times on samples are illustrative.{% endif %}</p>
+    </div>
+  </div>
+</section>
+
+<section id="experiments" class="sec band">
+  <div class="w rs-stack rs-stack-44">
+    <div class="rs-pair">
+      <h2 class="d2">No experiments registered yet.</h2>
+      <div class="rs-aside-text">
+        <p>When one is, its page will hold the eight entries below, and the page will open before the first recording is made. A result that went nowhere is kept with the same care as one that worked.</p>
+        <a class="link" href="{{ site.data.ecosystem.new_issue }}?title=Experiment%20proposal%3A%20">Propose an experiment on GitHub</a>
+      </div>
+    </div>
+    <dl class="rs-record">
+      {%- for r in site.data.experiment_record %}
+      <div>
+        <dt>{{ r.title }}</dt>
+        <dd>{{ r.description }}</dd>
+        <dd class="rs-blank">{{ r.placeholder }}</dd>
+      </div>
+      {%- endfor %}
+    </dl>
+  </div>
+</section>
+
+<section id="datasets" class="sec">
+  <div class="w rs-stack rs-stack-36">
+    <div class="rs-head">
+      <h2 class="d2">No datasets available yet.</h2>
+      <p class="rs-intro">Eadwyn hosts no recordings today. Any dataset listed here will have to carry this documentation first. In the federated design, raw data may also stay with the people who hold it, and only its documentation would be listed.</p>
+    </div>
+    <div class="scroll-x" tabindex="0" role="region" aria-label="What a dataset must document">
+      <table class="rs-table">
+        <thead>
+          <tr>
+            <th scope="col">Section</th>
+            <th scope="col">What it must state</th>
+            <th scope="col">Why it is required</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Collection</th>
+            <td>Who recorded it, where, when, and with which instruments</td>
+            <td>A reader can judge what the recording is able to show</td>
+          </tr>
+          <tr>
+            <th scope="row">Permission</th>
+            <td>Consent, permits, land access and any Indigenous data rights that apply</td>
+            <td>Lawful to hold is a lower bar than right to share</td>
+          </tr>
+          <tr>
+            <th scope="row">Licence</th>
+            <td>One named licence for the data and one for the annotations</td>
+            <td>Without it nobody can reuse the files safely</td>
+          </tr>
+          <tr>
+            <th scope="row">Sensitive locations</th>
+            <td>Which coordinates were blurred or withheld, and by how much</td>
+            <td>Exact sites can expose rare species and private homes</td>
+          </tr>
+          <tr>
+            <th scope="row">Annotation</th>
+            <td>The scheme, the annotators, and how often they agreed</td>
+            <td>Labels are claims made by people</td>
+          </tr>
+          <tr>
+            <th scope="row">Conditions</th>
+            <td>Temperature, light, pressure and calibration alongside the signal</td>
+            <td>Many apparent signals follow the weather</td>
+          </tr>
+          <tr>
+            <th scope="row">Known gaps</th>
+            <td>Missing periods, faults, over-represented sites and species</td>
+            <td>A model will learn the gaps as well</td>
+          </tr>
+          <tr>
+            <th scope="row">Withdrawal</th>
+            <td>A contact, and how a recording is removed from later versions</td>
+            <td>Permission can change</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <a class="link rs-start" href="{{ base }}/contribute#data">Offer a dataset</a>
+  </div>
+</section>
+
+<section id="questions" class="on-parchment rs-questions">
+  <div class="w rs-stack rs-stack-44">
+    <div class="rs-head">
+      <h2 class="d2">Six questions we cannot answer</h2>
+      <p class="rs-intro">Each is open to anyone. The link opens a prefilled issue in the public repository, where a proposal can be read, questioned and improved. You need a GitHub account to post it.</p>
+    </div>
+    <ul class="rs-open">
+      {%- for k in site.data.research_questions %}
+      {%- assign issue_title = "Research question: " | append: k.question | url_encode | replace: "+", "%20" %}
+      <li>
+        <h3>{{ k.question }}</h3>
+        <div class="rs-aside-text">
+          <p><strong>What would help answer it.</strong> {{ k.helps }}</p>
+          <p class="rs-open-f">{{ k.fields | join: ", " }}</p>
+          <a class="link" href="{{ site.data.ecosystem.new_issue }}?title={{ issue_title }}" aria-label="Propose work on GitHub: {{ k.question | escape }}">Propose work on GitHub</a>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

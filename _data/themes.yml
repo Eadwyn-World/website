@@ -1,0 +1,49 @@
+# Themes the novel and the research share, in page order.
+#
+# To add one, copy an entry. The page counts the themes itself.
+#   title, novel       what the story invents
+#   question, unknown  the real open question, and why it is open
+#   field              one of the twelve research fields, spelled as on /research.
+#                      The link names it and opens that field on the research map.
+
+- title: "Humanity and nature"
+  novel: "Homes are grown from mycelium and algae, and plant roots run through their foundations. The second chapter calls the arrangement “a partnership, not a power struggle”."
+  question: "How do we study a living system without changing what it does?"
+  unknown: "Handling, instruments and human presence can all alter behaviour. The size of that effect has to be measured for each species and each method."
+  field: "Animal Communication"
+
+- title: "Communication beyond human language"
+  novel: "Wind carries digital networks. Sensors join people, buildings and plants into what the first chapter calls “a unified whole”."
+  question: "When does an exchange of signals count as communication?"
+  unknown: "Damaged plants release airborne compounds, and neighbouring plants can respond to them. Whether that is a message or a cue one plant picks up from another is still argued."
+  field: "Plant Electrophysiology"
+
+- title: "Non-human intelligence"
+  novel: "Streets repair themselves and shift with weather and traffic. Buildings breathe, move with the seasons and regulate their own climate."
+  question: "What would show that an organism without neurons solves problems?"
+  unknown: "Slime moulds can find short paths between food sources. Whether to call that intelligence depends on a definition the field has not agreed."
+  field: "Microbiology"
+
+- title: "Biological networks"
+  novel: "Each Catalyst Pod is a node in a network of ecosystems that spans the world. Inside, people study water, energy and ways of living built on mutual care."
+  question: "How much do trees exchange through fungi in a living forest?"
+  unknown: "Carbon has been traced from one tree to another. How much of it travels through mycelium, and whether it matters to the tree that receives it, is contested."
+  field: "Fungal Networks"
+
+- title: "Emergence of understanding"
+  novel: "Eadwyn begins with answers, passes through denial and doubt, and ends by helping a divided community talk to itself."
+  question: "If a model places two living signals close together, what has it learned?"
+  unknown: "Perhaps a shared structure, perhaps only a shared microphone. Any shared representation Eadwyn proposes will have to be tested against the duller explanation."
+  field: "Representation Learning"
+
+- title: "Evolution of intelligence"
+  novel: "Nothing in this world is static. Architecture, roads and society all change with the seasons and with need."
+  question: "Why has learned song evolved in some lineages and so few others?"
+  unknown: "Songbirds, parrots, hummingbirds, whales, bats and humans can all learn sounds by listening, though they are only distantly related. The pressures behind this are unresolved."
+  field: "Animal Communication"
+
+- title: "Ethics of progress"
+  novel: "An elegant system fails the people who trusted it. Eadwyn turns to mutual aid and to decisions made in the open."
+  question: "Who can speak for a forest when its signals become data?"
+  unknown: "A recording can reveal where a rare species lives, or what a community knows. Who may record, share and train on it is a question for people as well as protocols."
+  field: "Bioacoustics"

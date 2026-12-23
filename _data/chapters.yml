@@ -1,0 +1,33 @@
+# What the Literature page adds to each chapter post.
+#
+# Title, link, order and reading time come from the posts in _posts. Each key here is
+# the post's file name without its date. A post without an entry still appears, with
+# the opening of its text and no picture.
+#   summary  two or three sentences
+#   image    a file in assets/img/site, 900 x 303
+#   alt      what the picture shows
+
+the-world:
+  summary: "Spires draped in moss and ivy, floors that move heat, streets that change with the weather. The chapter introduces the place before any of its people."
+  image: the-world.jpg
+  alt: "Planted terraces above a river city at dawn"
+
+technology-nature:
+  summary: "Buildings grown from mycelium and algae, power drawn from wind and rivers, farms that return what they take."
+  image: technology-nature.jpg
+  alt: "A dense garden city at night, traced by strips of light"
+
+growth-discovery:
+  summary: "The grid fails and the aquaponic systems collapse. Eadwyn gives up on perfection and starts to learn from what broke."
+  image: growth-discovery.jpg
+  alt: "Misty terraces beside a river, with mountains behind"
+
+localized-economy:
+  summary: "Food, energy and water made within a few miles of where they are used, and time and effort in the place of money."
+  image: localized-economy.jpg
+  alt: "Planted spires over a waterway at dusk"
+
+catalyst-pods:
+  summary: "Living laboratories where architects, biologists, engineers and dreamers work on survival together."
+  image: catalyst-pods.jpg
+  alt: "White rounded pods raised among forest trees"

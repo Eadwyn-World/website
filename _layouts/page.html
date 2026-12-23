@@ -14,6 +14,7 @@ layout: default
     {% if page.eyebrow %}<span class="eb eb-teal">{{ page.eyebrow }}</span>{% endif %}
     <h1>{{ page.title }}</h1>
     {% if page.subtitle %}<p class="lede">{{ page.subtitle }}</p>{% endif %}
+    {% if page.fiction %}{% include tag.html kind="fiction" %}{% endif %}
   </div>
 </section>
 

@@ -8,6 +8,7 @@ layout: default
     <span class="eb eb-teal">Archives{% if page.categories.size > 0 %} · {{ page.categories | first }}{% endif %}</span>
     <h1>{{ page.title }}</h1>
     <p class="post-meta">From <em>The World of Eadwyn</em> by Guillaume Lauzier</p>
+    {% include tag.html kind="fiction" %}
   </div>
 </section>
 

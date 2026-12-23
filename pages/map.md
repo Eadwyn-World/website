@@ -4,6 +4,8 @@ title: Map
 eyebrow: Cartography
 subtitle: Charting the places of Eadwyn, one location at a time.
 permalink: /map
+description: Places from the novel The World of Eadwyn. Fiction.
+fiction: true
 rail: Map
 image: Veymara.png
 ---

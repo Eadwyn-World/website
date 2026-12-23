@@ -1,0 +1,74 @@
+# Methods shared between fields: the threads on the research map.
+#
+# fields           names from research_fields.yml. The phone map, the counts, the notes on each
+#                  field and the search all follow this list.
+# tone, line       how the thread is drawn. tone: plain, teal, amber. line: solid, dashed, dotted
+# path             the thread on the wide map, an SVG path on an 820 by 660 canvas that passes
+#                  through the centre of each field's box. Redraw it when "fields" changes.
+# label_x, label_y where the name sits on the wide map
+#
+# If you add or remove a method, also change the word "Eight" in pages/research.html.
+
+- name: "Spectral analysis"
+  tone: plain
+  line: solid
+  fields: ["Human Language", "Animal Communication", "Bioacoustics", "Ecological Systems"]
+  path: "M139 238Q96 332 148 422Q94 507 131 601Q227 533 344 535"
+  label_x: "14.2%"
+  label_y: "77.2%"
+
+- name: "Sequence modelling"
+  tone: plain
+  line: dashed
+  fields: ["Animal Communication", "Human Language", "Representation Learning", "Computational Biology"]
+  path: "M148 422Q191 328 139 238Q281 151 410 46Q557 -33 681 79"
+  label_x: "20.4%"
+  label_y: "49.8%"
+
+- name: "Embedding comparison"
+  tone: plain
+  line: dotted
+  fields: ["Human Language", "Multimodal AI", "Representation Learning", "Neuroscience"]
+  path: "M139 238Q178 152 139 66Q279 117 410 46Q359 126 385 218"
+  label_x: "45.9%"
+  label_y: "22.7%"
+
+- name: "Electrode recording"
+  tone: teal
+  line: solid
+  fields: ["Neuroscience", "Plant Electrophysiology", "Fungal Networks"]
+  path: "M385 218Q388 310 451 376Q553 453 681 442"
+  label_x: "49.1%"
+  label_y: "46.0%"
+
+- name: "Molecular assays"
+  tone: teal
+  line: dashed
+  fields: ["Computational Biology", "Microbiology", "Fungal Networks"]
+  path: "M681 79Q646 173 689 264Q648 351 681 442"
+  label_x: "81.2%"
+  label_y: "26.1%"
+
+- name: "Network analysis"
+  tone: amber
+  line: solid
+  fields: ["Neuroscience", "Microbiology", "Fungal Networks", "Ecological Systems"]
+  path: "M385 218Q527 304 689 264Q730 355 681 442Q493 418 344 535"
+  label_x: "86.3%"
+  label_y: "53.7%"
+
+- name: "Passive sensing"
+  tone: amber
+  line: dashed
+  fields: ["Bioacoustics", "Ecological Systems", "Environmental Intelligence"]
+  path: "M131 601Q269 670 344 535Q486 699 689 620"
+  label_x: "59.1%"
+  label_y: "95.9%"
+
+- name: "Time-series analysis"
+  tone: amber
+  line: dotted
+  fields: ["Ecological Systems", "Plant Electrophysiology", "Environmental Intelligence"]
+  path: "M344 535Q428 476 451 376Q523 544 689 620"
+  label_x: "68.1%"
+  label_y: "80.8%"
