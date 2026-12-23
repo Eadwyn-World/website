@@ -375,7 +375,7 @@ repository:
     note: Bugs, proposals and questions
     url: https://github.com/Eadwyn-World/model/issues
   - name: Decision 0001
-    note: One repository for every service and package
+    note: Our first model repository, with every service and package
     path: docs/decisions/0001-monorepo.md
   - name: Decision 0002
     note: Internal packages export their TypeScript source
