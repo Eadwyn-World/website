@@ -11,7 +11,7 @@ rail:
 - {name: 'Map',                 url: 'map'}
 - {name: 'Journey',             url: 'journey'}
 - {name: 'Growth & Discovery',  url: 'archives/growth-discovery'}
-- {name: '$EAD',                url: 'ead'}
+- {name: 'EAD',                url: 'ead'}
 - {name: 'Archives',            url: 'archives'}
 
 # The menu, the footer and the GitHub links live in navigation.yml, footer.yml and ecosystem.yml.

@@ -103,3 +103,8 @@
 /* Provenance: every entry says what it is */
 .tag { display: inline-block; justify-self: start; align-self: flex-start; padding: 3px 9px; font: 600 13px/1.6 Manrope, system-ui, sans-serif; white-space: nowrap; }
 .tag-fiction { padding: 5px 12px; background: #f0b35a; color: #2b1a05; font-size: 14px; font-weight: 700; }
+
+/* The EAD symbol, see _includes/ead.html */
+.ead-sum { white-space: nowrap; }
+.ead-symbol { display: inline-block; width: auto; height: .72em; margin-right: .04em; vertical-align: baseline; fill: none; stroke: currentColor; stroke-width: 1.9; }
+strong .ead-symbol, b .ead-symbol { stroke-width: 2.7; }

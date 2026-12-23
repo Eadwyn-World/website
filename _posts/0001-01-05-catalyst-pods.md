@@ -2,7 +2,7 @@
 layout: post
 title: "Catalyst Pods"
 author: "Eadwyn"
-categories: $EAD
+categories: EAD
 tags: [eadwyn]
 image: Catalyst-Pods.png
 permalink: /archives/catalyst-pods

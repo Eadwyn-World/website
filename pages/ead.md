@@ -1,15 +1,15 @@
 ---
 layout: page
-title: $EAD
+title: EAD
 eyebrow: Proposal
 subtitle: A token earned by contributing.
 permalink: /ead
-description: $EAD is a proposed way to recognise contributions to Eadwyn. It is earned by contributing and is not an investment.
+description: EAD is a proposed way to recognise contributions to Eadwyn. It is earned by contributing and is not an investment.
 image: ead.png
 hero_image: ead.png
 ---
 
-$EAD is a proposed way to recognise the people who build Eadwyn. You would receive it for work you have done, once that work is reviewed and accepted.
+EAD is a proposed way to recognise the people who build Eadwyn. You would receive it for work you have done, once that work is reviewed and accepted.
 
 **It is not an investment.** It pays no interest, yield or share of profit, and nobody should acquire it expecting to make money.
 
@@ -17,7 +17,11 @@ This page is a proposal. Nothing is being offered, and contributing does not cre
 
 ## Where the idea comes from
 
-In the novel, *The World of Eadwyn*, [time and effort replace money](/archives/localized-economy). Tending a garden or repairing a building earns a person food, shelter and connection. $EAD borrows that idea for a real project: what counts is what you give, whatever you own.
+In the novel, *The World of Eadwyn*, [time and effort replace money](/archives/localized-economy). Tending a garden or repairing a building earns a person food, shelter and connection. EAD borrows that idea for a real project: what counts is what you give, whatever you own.
+
+## How it is written
+
+{% include ead.html amount="120" %} means 120 EAD. The symbol is an open E, placed before the number with no space. In plain text, type Ɛ120 or 120 EAD. The number here only shows the format and is not a rate.
 
 ## What would earn it
 
@@ -40,7 +44,7 @@ Negative results and careful rejections would count as much as successes. The am
 
 - **Be sold by Eadwyn.** There is no sale, presale or early price.
 - **Pay a return.** There are no staking rewards, burns or trading incentives.
-- **Decide scientific questions.** Holding more $EAD would not make a claim truer or a review count for more. [Reviewers decide on the evidence](/contribute#governance).
+- **Decide scientific questions.** Holding more EAD would not make a claim truer or a review count for more. [Reviewers decide on the evidence](/contribute#governance).
 - **Lock anything away.** Reading, using and contributing to Eadwyn stay open to people who hold none.
 
 ## What is still open
@@ -57,4 +61,4 @@ It described staking rewards, a token burn, collectible NFTs and a launch date. 
 
 ## Take part
 
-You do not need $EAD to begin. [See the open work](/contribute), or [tell us what you think of this proposal](/contact).
+You do not need EAD to begin. [See the open work](/contribute), or [tell us what you think of this proposal](/contact).
