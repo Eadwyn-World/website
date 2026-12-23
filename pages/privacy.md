@@ -10,7 +10,7 @@ responsible: Guillaume Lauzier
 updated: 23 December 2026
 ---
 
-You can read everything on Eadwyn.com without an account. We do not track visitors, show advertising or sell information. The site sets no cookies and saves nothing in your browser.
+You can read everything on Eadwyn.com without an account. We do not track visitors, show advertising or sell information. The site sets no cookies. The only thing it can save in your browser is how you like to read the chapters.
 
 *Last changed on {{ page.updated }}.*
 
@@ -34,6 +34,10 @@ We do not see these records. We rely on our legitimate interest in running a saf
 If you send an email, we receive your address and whatever you write. We use it to answer you and to follow up on what you asked. Our mailbox is provided by Google. We keep the conversation for as long as we need it for that, and delete it if you ask, unless the law requires us to keep it.
 
 ## When you contribute
+
+If you change the text size or page colour while reading a [chapter](/archives), your browser remembers those two choices for next time. They stay on your device and are not sent to us. Clearing this site's data in your browser removes them.
+
+What you type in the [contributor note](/profile) stays on your page. It reaches us only if you send it by email yourself.
 
 What you type in the [proposal form](/contribute) stays on your page. If you choose to open it as a GitHub issue, your browser sends the text to GitHub. **Once you post it, it is public**, together with your GitHub name, and others may copy it.
 
