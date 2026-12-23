@@ -1,3 +1,23 @@
+# Eadwyn website
+
+The site at [eadwyn.com](https://eadwyn.com), built with Jekyll on GitHub Pages. Most changes are one entry in a data file:
+
+| To change | Edit |
+| --- | --- |
+| Menu, footer | `_data/navigation.yml`, `_data/footer.yml` |
+| GitHub and email addresses, showing or hiding sample entries | `_data/ecosystem.yml` |
+| Research library | `_data/research.yml` |
+| A research article | one file in `_research/`, plus its entry in `_data/research.yml` |
+| Fields, methods and open questions | `_data/research_fields.yml`, `_data/research_methods.yml`, `_data/research_questions.yml` |
+| Model layers, status, releases, benchmarks | `_data/model.yml` |
+| Open tasks, contributor profiles | `_data/opportunities.yml`, `_data/contributor_profiles.yml` |
+| Home page domains | `_data/domains.yml` |
+| Themes and chapter notes of the novel | `_data/themes.yml`, `_data/chapters.yml`, `_posts/` |
+
+Each file starts with a comment on how to add an entry. Pages with `layout: ecosystem` load `assets/css/pages/<style>.css` and `assets/js/pages/<script>.js`; what they share is in `_sass/ecosystem/_base.scss`. Mark real, sample and fictional content with `_includes/tag.html`.
+
+The rest of this file describes Millennial, the theme the site started from. Its notes on the menu and social links no longer apply.
+
 # Millennial
 
 Millennial is a minimalist Jekyll theme for running a simple, clean, content-focused publishing platform for your publication site or blog through [Github Pages](https://pages.github.com/), or on your own server. Everything that you will ever need to know about this Jekyll theme is included in the README below, which you can also find in [the demo site](https://lenpaul.github.io/Millennial/). For a guide on how to deploy a Jekyll site using GitHub Pages, please check out [this article](https://paulle.ca/jekyll-tutorials/deploy-jekyll-site-github-pages).

@@ -1,0 +1,352 @@
+---
+# A research article. To add one, copy this file to _research/<name>.html (or .md): it appears at /research/<name>.
+# Add an entry for it in _data/research.yml so the library lists it.
+# The layout prints everything below; the body holds only the text and figures.
+# In the body, tag a claim with <span class="ar-claim" data-weight="established|contested|open"> and explain it in an
+# .ar-note beside it. The contents list and the claim counts are worked out from the body.
+title: "What would count as a shared representation?"
+description: "Two signals can land close together in a model and still have nothing to say to each other. A review of what evidence would be needed."
+
+# This is a sample. A real article drops these two lines.
+noindex: true
+sitemap: false
+
+provenance: sample   # a real article says: published
+provenance_note: "This is sample text showing the format of a review on Eadwyn, although the works it cites are real."
+
+type: "Literature review"
+field: "Representation Learning"
+authors:
+  - name: "[AUTHOR NAME]"
+    affiliation: "[INSTITUTION]"
+# A real article sets "date: 2027-01-31" instead. Jekyll rejects a date that is not one, hence this field.
+published_on: "[DATE]"
+# minutes: 5          # optional, adds a "Reading time" row
+review: "None. Sample text"
+
+abstract: >-
+  Models trained on several kinds of signal can place them all in one vector space. It is tempting to read closeness in that space as common structure, or even as common meaning. This review asks what further evidence such a reading would need. It separates alignment by geometry from alignment by behaviour, looks at published work on whales, plants and fungi, and marks how settled each claim is. It ends with a ladder of five kinds of evidence, each of which a model could fail to provide.
+
+# The "Plain summary" view. Leave out "plain" and the switch disappears.
+plain:
+  text:
+    - 'Computers can turn sounds, pictures and electrical signals into lists of numbers. When two lists are similar, it is tempting to say that the two signals mean something similar.'
+    - 'That does not follow. A dripping tap and a slow heartbeat can share a rhythm and have nothing else in common.'
+    - 'A stronger test is to look at what happens next. If two signals are truly alike, animals, plants or other receivers should respond to them in ways we can predict and check.'
+    - 'This review looks at whales, plants and fungi and asks how far the evidence goes for each. It then suggests five steps of proof, from “these look alike” up to “we tried the signal, and the response was the one we expected”.'
+    - 'Eadwyn has not trained a model like this. It may turn out that no shared pattern exists, and that answer would be worth knowing.'
+  sure:
+    established: 'Humpback songs have repeating patterns. Plants send long-distance chemical signals when they are damaged. Signals can look alike without being related.'
+    contested: 'Whether a computer can learn meaning from patterns alone. How to read the structure in sperm whale clicks. Whether fungal spikes resemble words.'
+    open: 'Whether other creatures make use of the sounds of stressed plants. Whether one model could hold signals from many forms of life in a way that tells us something true.'
+
+# "cited_in" is the id of the section heading that cites the work. Give doi, arxiv, or url with url_label.
+references:
+  - authors: 'Radford, A., et al.'
+    year: 2021
+    title: 'Learning Transferable Visual Models From Natural Language Supervision'
+    source: 'Proceedings of the 38th International Conference on Machine Learning (ICML)'
+    arxiv: '2103.00020'
+    cited_in: closeness
+  - authors: 'Shannon, C. E.'
+    year: 1948
+    title: 'A Mathematical Theory of Communication'
+    source: 'Bell System Technical Journal'
+    detail: '27'
+    doi: '10.1002/j.1538-7305.1948.tb01338.x'
+    cited_in: two-ways
+  - authors: 'Bender, E. M., & Koller, A.'
+    year: 2020
+    title: 'Climbing towards NLU: On Meaning, Form, and Understanding in the Age of Data'
+    source: 'Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (ACL)'
+    doi: '10.18653/v1/2020.acl-main.463'
+    cited_in: form
+  - authors: 'Yovel, Y., & Rechavi, O.'
+    year: 2023
+    title: 'AI and the Doctor Dolittle challenge'
+    source: 'Current Biology'
+    detail: '33'
+    doi: '10.1016/j.cub.2023.06.063'
+    cited_in: form
+  - authors: 'Payne, R. S., & McVay, S.'
+    year: 1971
+    title: 'Songs of Humpback Whales'
+    source: 'Science'
+    detail: '173'
+    doi: '10.1126/science.173.3997.585'
+    cited_in: cases
+  - authors: 'Sharma, P., et al.'
+    year: 2024
+    title: 'Contextual and combinatorial structure in sperm whale vocalisations'
+    source: 'Nature Communications'
+    detail: '15'
+    doi: '10.1038/s41467-024-47221-8'
+    cited_in: cases
+  - authors: 'Toyota, M., et al.'
+    year: 2018
+    title: 'Glutamate triggers long-distance, calcium-based plant defense signaling'
+    source: 'Science'
+    detail: '361'
+    doi: '10.1126/science.aat7744'
+    cited_in: cases
+  - authors: 'Khait, I., et al.'
+    year: 2023
+    title: 'Sounds emitted by plants under stress are airborne and informative'
+    source: 'Cell'
+    detail: '186'
+    doi: '10.1016/j.cell.2023.03.009'
+    cited_in: cases
+  - authors: 'Adamatzky, A.'
+    year: 2022
+    title: 'Language of fungi derived from their electrical spiking activity'
+    source: 'Royal Society Open Science'
+    detail: '9'
+    doi: '10.1098/rsos.211926'
+    cited_in: cases
+
+citation_note: "A sample entry is not a publication. The block shows what a finished review would offer once the placeholders are filled."
+citations:
+  - name: BibTeX
+    text: |-
+      @misc{eadwyn_shared_representation,
+        title  = {What would count as a shared representation?},
+        author = {[AUTHOR NAME]},
+        date   = {[DATE]},
+        howpublished = {Literature review, Eadwyn},
+        note   = {Sample entry, not a publication}
+      }
+  - name: APA
+    text: |-
+      [AUTHOR NAME]. ([DATE]). What would count as a shared representation? [Literature review, sample entry]. Eadwyn.
+
+# Datasets, implementation, models. "url" and "link" are optional.
+materials:
+  - name: 'Datasets'
+    text: 'None. The review analyses no data, and Eadwyn has not published a dataset.'
+  - name: 'Implementation'
+    text: 'None for a shared representation, which is a proposed design. The nearest code reads and merges model weights.'
+    url: 'https://github.com/Eadwyn-World/model/tree/HEAD/packages/weights'
+    link: 'See packages/weights'
+  - name: 'Trained model'
+    text: 'None. No weights have been released.'
+
+# Entries of _data/research.yml by id. "summary" (and "kind") replace the library's own words here.
+related:
+  - id: dawn-chorus
+    summary: 'A labelling scheme that keeps context and behaviour apart from interpretation.'
+  - id: architecture
+    summary: 'The services and contracts that would carry any future model, and who approves a merge.'
+  - id: philosophy
+    summary: 'The commitments the code has to keep, and where each one lives in the repository.'
+
+# Each opens a prefilled issue in the model repository.
+discussion:
+  - name: 'Discuss the argument'
+    text: 'Say where the reasoning holds and where it breaks.'
+    issue_title: 'Discussion: What would count as a shared representation?'
+    issue_body: |
+      About the sample review on Eadwyn.com, "What would count as a shared representation?"
+
+      Section:
+      My point:
+  - name: 'Question a weighing'
+    text: 'Name a claim you would move between Established, Contested and Open, and the evidence for it.'
+    issue_title: 'Weighing: a claim in the shared representation review'
+    issue_body: |
+      About the sample review on Eadwyn.com, "What would count as a shared representation?"
+
+      Claim:
+      Current weight:
+      Suggested weight:
+      Evidence (with a citation):
+  - name: 'Correct a citation'
+    text: 'Point to a reference that is wrong, incomplete or read too generously.'
+    issue_title: 'Citation: correction to the shared representation review'
+    issue_body: |
+      About the sample review on Eadwyn.com, "What would count as a shared representation?"
+
+      Reference number:
+      What is wrong:
+      Source:
+---
+
+<section aria-labelledby="closeness">
+  <h2 id="closeness">What closeness shows</h2>
+
+  <div class="ar-row">
+    <p>A representation is a way of writing something down so that a later step can use it. In a neural network it is a list of numbers, and signals the network treats alike receive similar lists. Two kinds of signal can be trained to share one space. Radford and colleagues did this with images and their captions, and <span class="ar-claim" data-weight="established">the features learned that way transferred to many image tasks the model had not been trained for</span> <a class="ar-cite-link" href="#ref-1" aria-label="Reference 1">[1]</a>.</p>
+    <div class="ar-notes">
+      <div class="ar-note" role="note" data-weight="established">
+        <svg aria-hidden="true" viewBox="0 0 48 36"><use href="#ar-established"></use></svg>
+        <div><strong>Established</strong><br>Reported across a wide set of tasks in the paper, for images and text.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ar-row">
+    <p>That result concerns images and captions, and people made both. A photograph of a dog on a beach and the sentence describing it already refer to one scene, and somebody put them side by side. Nobody has written captions for a root or a reef. <span class="ar-claim" data-weight="open">Whether a space built from paired human material tells us anything about signals from other organisms</span> is a separate question, and it cannot be settled by scale alone.</p>
+    <div class="ar-notes">
+      <div class="ar-note" role="note" data-weight="open">
+        <svg aria-hidden="true" viewBox="0 0 48 36"><use href="#ar-open"></use></svg>
+        <div><strong>Open</strong><br>No work reviewed here tests it.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="two-ways">
+  <h2 id="two-ways">Two ways to align</h2>
+
+  <div class="ar-row">
+    <p>Suppose a model places whale codas in one region and plant potentials in another, and that some rotation lays the first cloud neatly over the second. Call this alignment by geometry. It says the two sets of signals have similar statistics: comparable rates, comparable repetition, comparable spread. <span class="ar-claim" data-weight="established">Similar statistics do not show a common cause or a common use</span>, and a training objective that rewards overlap will tend to produce overlap.</p>
+    <div class="ar-notes">
+      <div class="ar-note" role="note" data-weight="established">
+        <svg aria-hidden="true" viewBox="0 0 48 36"><use href="#ar-established"></use></svg>
+        <div><strong>Established</strong><br>A general point about inference. It holds for any pair of signals.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ar-row">
+    <p>Alignment by behaviour asks for more. Two signals count as neighbours only when they stand in a similar relation to what happens next: a receiver approaches, withdraws, feeds, or closes its stomata. That test sits in observation and experiment, where the model has no say. Closeness in a space is a fact about the model until something outside the model agrees. Figure 1 sets the two cases next to each other.</p>
+  </div>
+
+  <figure class="ar-fig">
+    <div class="ar-pair">
+      <div>
+        <p class="ar-fig-title">Aligned by geometry</p>
+        <svg role="img" aria-label="Two embedding spaces laid over each other. Circles and squares sit close together, but filled and hollow marks are mixed: neighbours are followed by different behaviour." viewBox="0 0 320 244" fill="none" stroke-width="1.5"><path d="M.75 .75V243.25H319.25" stroke="#1d1a14"></path><path d="M80 238V243M160 238V243M240 238V243M1 61H6M1 122H6M1 183H6" stroke="#1d1a14"></path><path d="M87 73L93 54M255 97L272 88M239 132L257 126M103 130L84 125M148 118L152 136M139 199L141 180M217 184L229 198M197 95L201 113M192 198L185 181M269 150L288 153M160 47L179 49M108 169L111 150M218 148L203 136" stroke="#8a7f69"></path><g stroke="#1d1a14"><circle cx="87" cy="73" r="6" fill="#1d1a14"></circle><rect x="87" y="49" width="11" height="11" fill="#2f6b45" stroke="#2f6b45"></rect><circle cx="255" cy="97" r="6" fill="#efe6d3"></circle><rect x="266" y="83" width="11" height="11" fill="#2f6b45" stroke="#2f6b45"></rect><circle cx="239" cy="132" r="6" fill="#1d1a14"></circle><rect x="251" y="120" width="11" height="11" fill="#efe6d3" stroke="#2f6b45"></rect><circle cx="103" cy="130" r="6" fill="#efe6d3"></circle><rect x="79" y="119" width="11" height="11" fill="#2f6b45" stroke="#2f6b45"></rect><circle cx="148" cy="118" r="6" fill="#1d1a14"></circle><rect x="146" y="131" width="11" height="11" fill="#efe6d3" stroke="#2f6b45"></rect><circle cx="139" cy="199" r="6" fill="#efe6d3"></circle><rect x="136" y="175" width="11" height="11" fill="#efe6d3" stroke="#2f6b45"></rect><circle cx="217" cy="184" r="6" fill="#1d1a14"></circle><rect x="223" y="193" width="11" height="11" fill="#efe6d3" stroke="#2f6b45"></rect><circle cx="197" cy="95" r="6" fill="#efe6d3"></circle><rect x="196" y="108" width="11" height="11" fill="#2f6b45" stroke="#2f6b45"></rect><circle cx="192" cy="198" r="6" fill="#1d1a14"></circle><rect x="180" y="175" width="11" height="11" fill="#efe6d3" stroke="#2f6b45"></rect><circle cx="269" cy="150" r="6" fill="#efe6d3"></circle><rect x="282" y="148" width="11" height="11" fill="#2f6b45" stroke="#2f6b45"></rect><circle cx="160" cy="47" r="6" fill="#1d1a14"></circle><rect x="173" y="43" width="11" height="11" fill="#2f6b45" stroke="#2f6b45"></rect><circle cx="108" cy="169" r="6" fill="#efe6d3"></circle><rect x="105" y="145" width="11" height="11" fill="#2f6b45" stroke="#2f6b45"></rect><circle cx="218" cy="148" r="6" fill="#1d1a14"></circle><rect x="198" y="130" width="11" height="11" fill="#efe6d3" stroke="#2f6b45"></rect></g></svg>
+        <p class="ar-fig-note">The clouds match. What happens next does not.</p>
+      </div>
+      <div>
+        <p class="ar-fig-title">Aligned by behaviour</p>
+        <svg role="img" aria-label="Two embedding spaces in which neighbours are followed by the same behaviour. Filled circles and squares gather on one side of a dashed line, hollow ones on the other." viewBox="0 0 320 244" fill="none" stroke-width="1.5"><path d="M.75 .75V243.25H319.25" stroke="#1d1a14"></path><path d="M80 238V243M160 238V243M240 238V243M1 61H6M1 122H6M1 183H6" stroke="#1d1a14"></path><path d="M136 14L184 230" stroke="#5a5244" stroke-dasharray="4 5"></path><path d="M77 126L78 145M44 158L25 159M101 207L117 217M36 183L22 197M104 170L123 169M120 129L127 147M78 193L64 206M266 39L274 56M219 113L209 97M242 141L224 147M199 122L195 141M252 108L267 119M294 110L295 91" stroke="#8a7f69"></path><g stroke="#1d1a14"><circle cx="77" cy="126" r="6" fill="#1d1a14"></circle><rect x="72" y="139" width="11" height="11" fill="#2f6b45" stroke="#2f6b45"></rect><circle cx="44" cy="158" r="6" fill="#1d1a14"></circle><rect x="20" y="153" width="11" height="11" fill="#2f6b45" stroke="#2f6b45"></rect><circle cx="101" cy="207" r="6" fill="#1d1a14"></circle><rect x="111" y="212" width="11" height="11" fill="#2f6b45" stroke="#2f6b45"></rect><circle cx="36" cy="183" r="6" fill="#1d1a14"></circle><rect x="17" y="191" width="11" height="11" fill="#2f6b45" stroke="#2f6b45"></rect><circle cx="104" cy="170" r="6" fill="#1d1a14"></circle><rect x="118" y="163" width="11" height="11" fill="#2f6b45" stroke="#2f6b45"></rect><circle cx="120" cy="129" r="6" fill="#1d1a14"></circle><rect x="121" y="142" width="11" height="11" fill="#2f6b45" stroke="#2f6b45"></rect><circle cx="78" cy="193" r="6" fill="#1d1a14"></circle><rect x="59" y="200" width="11" height="11" fill="#2f6b45" stroke="#2f6b45"></rect><circle cx="266" cy="39" r="6" fill="#efe6d3"></circle><rect x="269" y="50" width="11" height="11" fill="#efe6d3" stroke="#2f6b45"></rect><circle cx="219" cy="113" r="6" fill="#efe6d3"></circle><rect x="204" y="92" width="11" height="11" fill="#efe6d3" stroke="#2f6b45"></rect><circle cx="242" cy="141" r="6" fill="#efe6d3"></circle><rect x="219" y="141" width="11" height="11" fill="#efe6d3" stroke="#2f6b45"></rect><circle cx="199" cy="122" r="6" fill="#efe6d3"></circle><rect x="189" y="135" width="11" height="11" fill="#efe6d3" stroke="#2f6b45"></rect><circle cx="252" cy="108" r="6" fill="#efe6d3"></circle><rect x="261" y="114" width="11" height="11" fill="#efe6d3" stroke="#2f6b45"></rect><circle cx="294" cy="110" r="6" fill="#efe6d3"></circle><rect x="289" y="86" width="11" height="11" fill="#efe6d3" stroke="#2f6b45"></rect></g></svg>
+        <p class="ar-fig-note">Neighbours lead to the same response, on either side of the line.</p>
+      </div>
+    </div>
+    <ul class="ar-key">
+      <li><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" stroke-width="1.5"><circle cx="7" cy="7" r="5.5" fill="none" stroke="#1d1a14"></circle></svg>Signal from species A</li>
+      <li><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" stroke-width="1.5"><rect x="1.5" y="1.5" width="11" height="11" fill="none" stroke="#2f6b45"></rect></svg>Signal from species B</li>
+      <li><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" stroke-width="1.5"><circle cx="7" cy="7" r="5.5" fill="#1d1a14" stroke="#1d1a14"></circle></svg>Filled: receiver approaches</li>
+      <li><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" stroke-width="1.5"><circle cx="7" cy="7" r="5.5" fill="none" stroke="#1d1a14"></circle></svg>Hollow: receiver withdraws</li>
+    </ul>
+    <figcaption><strong>Figure 1.</strong> Two embedding spaces, aligned in two ways. Short lines join nearest neighbours. Schematic, drawn for illustration and not from data.</figcaption></figure>
+
+  <div class="ar-row">
+    <p>Shannon made the same separation at the start of information theory. <span class="ar-claim" data-weight="established">The engineering problem of transmitting a message can be treated without its meaning</span> <a class="ar-cite-link" href="#ref-2" aria-label="Reference 2">[2]</a>, and his measure applies to any source for exactly that reason. It follows that a high or low information rate, in any species, leaves the question of meaning where it was.</p>
+    <div class="ar-notes">
+      <div class="ar-note" role="note" data-weight="established">
+        <svg aria-hidden="true" viewBox="0 0 48 36"><use href="#ar-established"></use></svg>
+        <div><strong>Established</strong><br>Stated by Shannon as a premise of the theory, and basic to its use since.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<blockquote>Closeness in a space is a fact about the model until something outside the model agrees.</blockquote>
+
+<section aria-labelledby="form">
+  <h2 id="form">Form without use</h2>
+
+  <div class="ar-row">
+    <p>Bender and Koller take the point further. They argue that <span class="ar-claim" data-weight="contested">a system trained only on form has no way to learn meaning</span> <a class="ar-cite-link" href="#ref-3" aria-label="Reference 3">[3]</a>, because meaning relates form to something outside it. Their case was made about human text, and researchers disagree over how much of the world can be recovered from text alone. For other species the difficulty is greater. A person reading a transcript supplies missing context from memory. No reader can do that for a mycelium.</p>
+    <div class="ar-notes">
+      <div class="ar-note" role="note" data-weight="contested">
+        <svg aria-hidden="true" viewBox="0 0 48 36"><use href="#ar-contested"></use></svg>
+        <div><strong>Contested</strong><br>A careful argument with serious replies. The dispute turns partly on what “meaning” is taken to be.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ar-row">
+    <p>Yovel and Rechavi bring the problem to animals. In their account, <span class="ar-claim" data-weight="contested">generating convincing animal signals is not enough: the context of a signal has to be established, and then checked against how the animals themselves respond</span> <a class="ar-cite-link" href="#ref-4" aria-label="Reference 4">[4]</a>. We adopt that standard here and extend it to organisms that have no behaviour in the usual sense, where the response may be a change in chemistry or growth.</p>
+    <div class="ar-notes">
+      <div class="ar-note" role="note" data-weight="contested">
+        <svg aria-hidden="true" viewBox="0 0 48 36"><use href="#ar-contested"></use></svg>
+        <div><strong>Contested</strong><br>A proposed standard. How strict it should be is still argued over, and our extension of it is untested.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="cases">
+  <h2 id="cases">What the organisms show</h2>
+
+  <div class="ar-row">
+    <p>Whales give the longest record. Payne and McVay described <span class="ar-claim" data-weight="established">humpback songs as long, patterned sequences of sound that repeat</span> <a class="ar-cite-link" href="#ref-5" aria-label="Reference 5">[5]</a>. More recently, Sharma and colleagues reported <span class="ar-claim" data-weight="contested">contextual and combinatorial structure in the codas of sperm whales</span> <a class="ar-cite-link" href="#ref-6" aria-label="Reference 6">[6]</a>. Both are findings about form. What the codas do for the whales that exchange them is a further question, and it belongs to the people who follow those whales at sea.</p>
+    <div class="ar-notes">
+      <div class="ar-note" role="note" data-weight="established">
+        <svg aria-hidden="true" viewBox="0 0 48 36"><use href="#ar-established"></use></svg>
+        <div><strong>Established</strong><br>Described from recordings in 1971 and a foundation of the field.</div>
+      </div>
+      <div class="ar-note" role="note" data-weight="contested">
+        <svg aria-hidden="true" viewBox="0 0 48 36"><use href="#ar-contested"></use></svg>
+        <div><strong>Contested</strong><br>The patterns are documented in detail. What kind of system they amount to is under discussion.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ar-row">
+    <p>Plants offer a different kind of evidence. Toyota and colleagues showed that <span class="ar-claim" data-weight="established">glutamate triggers long-distance calcium signalling linked to plant defence</span> <a class="ar-cite-link" href="#ref-7" aria-label="Reference 7">[7]</a>. A cause, a signal and a response were joined by experiment in one organism. Khait and colleagues recorded airborne sounds from stressed plants and found them informative about the condition of the plant <a class="ar-cite-link" href="#ref-8" aria-label="Reference 8">[8]</a>. Information that a listener could use differs from information that a listener does use, and <span class="ar-claim" data-weight="open">how far other organisms rely on these sounds</span> remains to be worked out.</p>
+    <div class="ar-notes">
+      <div class="ar-note" role="note" data-weight="established">
+        <svg aria-hidden="true" viewBox="0 0 48 36"><use href="#ar-established"></use></svg>
+        <div><strong>Established</strong><br>Shown by experiment. It is a finding about signalling and makes no claim about language.</div>
+      </div>
+      <div class="ar-note" role="note" data-weight="open">
+        <svg aria-hidden="true" viewBox="0 0 48 36"><use href="#ar-open"></use></svg>
+        <div><strong>Open</strong><br>The sounds are recorded. Their role in the lives of listeners needs its own experiments.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ar-row">
+    <p>Fungi are the hardest case. Adamatzky grouped the electrical spikes of several species into trains and <span class="ar-claim" data-weight="contested">compared them with words in human languages</span> <a class="ar-cite-link" href="#ref-9" aria-label="Reference 9">[9]</a>. Similar distributions arise in many systems, and a resemblance in length does not identify a receiver. In the terms used above, this is alignment by geometry.</p>
+    <div class="ar-notes">
+      <div class="ar-note" role="note" data-weight="contested">
+        <svg aria-hidden="true" viewBox="0 0 48 36"><use href="#ar-contested"></use></svg>
+        <div><strong>Contested</strong><br>The comparison has drawn direct criticism, including over what the electrodes measured.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="ladder">
+  <h2 id="ladder">A ladder of evidence</h2>
+
+  <div class="ar-row">
+    <p>We propose five kinds of evidence, ordered by how much each would tell us. Figure 2 shows them as rungs. A claim may rest on any rung, provided it says which one.</p>
+  </div>
+
+  <figure class="ar-fig">
+    <ol class="ar-ladder" reversed aria-label="Five kinds of evidence, strongest first">
+      <li class="is-heavy"><div><strong>5. Intervention</strong><br>Presenting the signal produces the predicted response.</div></li>
+      <li class="is-heavy"><div><strong>4. Behaviour</strong><br>Closeness predicts what a receiver does, in recordings held back from training.</div></li>
+      <li class="is-heavy"><div><strong>3. Context</strong><br>Closeness predicts circumstances the model was never shown.</div></li>
+      <li><div><strong>2. Transfer</strong><br>Learning one signal helps with the other, beyond a matched control.</div></li>
+      <li><div><strong>1. Shared statistics</strong><br>Rates, repetition and spread look alike.</div></li>
+    </ol>
+    <figcaption><strong>Figure 2.</strong> A ladder of evidence, read from the bottom. Thin rungs can be tested with recordings alone. Heavy rungs need knowledge from outside the model, gathered by observation or experiment. Proposed for discussion.</figcaption></figure>
+
+  <div class="ar-row">
+    <p>Placed on this ladder, the comparison of fungal spikes with words stands on the first rung. The calcium work in plants involves intervention, the kind of evidence found at the top, though for one signalling system and with no learned representation at all. None of the nine works cited here tests a representation learned across species against the behaviour of a receiver. <span class="ar-claim" data-weight="open">Whether such a representation could reach the upper rungs</span> is the question a shared model would have to answer.</p>
+    <div class="ar-notes">
+      <div class="ar-note" role="note" data-weight="open">
+        <svg aria-hidden="true" viewBox="0 0 48 36"><use href="#ar-open"></use></svg>
+        <div><strong>Open</strong><br>This is the centre of the review, and nothing cited here answers it.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="failure">
+  <h2 id="failure">How the idea could fail</h2>
+
+  <div class="ar-row">
+    <p>A useful claim says beforehand how it could turn out wrong. Before any training, the pairs to be compared should be fixed, the controls named and the negative examples published. Good controls have matching statistics and no shared function: shuffled recordings, for instance, or traces of tide and pressure. If a model aligns those as readily as it aligns living signals, the alignment is measuring the method.</p>
+  </div>
+
+  <div class="ar-row">
+    <p>Eadwyn’s own shared representation is a proposed design. No model has been trained and there is no result to report. It may be that no common space exists, and that each kind of signal has to be studied on its own terms. That would be a finding too, and it should be published with the same care as its opposite.</p>
+  </div>
+</section>

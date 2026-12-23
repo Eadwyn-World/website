@@ -1,0 +1,2 @@
+{%- comment -%} Provenance tag. kind: repository, published (an article on this site), sample or fiction. {%- endcomment -%}
+{% if include.kind %}<span class="tag tag-{{ include.kind }}">{% case include.kind %}{% when 'repository' %}In the repository{% when 'published' %}Published here{% when 'sample' %}Sample entry{% when 'fiction' %}Fiction{% endcase %}</span>{% endif %}

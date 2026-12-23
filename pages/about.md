@@ -4,11 +4,12 @@ title: About
 eyebrow: The Project
 subtitle: A speculative world, grown one chapter at a time.
 permalink: /about
+description: About Eadwyn, a research initiative and a novel by Guillaume Lauzier.
 ---
 
 **The World of Eadwyn** is a speculative-fiction universe created by **Guillaume Lauzier** — a future where architecture breathes, economies stay local, and a regenerative currency ties technology back to the health of the world it runs on.
 
-It started as a book, *The World of Eadwyn*, and has grown into an ongoing project: an open, federated [AI Model](/ai-model) and its biological twin, the [BI Model](/bi-model); a [Manifesto](/manifesto) distilled from the book; lore chapters in the [Archives](/archives); a living token economy in [$EAD](/ead); and a [living map](/the-world) that's slowly being charted. Everything on this site sits inside one continuous fiction, expanding as new chapters are written.
+It started as a book, *The World of Eadwyn*, and has grown into an ongoing project: an open [research initiative](/research) with a [model in development](/model), a [Manifesto](/manifesto) distilled from the book; lore chapters in the [Archives](/archives); a living token economy in [$EAD](/ead); and a [living map](/the-world) that's slowly being charted. The map, the journey and the archives belong to one continuous fiction, expanding as new chapters are written. The research and model pages do not.
 
 ## The Idea
 

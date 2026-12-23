@@ -1,0 +1,22 @@
+# The "I am a" choices on /contribute. Link to one with /contribute?profile=<id>
+# Tasks name these ids in the who field of _data/opportunities.yml.
+# heading is shown above the tasks that suit the profile.
+
+- id: researcher
+  name: "Researcher"
+  heading: "Suited to a researcher"
+- id: developer
+  name: "Developer or AI engineer"
+  heading: "Suited to a developer or AI engineer"
+- id: biologist
+  name: "Biologist or ecologist"
+  heading: "Suited to a biologist or ecologist"
+- id: data
+  name: "Data contributor"
+  heading: "Suited to a data contributor"
+- id: writer
+  name: "Writer or thinker"
+  heading: "Suited to a writer or thinker"
+- id: curious
+  name: "Curious"
+  heading: "Good places to begin"

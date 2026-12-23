@@ -1,0 +1,223 @@
+---
+layout: ecosystem
+title: The World of Eadwyn
+description: A novel by Guillaume Lauzier. Chapter summaries, the map of Veymara, and seven themes the story shares with the research.
+permalink: /literature
+ground: bark
+image: /assets/img/site/the-book.jpg
+section: Literature
+style: literature
+script: literature
+---
+{%- comment -%}
+  Chapters come from _posts, with a summary and picture from _data/chapters.yml.
+  Themes come from _data/themes.yml.
+{%- endcomment -%}
+{% assign words = "No,One,Two,Three,Four,Five,Six,Seven,Eight,Nine,Ten,Eleven,Twelve" | split: "," %}
+{% assign chapters = site.posts | sort: "date" %}
+
+<section>
+  <div class="lt-art" role="img" aria-label="The World of Eadwyn, a hardback with an eye on its cover, standing among forest terraces"></div>
+  <div class="w lt-head">
+    {% include tag.html kind="fiction" %}
+    <h1 class="d1 lt-title">The World of Eadwyn</h1>
+    <div class="lt-byline">
+      <p>A novel by Guillaume Lauzier</p>
+      <nav aria-label="On this page">
+        <a class="link" href="#universe">The universe</a>
+        <a class="link" href="#chapters">Chapters</a>
+        <a class="link" href="#themes">Themes</a>
+        <a class="link" href="#book">The book</a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="w lt-synopsis">
+    <p class="lt-lede">Architecture breathes with living materials, streets adapt to environmental needs, and energy flows from renewable sources integrated into the ecosystem. At the centre is Eadwyn, a contemplative innovator shaped by displacement and exclusion.</p>
+    <div class="lt-start">
+      <p class="body">Eadwyn sets out to build a fair and harmonious society, and for a while it works. Then energy grids fail and harvests collapse, and the dream shows how fragile it was. What follows is a slower story, about learning to value resilience over perfection.</p>
+      <div class="btns lt-actions">
+        <a class="btn pri" href="{{ site.github.url }}{{ chapters.first.url }}">Read the chapter summaries</a>
+        <a class="link" href="mailto:{{ site.data.ecosystem.email }}?subject=The%20World%20of%20Eadwyn">Ask about the book</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="universe">
+  <div class="w lt-universe">
+    <div class="split lt-explore">
+      <!-- Without JavaScript the names are links to the texts beside the map -->
+      <div class="lt-map" role="group" aria-label="Regions of the map" data-regions>
+        <div class="lt-names">
+          <a class="lt-region" href="#region-veymara">Veymara</a>
+          <a class="lt-region" href="#region-path">Eadwyn’s path</a>
+        </div>
+        <div class="lt-relief">
+          <img src="{{ site.github.url }}/assets/img/site/veymara.jpg" width="300" height="300" loading="lazy" alt="Map of Veymara: a round relief of ivory channels and basins set in green ground">
+          <svg aria-hidden="true" viewBox="0 0 100 84">
+              <g data-mark="veymara">
+                <path class="lt-under" d="M12 0C12 16 30 34 50 38"/>
+                <path class="lt-root" d="M12 0C12 16 30 34 50 38"/>
+                <circle cx="50" cy="38" r="1.6"/>
+              </g>
+              <g data-mark="path">
+                <path class="lt-under" d="M88 0C88 10 82 17 73 20"/>
+                <path class="lt-root" d="M88 0C88 10 82 17 73 20"/>
+                <circle cx="73" cy="20" r="1.6"/>
+              </g>
+              <g data-mark="growth">
+                <path class="lt-under" d="M12 84C11 74 16 63 28 59"/>
+                <path class="lt-root" d="M12 84C11 74 16 63 28 59"/>
+                <circle cx="28" cy="59" r="1.6"/>
+              </g>
+              <g data-mark="pods">
+                <path class="lt-under" d="M88 84C90 72 82 60 68 57"/>
+                <path class="lt-root" d="M88 84C90 72 82 60 68 57"/>
+                <circle cx="68" cy="57" r="1.6"/>
+              </g>
+          </svg>
+        </div>
+        <div class="lt-names">
+          <a class="lt-region" href="#region-growth">Growth and Discovery</a>
+          <a class="lt-region" href="#region-pods">Catalyst Pods</a>
+        </div>
+      </div>
+      <div class="lt-guide">
+        <div class="lt-intro">
+          <h2 class="d2">A world you can walk around.</h2>
+          <p class="lt-note">Choose a place on the map of Veymara.</p>
+        </div>
+        <div class="lt-panels" aria-live="polite">
+            <div class="lt-panel" id="region-veymara">
+              <p class="lt-place">Veymara</p>
+              <h3 class="d3">A floating metropolis</h3>
+              <p class="lt-text">AI-driven architecture and organic structures share one skyline. Knowledge, data and decentralised governance shape the core of the city.</p>
+              <a class="link" href="{{ site.github.url }}/archives/the-world">Read A Living Landscape</a>
+            </div>
+            <div class="lt-panel" id="region-path">
+              <p class="lt-place">Eadwyn’s path</p>
+              <h3 class="d3">From exclusion to invention</h3>
+              <p class="lt-text">A contemplative innovator, shaped by displacement and exclusion, sets out to build a world where technology and nature no longer compete. Crisis teaches that resilience matters more than perfection.</p>
+              <a class="link" href="{{ site.github.url }}/archives/technology-nature">Read Integration of Technology and Nature</a>
+            </div>
+            <div class="lt-panel" id="region-growth">
+              <p class="lt-place">Growth and Discovery</p>
+              <h3 class="d3">From perfection to resilience</h3>
+              <p class="lt-text">Grid failures and aquaponic collapses unravel the society Eadwyn helped to build. Denial gives way to doubt, and doubt to a deeper understanding of sustainability.</p>
+              <a class="link" href="{{ site.github.url }}/archives/growth-discovery">Read Growth and Discovery</a>
+            </div>
+            <div class="lt-panel" id="region-pods">
+              <p class="lt-place">Catalyst Pods</p>
+              <h3 class="d3">Seeds of the future</h3>
+              <p class="lt-text">Living structures where technology and nature grow together: part eco-lab, part data centre, part creative incubator. Each Pod is a small model of the whole philosophy.</p>
+              <a class="link" href="{{ site.github.url }}/archives/catalyst-pods">Read Catalyst Pods</a>
+            </div>
+        </div>
+      </div>
+    </div>
+    <dl class="lt-terms">
+        <div>
+          <dt>Veymara</dt>
+          <dd>The floating metropolis, and the first place this world has fully revealed.</dd>
+        </div>
+        <div>
+          <dt>Catalyst Pods</dt>
+          <dd>Living structures that are part eco-lab, part data centre and part creative incubator.</dd>
+        </div>
+        <div>
+          <dt>Resilience Nodes</dt>
+          <dd>Autonomous units for energy, food and governance, built after the collapse and designed to flex.</dd>
+        </div>
+        <div>
+          <dt>The Exchange</dt>
+          <dd>Neighbourhood food exchanges stand where supermarkets were. Time and effort serve as currency.</dd>
+        </div>
+    </dl>
+    <div class="lt-more">
+      <a class="link" href="{{ site.github.url }}/the-world">Explore the living map</a>
+      <a class="link" href="{{ site.github.url }}/journey">Eadwyn’s journey (contains spoilers)</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="chapters">
+  <div class="w lt-chapters">
+    <div class="lt-heading">
+      <h2 class="d2">{{ words[chapters.size] | default: chapters.size }} chapters, in order</h2>
+      <p class="lt-note">What you can read here today are summaries of the chapters, as published on Eadwyn.com. The full text of the novel is not on this site yet.</p>
+    </div>
+    <ol class="lt-list">
+      {%- for post in chapters %}
+      {%- assign extra = site.data.chapters[post.slug] %}
+      {%- assign minutes = post.content | strip_html | number_of_words | divided_by: 200.0 | ceil %}
+      <li class="lt-chapter">
+        <div class="lt-chapter-name">
+          <span class="lt-number">{{ forloop.index }}</span>
+          <div>
+            <h3 class="d3"><a href="{{ site.github.url }}{{ post.url }}">{{ post.title }}</a></h3>
+            <p class="lt-minutes">Summary, about {{ minutes }} min</p>
+          </div>
+        </div>
+        <p class="body">{% if extra %}{{ extra.summary }}{% else %}{{ post.excerpt | strip_html | truncatewords: 30 }}{% endif %}</p>
+        {%- if extra.image %}
+        <img src="{{ site.github.url }}/assets/img/site/{{ extra.image }}" width="900" height="303" loading="lazy" alt="{{ extra.alt | escape }}">
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="lt-themes" id="themes">
+  <div class="w lt-heading">
+    <h2 class="d2">What the story imagines, and what is still unknown</h2>
+    <p class="body">The novel and the research share {{ words[site.data.themes.size] | default: site.data.themes.size | downcase }} themes. What is marked “In the novel” is invented. What is marked “In research” is a real question that nobody at Eadwyn, or anywhere else, has settled.</p>
+  </div>
+  {%- for theme in site.data.themes %}
+  <article class="lt-theme">
+    <div class="lt-novel">
+      <h3>{{ theme.title }}</h3>
+      <p class="lt-source">In the novel</p>
+      <p class="body">{{ theme.novel }}</p>
+    </div>
+    <div class="lt-research on-ink">
+      <p class="lt-source">In research, an open question</p>
+      <p class="lt-question">{{ theme.question }}</p>
+      <p class="body">{{ theme.unknown }}</p>
+      <a class="link" href="{{ site.github.url }}/research?field={{ theme.field | url_encode | replace: '+', '%20' }}#map">Open questions in {{ theme.field }}</a>
+    </div>
+  </article>
+  {%- endfor %}
+</section>
+
+<section class="lt-letter on-parchment">
+  <div class="w">
+    <h2>A note from the author</h2>
+    <blockquote>This world began as a question: how do we live sustainably in a changing world? The book offers no final answers, only a path forward.</blockquote>
+    <p class="lt-signature">Guillaume</p>
+  </div>
+</section>
+
+<section class="sec" id="book">
+  <div class="w lt-book">
+    <div class="lt-copy">
+      <h2 class="d2">Would you like a copy?</h2>
+      <p class="body">There is no online shop and no download page yet. Write to us to ask about a printed copy or a digital edition.</p>
+      <ul class="rows lt-formats">
+        <li>
+          <span>Buy the book</span>
+          <a class="link" href="mailto:{{ site.data.ecosystem.email }}?subject=Buying%20The%20World%20of%20Eadwyn" aria-label="Ask about the book, to buy a copy">Ask about the book</a>
+        </li>
+        <li>
+          <span>Download PDF or ePub</span>
+          <a class="link" href="mailto:{{ site.data.ecosystem.email }}?subject=The%20World%20of%20Eadwyn%20as%20PDF%20or%20ePub" aria-label="Ask about the book, as PDF or ePub">Ask about the book</a>
+        </li>
+      </ul>
+      <p class="lt-mail">Both links open an email to {{ site.data.ecosystem.email }}.</p>
+    </div>
+    <img class="lt-cover" src="{{ site.github.url }}/assets/img/site/book-crop.jpg" width="330" height="520" loading="lazy" alt="Cover of The World of Eadwyn by Guillaume Lauzier">
+  </div>
+</section>

@@ -1,0 +1,392 @@
+# Content of the Model page (/model).
+# Add an entry to a list and the page shows it. "path" is a file or folder in the model repository;
+# the page turns it into a GitHub link. Status words are exactly: Built, Partly built, Simulated, Proposed.
+
+# Releases, newest first. While the list is empty the page says that nothing has been released.
+# A release needs a model card, a changelog and an evaluation. To add one, replace [] with entries like this:
+#
+# releases:
+#   - version: "0.1.0"
+#     date: 2027-01-31
+#     card: Model card                     # link text
+#     card_url: https://...
+#     card_note: Intended use, limits, training data
+#     file: name.safetensors
+#     file_url: https://...
+#     size: 480 MB
+#     sha256: "..."
+#     protocol: Protocol 1
+#     evaluation_url: https://...          # optional
+#     score: "..."
+#     interval: "..."
+#     summary: What changed in the weights and why.
+#     problems: Known problems, including anything that got worse.
+#     record:                              # rows of the changelog, in order
+#       - {name: Parent version, value: "..."}
+#       - {name: Merge candidate, value: "..."}
+#       - {name: Contributing nodes, value: "..."}
+#       - {name: First approval, value: "Name, date. Reason"}
+#       - {name: Second approval, value: "Name, date. Reason"}
+#       - {name: Licence, value: "..."}
+#
+# With the first release, also correct the sentences that say nothing has been released: the opening and the
+# overview in pages/model.html, "status" below, the Model entry in _data/navigation.yml, and "A foundation model" in index.html.
+releases: []
+
+# Benchmark results. While the list is empty the page shows the blank sheet. Every line of the sheet must be
+# filled in, using the ids of "sheet" below. With the first one, correct "no benchmark results" in pages/model.html. To add one, replace [] with entries like this:
+#
+# benchmarks:
+#   - name: Short title of the result
+#     question: "..., registered 31 January 2027"
+#     model_version: "0.1.0, sha256 ..."
+#     data: dataset, licence, consent
+#     held_out: individuals, sites, seasons
+#     baselines: simple baseline, shuffled data
+#     score: score, interval, seeds
+#     failures: the cases where it failed
+#     compute: hardware, hours
+#     limits: what the result does not show
+#     reviewed_by: name, institution
+benchmarks: []
+
+# The preview behind "Preview with a sample release". Shown only while releases is empty and
+# show_samples is true in _data/ecosystem.yml.
+sample_release:
+  version: '[VERSION]'
+  date: '[DATE]'
+  card: '[MODEL CARD]'
+  card_note: Intended use, limits, training data
+  file: '[FILE].safetensors'
+  size: '[SIZE]'
+  sha256: '[DIGEST]'
+  protocol: '[PROTOCOL VERSION]'
+  score: '[SCORE]'
+  interval: '[INTERVAL]'
+  summary: '[SUMMARY OF WHAT CHANGED IN THE WEIGHTS AND WHY]'
+  problems: '[KNOWN PROBLEMS, INCLUDING ANYTHING THAT GOT WORSE]'
+  record:
+    - name: Parent version
+      value: '[VERSION]'
+    - name: Merge candidate
+      value: '[CANDIDATE ID]'
+    - name: Contributing nodes
+      value: '[NODE COUNT], round [ROUND]'
+    - name: First approval
+      value: '[REVIEWER NAME], [DATE]. [RATIONALE]'
+    - name: Second approval
+      value: '[REVIEWER NAME], [DATE]. [RATIONALE]'
+    - name: Licence
+      value: '[LICENCE]'
+
+# What is built and what is not, by status word.
+status:
+  - name: Built
+    items:
+      - Node registry and training rounds
+      - Signed updates and merging
+      - Human review and decision log
+      - Inference edge
+  - name: Partly built
+    items:
+      - 'Reasoning and inference: versioned answers work, reasoning over living signals does not exist'
+  - name: Simulated
+    items:
+      - Training on each node
+      - Inference on a local machine, which uses a labelled mock
+  - name: Proposed
+    items:
+      - Multimodal input and encoders
+      - Shared representation layer
+      - Cross-modal alignment
+      - All five model families
+
+# Architecture layers, from input at the top to infrastructure at the bottom. The headings "Six layers, one of them
+# built" and "Five planned families" are written in pages/model.html. trace, dash, solid and dots are svg
+# paths on a 600 x 120 field. They are schematic, not recorded data.
+layers:
+  - name: Multimodal input
+    status: Proposed
+    short: Sound, voltage, chemistry, sequence, text, image
+    does: Takes in recordings close to the way they were made, and keeps the instrument, place, time and consent attached to each one.
+    ask: A whistle is over in a second and a season takes months. What unit of time lets one model attend to both?
+    state: 'No code yet. One rule is already fixed: raw data stays on the node that recorded it, and the update format has no field for it.'
+    paths:
+      - docs/philosophy.md
+    trace: M14.7 31.8q12.2 8.4 24.3 -1.2M43.9 48q7.6 11.4 15.1 7.2M63.8 36.6q12.2 24.6 24.3 24.6M132 61.5L156.3 61.1L157.7 59.5L159.3 18.6L161.2 41.7L164.4 68.8L169.3 62.2L193.6 61.3L194.9 59.5L196.5 18.6L198.4 41.7L201.7 68.8L206.5 62.2L229.2 61.5M252 68.4L254.2 68.4L256.3 68.4L258.5 68.4L260.6 68.4L262.8 68.2L265 63.5L267.1 44.8L269.3 44.8L271.4 63.5L273.6 68.2L275.8 67.5L277.9 50.3L280.1 19.2L282.2 50.3L284.4 67.4L286.6 67.7L288.7 63.8L290.9 54.4L293 50.9L295.2 59.4L297.4 66.5L299.5 68.2L301.7 68.4L303.8 68.4L306 66.4L308.2 44.5L310.3 28.9L312.5 59.4L314.6 64.7L316.8 51.7L319 45.4L321.1 59.6L323.3 67.4L325.4 68.2L327.6 66.7L329.8 62L331.9 56.2L334.1 56.2L336.2 62L338.4 66.7L340.6 68.2L342.7 68.4L344.9 68.4L347 68.4L349.2 68.4M372 45.7L375.2 23.4L378.5 24.7L381.7 38.1L385 41.6L388.2 53.6L391.4 64.7L394.7 68.7L397.9 46L401.2 33.4L404.4 34.9L407.6 28.3L410.9 23.8L414.1 46.8L417.4 67.4L420.6 61L423.8 55.9L427.1 52.3L430.3 41.6L433.6 19L436.8 21.4L440 43.2L443.3 51.3L446.5 61L449.8 65.7L453 61L456.2 36L459.5 19.8L462.7 28.9L466 38.6L469.2 41.6M492.8 44.6V45.4M497.7 38.8V51.2M502.5 26V64M507.4 23.2V66.8M512.2 30.3V59.7M517.1 39.4V50.6M522 40.7V49.3M526.8 31.7V58.3M531.7 16.6V73.4M536.5 19V71M541.4 37.6V52.4M546.3 44.6V45.4M551.1 35.9V54.1M556 27.8V62.2M560.9 27V63M565.7 35.3V54.7M570.6 42.6V47.4M575.4 43.7V46.3M580.3 42.7V47.3M585.1 43.9V46.1
+    dash: M60 88V120M180 88V120M300 88V120M420 88V120M540 88V120
+  - name: Specialised encoders
+    status: Proposed
+    short: One for each kind of signal, trained where the data lives
+    does: Turns each kind of signal into features using an encoder made for it, so that voltage is never forced into the shape of speech.
+    ask: Where does one kind of signal end? A plant potential and a fungal spike are both voltage. Do they need one encoder or two?
+    state: 'No encoder exists. The training runtime is where a real trainer would go: it currently calls simulateLocalTraining.'
+    paths:
+      - packages/training-runtime
+    dash: M60 0V26M16 26H104L76 88H44ZM60 88V120M180 0V26M136 26H224L196 88H164ZM180 88V120M300 0V26M256 26H344L316 88H284ZM300 88V120M420 0V26M376 26H464L436 88H404ZM420 88V120M540 0V26M496 26H584L556 88H524ZM540 88V120
+  - name: Shared representation layer
+    status: Proposed
+    short: A common space, if the evidence supports one
+    does: Places features from different encoders in one space, where they can be compared without first being translated into human terms.
+    ask: Does a common space exist for signals this different, and which result would show us that it does not?
+    state: 'No code yet. The layer is a hypothesis, and the design should be able to survive its failure: each encoder has to be useful alone.'
+    paths:
+      - docs/architecture/overview.md
+    dash: M60 0C60 24 93.6 14 108 52M180 0C180 24 196.8 14 204 36M300 0C300 24 300 14 300 32M420 0C420 24 403.2 14 396 36M540 0C540 24 506.4 14 492 52M80 62C80 22 520 22 520 62S80 102 80 62ZM108 72C93.6 110 60 100 60 120M204 88C196.8 110 180 100 180 120M300 92C300 110 300 100 300 120M396 88C403.2 110 420 100 420 120M492 72C506.4 110 540 100 540 120
+    dots: M281.4 66.2h.01M465.4 61.1h.01M303.1 67.7h.01M177 63.6h.01M350.7 78.8h.01M141.7 52.4h.01M360 69.2h.01M311.1 39.2h.01M179.2 49.1h.01M116.7 61.1h.01M276.8 81.5h.01M307.5 70.6h.01M299.9 71.8h.01M283.4 51h.01M432.7 74.2h.01M228 48.4h.01M403.9 57.6h.01M435.2 56.9h.01M460 61.4h.01M487.3 57.5h.01M133.5 70h.01M408.6 50.6h.01M139 54h.01M151 49.3h.01M415.8 45.6h.01M323.1 60.2h.01M179.4 75.5h.01M156.1 70.8h.01M150.4 58.7h.01M188 50.6h.01M223.6 83.8h.01M187.2 57.3h.01M438.2 70.7h.01M188.2 49.9h.01M406.3 53.8h.01M140.1 67.5h.01M199.8 68.5h.01M250 60.5h.01
+  - name: Cross-modal alignment
+    status: Proposed
+    short: Testing what corresponds, and what only looks alike
+    does: Tests whether patterns in two kinds of signal correspond, and keeps the pairs that fail the test on record beside those that pass.
+    ask: Which controls separate a real correspondence from two signals that merely share a rhythm?
+    state: No code yet. It depends on the shared layer, and on paired recordings that have not been gathered.
+    paths:
+      - docs/architecture/overview.md
+    dash: M60 0V120M180 0V120M300 0V120M420 0V120M540 0V120M60 38H180M300 62H420M420 90H468M492 90H540
+    solid: M473 82L487 98M487 82L473 98
+    dots: M60 38h.01M180 38h.01M300 62h.01M420 62h.01
+  - name: Reasoning and inference
+    status: Partly built
+    short: Answers that name the version that gave them
+    does: Answers a question using a published version of the model, and names that version in every reply.
+    ask: How should the model say that it does not know, in a form a researcher can check?
+    state: 'The inference edge is built: it serves, caches and labels answers. On a local machine it replies from a mock that says it is one. Reasoning over biological signals is proposed.'
+    paths:
+      - apps/inference-edge
+    dash: M60 0C60 34 300 18 300 46M180 0C180 34 300 18 300 46M300 0C300 34 300 18 300 46M420 0C420 34 300 18 300 46M540 0C540 34 300 18 300 46
+    solid: M210 62H390V92H210ZM300 46V62M300 92V120
+    dots: M300 46h.01
+  - name: Knowledge infrastructure
+    status: Built
+    short: Provenance, review and federated training
+    does: Registers nodes, runs training rounds, checks signatures, merges updates and records who approved each merge and why.
+    ask: How should reviewers and nodes earn standing over time, and who may take it away?
+    state: Runs today on a local machine, with a documented route to Cloudflare Workers. The knowledge index exists as a package and is not connected to the services yet. Its example entries draw on the novel and are not field data.
+    paths:
+      - apps/coordinator
+      - apps/aggregator
+      - apps/governance
+      - packages/knowledge-index
+      - packages/weights
+    solid: M300 0V34M0 34H600M0 62H600M0 90H600M60 34V62M180 34V62M420 34V62M540 34V62M120 62V90M240 62V90M360 62V90M480 62V90
+    dots: M60 34h.01M180 34h.01M300 34h.01M420 34h.01M540 34h.01M120 62h.01M240 62h.01M360 62h.01M480 62h.01M60 90h.01M180 90h.01M300 90h.01M420 90h.01M540 90h.01
+
+# The six steps of one federated round. art is the inside of a 132 x 60 svg.
+round:
+  - name: Register
+    who: Node to coordinator
+    text: A node sends its public key and receives an identity. Restarting with the same key keeps the same identity.
+    path: apps/coordinator
+    art: <circle cx="14" cy="30" r="8"></circle><path d="M22 30H78M78 12h40v36H78zM78 24h40M78 36h40"></path>
+  - name: Train locally
+    who: On the node
+    text: The node trains on what it holds. Today this step is simulated. The weight changes it produces are real files.
+    path: packages/training-runtime
+    simulated: true
+    art: <circle cx="60" cy="30" r="8"></circle><path stroke-dasharray="4 4" d="M60 6a24 24 0 1 1-17 7"></path><path d="M36 10l8 2-1 8"></path>
+  - name: Submit a signed update
+    who: Node to aggregator
+    text: The weight change is uploaded with an Ed25519 signature. The data it learned from stays where it is.
+    path: packages/shared-protocol
+    art: <circle cx="14" cy="30" r="8"></circle><path d="M22 30H48M48 14h34v32H48zM82 30h34M108 23l8 7-8 7M56 32l6 6 12-15"></path>
+  - name: Aggregate
+    who: Aggregator
+    text: Signatures and file digests are checked, then the updates are combined into one candidate by weighted mean, median or trimmed mean.
+    path: apps/aggregator
+    art: <path d="M6 10C50 10 50 30 84 30M6 30H84M6 50C50 50 50 30 84 30"></path><circle cx="94" cy="30" r="10"></circle>
+  - name: People review
+    who: Reviewers
+    text: Two approvals are needed. One rejection stops the candidate. Each decision carries a written reason and is never overwritten.
+    path: apps/governance
+    art: <circle cx="30" cy="20" r="9"></circle><path d="M14 52c0-22 32-22 32 0"></path><circle cx="80" cy="20" r="9"></circle><path d="M64 52c0-22 32-22 32 0"></path>
+  - name: Publish
+    who: Coordinator
+    text: The coordinator records a new version and opens the next round on top of it. The inference edge picks it up at its next sync.
+    path: packages/model-registry
+    art: <path d="M10 48h70M10 36h70M10 24h70M96 48V12M88 20l8-8 8 8"></path>
+
+# Planned model families. trace is an svg path on a 360 x 110 field; tone is text, teal or amber.
+families:
+  - name: Acoustic
+    status: Proposed
+    input: Songs, calls and soundscape recordings, with notes on the behaviour around them
+    question: Can units be found in a recording without borrowing the units of human speech?
+    tone: text
+    trace: M10 33q45 14 90 -2M118 60q28 19 56 12M192 41q45 41 90 41
+  - name: Electrophysiological
+    status: Proposed
+    input: Voltage over time from plants, fungi and nervous tissue
+    question: Can a response to a wound be told apart from a drifting electrode, across different individuals?
+    tone: teal
+    trace: M0 82.5L90 81.9L95 79.2L101 11.0L108 49.5L120 94.6L138 83.6L228 82.1L233 79.2L239 11.0L246 49.5L258 94.6L276 83.6L360 82.5
+  - name: Molecular
+    status: Proposed
+    input: Compounds, concentrations over time and genetic sequences
+    question: Does the timing of a chemical release tell us anything that the mixture alone does not?
+    tone: teal
+    trace: M0 94L8 94L16 94L24 94L32 94L40 93.7L48 85.9L56 54.6L64 54.6L72 85.9L80 93.6L88 92.5L96 63.8L104 12L112 63.8L120 92.4L128 92.9L136 86.3L144 70.6L152 64.8L160 79L168 90.8L176 93.7L184 94L192 94L200 90.7L208 54.1L216 28.2L224 79L232 87.9L240 66.1L248 55.6L256 79.3L264 92.4L272 93.6L280 91.1L288 83.4L296 73.7L304 73.7L312 83.4L320 91.1L328 93.6L336 94L344 94L352 94L360 94
+  - name: Ecological
+    status: Proposed
+    input: Species counts, climate records, food webs and seasonal series
+    question: Can a change in one part of a system be predicted from signals in another?
+    tone: amber
+    trace: M0 56.2L12 19.0L24 21.2L36 43.5L48 49.4L60 69.4L72 87.8L84 94.5L96 56.7L108 35.6L120 38.1L132 27.2L144 19.7L156 58.0L168 92.3L180 81.6L192 73.2L204 67.2L216 49.4L228 11.7L240 15.7L252 52.0L264 65.5L276 81.7L288 89.5L300 81.7L312 40.0L324 13.0L336 28.2L348 44.3L360 49.3
+  - name: Language
+    status: Proposed
+    input: Text, speech and sign, with source and consent recorded
+    question: What does a model trained on human language wrongly expect of every other signal?
+    tone: text
+    trace: M3 54.4V55.6M21 44.7V65.3M39 23.4V86.6M57 18.6V91.4M75 30.5V79.5M93 45.7V64.3M111 47.9V62.1M129 32.8V77.2M147 7.7V102.3M165 11.7V98.3M183 42.6V67.4M201 54.4V55.6M219 39.9V70.1M237 26.3V83.7M255 25.0V85.0M273 38.8V71.2M291 51.0V59.0M309 52.9V57.1M327 51.1V58.9M345 53.1V56.9
+
+# Draft evaluation protocol, in order.
+protocol:
+  - name: State the question first
+    text: Write down the claim, the measure and the result that would refute it before anything is run.
+  - name: Hold out whole individuals and places
+    text: Test on animals, plants, sites and seasons that never appeared in training. Splitting one recording in two does not count.
+  - name: Compare with something simple
+    text: Run a plain statistical baseline and a shuffled copy of the same data beside the model.
+  - name: Repeat it
+    text: Use several seeds and report the spread. A single good run is reported as a single run.
+  - name: Have it reviewed
+    text: Someone who did not run the test, and who knows the organism, reads the claim before it is listed.
+
+# What a benchmark result must report. blank is the placeholder on the empty sheet.
+sheet:
+  - id: question
+    name: Question
+    blank: '[QUESTION], registered [DATE]'
+  - id: model_version
+    name: Model version
+    blank: '[VERSION], sha256 [DIGEST]'
+  - id: data
+    name: Data and provenance
+    blank: '[DATASET], [LICENCE], [CONSENT]'
+  - id: held_out
+    name: What was held out
+    blank: '[INDIVIDUALS], [SITES], [SEASONS]'
+  - id: baselines
+    name: Baselines
+    blank: '[SIMPLE BASELINE], [SHUFFLED DATA]'
+  - id: score
+    name: Score
+    blank: '[SCORE], [INTERVAL], [SEEDS]'
+  - id: failures
+    name: Where it failed
+    blank: '[CASES]'
+  - id: compute
+    name: Compute used
+    blank: '[HARDWARE], [HOURS]'
+  - id: limits
+    name: What it does not show
+    blank: '[LIMITS OF THE CLAIM]'
+  - id: reviewed_by
+    name: Reviewed by
+    blank: '[REVIEWER NAME], [INSTITUTION]'
+
+# Documentation topics. Each becomes a button; each block has a command that can be copied.
+guides:
+  - name: Run it
+    intro: This starts every service on your machine, then takes one training round from registration to publication.
+    blocks:
+      - name: Install
+        code: |-
+          corepack enable
+          pnpm install
+        note: Run these from a clone of the repository. Corepack supplies the pinned pnpm version.
+      - name: Start the services
+        code: pnpm dev
+        note: Leave it running and open http://localhost:3000. The federation panel there reads from the coordinator.
+      - name: Run one round
+        code: pnpm demo:round
+        note: Use a second terminal. Three mock nodes take part and two scripted reviewers approve. The training is simulated. The signatures, merging and publication are real.
+  - name: Call the API
+    intro: With the services running, these requests work as written. Reading needs no account and no token.
+    blocks:
+      - name: Read the federation
+        code: curl localhost:4101/v1/stats
+        note: Nodes, the active round and the current version. A fresh local run starts from test data, so these figures describe nothing real.
+      - name: Read merges and decisions
+        code: |-
+          curl 'localhost:4103/v1/merges?status=all'
+          curl localhost:4103/v1/decisions
+        note: Every candidate with its review state, and the log of who decided what.
+      - name: Ask a question
+        code: |-
+          curl -X POST localhost:4104/v1/infer \
+            -H 'content-type: application/json' \
+            -d '{"prompt":"How does the mind rebalance?"}'
+        note: The reply names its model version. A local run answers from a mock and sets "mock" to true.
+  - name: Run a node
+    intro: 'A node is anything that holds local knowledge and can run a training step: a lab cluster, a laptop or a field sensor. Only the mock node exists so far.'
+    blocks:
+      - name: Start the services without the web page
+        code: pnpm dev:services
+        note: Coordinator, aggregator, governance, inference edge and merge runner.
+      - name: Watch three mock nodes take part
+        code: pnpm demo:round
+        note: 'Their code is in packages/training-runtime. Each one makes three calls: registerNode, prepareLocalUpdate and submitUpdate.'
+      - name: The requests a node makes
+        code: |-
+          POST localhost:4101/v1/nodes/register
+          POST localhost:4101/v1/nodes/:id/heartbeat
+          POST localhost:4102/v1/updates/upload-target
+          POST localhost:4102/v1/updates
+        note: One update per node per round. A replayed or badly signed update is refused. To write a real node, replace simulateLocalTraining.
+
+# Services and ports.
+services:
+  - path: apps/web
+    port: 3000
+    holds: The public page and its live readout
+  - path: apps/coordinator
+    port: 4101
+    holds: Node registry, rounds, published versions
+  - path: apps/aggregator
+    port: 4102
+    holds: Signed updates and merge candidates
+  - path: apps/governance
+    port: 4103
+    holds: Review queue, quorum, decision log
+  - path: apps/inference-edge
+    port: 4104
+    holds: The served version and its answers
+  - path: apps/merge-runner
+    port: 4105
+    holds: Large aggregation jobs
+
+# Longer documents in the repository.
+reading:
+  - name: Architecture overview
+    path: docs/architecture/overview.md
+  - name: Node roles and what each is trusted to do
+    path: docs/architecture/node-roles.md
+  - name: Deploying on Cloudflare
+    path: docs/deploy/cloudflare.md
+  - name: README, with every script and variable
+    path: README.md
+
+# Links in the GitHub section. Use path for a file in the repository, url for anything else.
+repository:
+  - name: Repository
+    note: 'Eadwyn-World/model: apps, packages and documents'
+    url: https://github.com/Eadwyn-World/model
+  - name: Issues
+    note: Bugs, proposals and questions
+    url: https://github.com/Eadwyn-World/model/issues
+  - name: Decision 0001
+    note: One repository for every service and package
+    path: docs/decisions/0001-monorepo.md
+  - name: Decision 0002
+    note: Internal packages export their TypeScript source
+    path: docs/decisions/0002-source-exported-packages.md
+  - name: Decision 0003
+    note: Running the federation on Cloudflare
+    path: docs/decisions/0003-cloudflare.md
+
+# Work that is waiting.
+waiting:
+  - Replace simulateLocalTraining with a real trainer.
+  - Add signed heartbeats and per-node rate limits, so that open registration is safe.
+  - Design reputation for reviewers and nodes.
+  - Restructure the node registry for federations of more than a few thousand nodes.

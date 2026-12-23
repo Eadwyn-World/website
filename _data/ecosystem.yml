@@ -1,0 +1,13 @@
+# Shared settings for the ecosystem pages (Home, Model, Research, Literature, Contribute).
+
+# Entries marked "Sample entry" show the format until real work replaces them.
+# Set to false to hide every one of them, and every link to them, across the site.
+# A sample article keeps its address, unlisted: add "published: false" to its file in _research to remove it too.
+show_samples: true
+
+repo: https://github.com/Eadwyn-World/model
+issues: https://github.com/Eadwyn-World/model/issues
+new_issue: https://github.com/Eadwyn-World/model/issues/new
+# Append a path from the model repository, e.g. {{ site.data.ecosystem.blob }}README.md
+blob: https://github.com/Eadwyn-World/model/blob/HEAD/
+email: eadwynworld@gmail.com

@@ -1,0 +1,27 @@
+# The checklist under "Submit data" on /contribute.
+# text is the line to confirm; missing is how the page names it while it is not confirmed.
+
+- name: Eligibility
+  items:
+  - {text: "I collected the data, or I can name who did", missing: "origin"}
+  - {text: "It records a signal from a living system or its environment", missing: "a relevant signal"}
+  - {text: "It was collected lawfully, with permits where they were needed", missing: "permits"}
+
+- name: Consent
+  items:
+  - {text: "Identifiable people agreed to this use, or nobody can be identified", missing: "consent"}
+  - {text: "Communities and landholders were asked where the data concerns them", missing: "community agreement"}
+  - {text: "Locations of sensitive species and sites are hidden or coarsened", missing: "protected locations"}
+
+- name: Licence
+  items:
+  - {text: "I hold the rights, or the rights holder agrees in writing", missing: "rights"}
+  - {text: "A named licence says whether models may be trained on it", missing: "a named licence"}
+
+- name: Metadata
+  items:
+  - {text: "Date, time and time zone", missing: "date and time"}
+  - {text: "Place, at a precision that is safe to share", missing: "place"}
+  - {text: "Instrument, sampling rate and settings", missing: "instrument"}
+  - {text: "Species or source, with how sure you are", missing: "species or source"}
+  - {text: "Known gaps, faults and any processing already done", missing: "known gaps"}

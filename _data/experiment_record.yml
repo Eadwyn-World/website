@@ -1,0 +1,39 @@
+# What every experiment page must record, in order, shown on /research.
+#
+# title         the part of the record
+# description   what it holds
+# placeholder   what stands there until a real experiment fills it in
+#
+# If you add or remove one, also change the word "eight" in pages/research.html.
+
+- title: "Question and prediction"
+  description: "What is being asked, and which result would count against the idea."
+  placeholder: "[QUESTION]"
+
+- title: "Registered before recording"
+  description: "The date the analysis plan was fixed, with a link to that version."
+  placeholder: "[DATE]"
+
+- title: "People"
+  description: "Who designed it, who ran it, who reviewed it."
+  placeholder: "[AUTHOR NAME], [INSTITUTION]"
+
+- title: "Organisms and permissions"
+  description: "Species, site, consent or permit, and any welfare review."
+  placeholder: "[SPECIES], [PERMIT]"
+
+- title: "Instruments and conditions"
+  description: "Equipment, calibration, temperature, light and time of day."
+  placeholder: "[INSTRUMENT]"
+
+- title: "Data and code"
+  description: "A dataset with its own documentation, and the exact commit that produced each figure."
+  placeholder: "[DATASET], [COMMIT]"
+
+- title: "Outcome"
+  description: "The result as measured, null results and failed runs included."
+  placeholder: "[NOT RUN]"
+
+- title: "Review and corrections"
+  description: "Objections, replies and later corrections, kept in order."
+  placeholder: "[REVIEW]"

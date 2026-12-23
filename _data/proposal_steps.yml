@@ -1,0 +1,53 @@
+# The steps of the proposal form on /contribute. The last step (review) is part of the page.
+# min is the shortest answer accepted, in characters. error is shown when it is not reached.
+# only_if_involved: true makes a field optional for work with existing data only.
+
+- name: "Question"
+  title: "What do you want to find out?"
+  fields:
+  - id: title
+    label: "Working title"
+    help: "Plain words, one line."
+    rows: 1
+    min: 8
+    error: "Give the proposal a title of at least 8 characters."
+  - id: question
+    label: "Research question"
+    help: "One question that an observation could answer."
+    rows: 4
+    min: 20
+    error: "Write the question in at least 20 characters."
+
+- name: "Method"
+  title: "How would you find out?"
+  fields:
+  - id: method
+    label: "Method"
+    help: "What you would record, compare or build, and for how long."
+    rows: 5
+    min: 40
+    error: "Describe the method in at least 40 characters."
+  - id: against
+    label: "What would count against it"
+    help: "The result that would make you drop or change the idea."
+    rows: 3
+    min: 20
+    error: "Name a result that would count against the idea, in at least 20 characters."
+
+- name: "Data and ethics"
+  title: "What data, and at what cost to whom?"
+  involves: ["Existing data only","People","Living organisms or sites"]
+  fields:
+  - id: data
+    label: "Data"
+    help: "What you need, who holds it, and under what licence. “Unknown” is a fair answer if you say how you would find out."
+    rows: 4
+    min: 20
+    error: "Describe the data in at least 20 characters."
+  - id: ethics
+    label: "Consent, permits and harm"
+    help: "Required when people, organisms or sites are involved. Disturbance counts as harm."
+    rows: 4
+    min: 20
+    error: "Say how consent, permits or disturbance would be handled, in at least 20 characters."
+    only_if_involved: true

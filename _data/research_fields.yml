@@ -1,0 +1,105 @@
+# The twelve research fields: the map, the field filter and the field notes on /research.
+#
+# name          must match "field" in research.yml and "fields" in research_methods.yml exactly
+# x, y          centre of the field's box on the wide map, as a share of its width and height
+# description   one or two sentences
+# questions     what the field cannot answer yet
+#
+# The order here is the order of the list on phones. If you add or remove a field, also
+# change the word "twelve" in pages/research.html and add its threads in research_methods.yml.
+
+- name: "Multimodal AI"
+  x: "17%"
+  y: "10%"
+  description: "Models that take in more than one kind of signal at once. Eadwyn’s own model belongs here, and its multimodal design is still a proposal."
+  questions:
+    - "When two signals agree inside a model, did they agree in the world or only in the training set?"
+    - "Which signals should never be aligned at all?"
+
+- name: "Representation Learning"
+  x: "50%"
+  y: "7%"
+  description: "How a system turns raw signal into features it can reuse. Useful, and easily mistaken for understanding."
+  questions:
+    - "What control shows that a learned feature belongs to the signal and not to the recorder?"
+    - "Do models trained separately on two kinds of signal arrive at comparable structure?"
+
+- name: "Human Language"
+  x: "17%"
+  y: "36%"
+  description: "Speech, sign and text. The best documented system on this map, and the one most likely to be used as a template where it does not fit."
+  questions:
+    - "Which measured regularities of language also appear in signals that are not language?"
+    - "How much of what models learn from text depends on writing?"
+
+- name: "Animal Communication"
+  x: "18%"
+  y: "64%"
+  description: "Calls, song, gesture and scent, studied together with the behaviour of senders and receivers."
+  questions:
+    - "What evidence shows that a receiver used a signal, beyond having detected it?"
+    - "How can context be annotated without writing in the answer?"
+
+- name: "Bioacoustics"
+  x: "16%"
+  y: "91%"
+  description: "Sound made by living things and the places they live in, often recorded for months by unattended microphones."
+  questions:
+    - "How much of a detector’s accuracy belongs to the site where it was trained?"
+    - "What is lost when a chorus is cut into single calls?"
+
+- name: "Ecological Systems"
+  x: "42%"
+  y: "81%"
+  description: "Food webs, seasons and soundscapes, where the information lies in relations between many species."
+  questions:
+    - "Can a change in relations be detected before a change in numbers?"
+    - "At what scale does it make sense to speak of a system responding?"
+
+- name: "Environmental Intelligence"
+  x: "84%"
+  y: "94%"
+  description: "Tides, light, weather and pressure, measured over time. These are the conditions that every other signal on the map is shaped by."
+  questions:
+    - "How much of an apparent signal is explained by temperature alone?"
+    - "Which background measurements should every recording carry?"
+
+- name: "Plant Electrophysiology"
+  x: "55%"
+  y: "57%"
+  description: "Slow electrical changes in plant tissue after wounding, touch, light or drought, recorded with surface or inserted electrodes."
+  questions:
+    - "Which features of a recording survive a change of electrode, species and laboratory?"
+    - "Which electrical events alter what a distant leaf does next?"
+
+- name: "Neuroscience"
+  x: "47%"
+  y: "33%"
+  description: "Electrical and chemical activity in nervous systems, and careful methods for comparing one recording with another."
+  questions:
+    - "Which methods for comparing brains still work where there is no brain?"
+    - "What separates a signal from a by-product of activity?"
+
+- name: "Fungal Networks"
+  x: "83%"
+  y: "67%"
+  description: "Mycelium moves water, nutrients and electrical change through branching threads. What those changes do for the fungus is unsettled."
+  questions:
+    - "Are spike-like events produced by the fungus or by the electrode?"
+    - "Does the shape of a network predict how a change travels through it?"
+
+- name: "Microbiology"
+  x: "84%"
+  y: "40%"
+  description: "Bacteria and other microbes coordinate through diffusing molecules. Some biofilms also pass electrical changes from cell to cell."
+  questions:
+    - "When does a released molecule count as a signal, and when is it only waste?"
+    - "How well do laboratory cultures predict exchange in soil?"
+
+- name: "Computational Biology"
+  x: "83%"
+  y: "12%"
+  description: "Sequence, structure and simulation applied to living systems, with a long habit of shared formats and public archives."
+  questions:
+    - "Which ideas from sequence analysis hold for signals that have no alphabet?"
+    - "How should uncertainty in an assay be carried into a model?"

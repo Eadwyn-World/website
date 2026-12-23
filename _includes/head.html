@@ -1,13 +1,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="{% if page.theme == 'parchment' %}#efe6d3{% else %}#0b1511{% endif %}">
+  <meta name="theme-color" content="{% if page.theme == 'parchment' or page.ground == 'parchment' %}#efe6d3{% elsif page.ground == 'bark' %}#1a130c{% else %}#0b1511{% endif %}">
   <link rel="icon" href="{{ site.github.url }}/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Manrope:wght@400;500;600;700&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap">
-  <link rel="stylesheet" href="{{ site.github.url }}/assets/css/main.css">
+  <link rel="stylesheet" href="{{ site.github.url }}/assets/css/{{ include.css | default: 'main.css' }}">
+  {% if page.style %}<link rel="stylesheet" href="{{ site.github.url }}/assets/css/pages/{{ page.style }}.css">{% endif %}
+  {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
   {% feed_meta %}
   {% include google-analytics.html %}
+  {% if page.noindex or page.published_on %}
+  {%- comment -%} jekyll-seo-tag would stamp an undated article with the build date, as if it were published. {%- endcomment -%}
+  <title>{{ page.title }} | {{ site.title }}</title>
+  <meta name="description" content="{{ page.description | strip_html | normalize_whitespace | escape }}">
+  {% else %}
   {% seo %}
+  {% endif %}
 </head>

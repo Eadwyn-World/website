@@ -1,0 +1,174 @@
+# Open work on /contribute. One entry per task; repository tasks first, samples last.
+#
+# To add a task, copy an entry and change every field:
+#   id          short and unique. The task is linked as /contribute#task-<id>
+#   provenance  repository  real work named in the model repository. Needs a path that exists there.
+#               sample      shows the format. Never presented as real. Needs link: {url, label}.
+#                           Hide all of them with show_samples in _data/ecosystem.yml.
+#   kind        one of the kinds listed at the top of pages/contribute.html
+#   who         ids from _data/contributor_profiles.yml
+#   done        one sentence that describes the finished result
+# priority (1, 2, 3 ...) and why are optional: they put the task in "Current priorities".
+# The details of priority 1 start open.
+
+- id: licence
+  provenance: repository
+  kind: "Collaboration"
+  who: [developer, writer, curious]
+  title: "Choose a licence for the code"
+  done: "A LICENSE file sits at the root of the repository and package.json names the same licence."
+  need: "The code is meant to be open source, but no LICENSE file exists. Apache-2.0 is the licence declared for model versions. Maintainers make the choice; what helps is a clear comparison of the options for code, weights and data."
+  can: "Anyone who has worked with open source or open data licences. Legal training helps and is not required to comment."
+  skills: "Reading licences closely, writing plainly."
+  outcome: "A short comparison, a maintainer decision recorded in the issue, and one pull request."
+  how: "Comment with the licence you would choose and what it would allow or prevent."
+  path: README.md
+  priority: 3
+  why: "Contributors need to know the terms before they give work."
+
+- id: heartbeats
+  provenance: repository
+  kind: "Model and code"
+  who: [developer]
+  title: "Sign node heartbeats"
+  done: "A heartbeat that was not signed by the node’s own key is refused, and tests show it on Node and on Workers."
+  need: "A node calls POST /v1/nodes/:nodeId/heartbeat to stay online in the readout. The route takes any caller who knows the node id. Training updates are already signed with Ed25519, and heartbeats should carry the same proof, with protection against replay."
+  can: "Developers comfortable with TypeScript and request signing."
+  skills: "TypeScript, zod schemas, WebCrypto Ed25519, Vitest."
+  outcome: "A changed contract in shared-protocol, verification in the coordinator, and signing in the training runtime."
+  how: "Describe the payload you would sign in an issue, then open a pull request."
+  path: apps/coordinator/src/app.ts
+  priority: 2
+  why: "It closes an open door before the federation goes public."
+
+- id: limits
+  provenance: repository
+  kind: "Model and code"
+  who: [developer]
+  title: "Limit requests per node"
+  done: "One node sending too many requests is slowed with a clear error, and every other node keeps working."
+  need: "Registration is open to anyone. The aggregator already takes one update per node per round, but registration, heartbeats and upload requests have no per-node limit. The README lists this as a step before a public launch."
+  can: "Backend developers, especially with experience of public APIs."
+  skills: "TypeScript, Hono, Cloudflare Workers or Node, abuse modelling."
+  outcome: "Limits with documented defaults, a response in the shared error envelope, and tests in both runtimes."
+  how: "Propose the limits and where they are counted, then open a pull request."
+  path: docs/architecture/overview.md
+
+- id: trainer
+  provenance: repository
+  kind: "Model and code"
+  who: [researcher, developer]
+  title: "Replace simulated training with a real trainer"
+  done: "One node trains a real adapter on its own data, and the delta passes through a full round to human review."
+  need: "simulateLocalTraining returns seeded random values shaped like a LoRA adapter, with invented loss figures. Nothing learns. Aggregation after it is real arithmetic, so the function is the place to connect PyTorch, MLX, llama.cpp or another trainer."
+  can: "Machine learning engineers and researchers who can run small training jobs."
+  skills: "Adapter fine-tuning, safetensors, Python or TypeScript, reproducible runs."
+  outcome: "A trainer that returns the same metrics and delta format, with a small public training recipe."
+  how: "Open an issue naming the trainer and the smallest base model you would test with."
+  path: packages/training-runtime/src/mock-training.ts
+  priority: 1
+  why: "Until this exists, no node learns anything."
+
+- id: reputation
+  provenance: repository
+  kind: "Research question"
+  who: [researcher, developer, writer]
+  title: "What should reputation mean here?"
+  done: "A decision record states what reputation measures, what it may affect, and how a person contests it."
+  need: "Reviewer and node reputation is listed as deliberately absent. Today governance only counts each reviewer’s decisions. Any measure can be gamed or can shut newcomers out, so the question comes before the code. Public scores are not a goal."
+  can: "Researchers in governance or trust, developers, and people who have run review communities."
+  skills: "Institutional design, threat modelling, careful writing."
+  outcome: "A decision record in docs/decisions that maintainers can accept, amend or decline."
+  how: "Post one failure you would want the design to survive."
+  path: apps/governance/src/domain/review.ts
+
+- id: registry
+  provenance: repository
+  kind: "Model and code"
+  who: [developer]
+  title: "Normalise the node registry"
+  done: "Finding, updating and counting nodes no longer loads the whole registry, and the existing contract tests still pass."
+  need: "The coordinator holds nodes as one list inside a single state document. That is simple and correct for a small federation. Past a few thousand nodes it needs proper tables with an index on the public key."
+  can: "Developers with database and storage experience."
+  skills: "TypeScript, SQL, Durable Objects or D1, data migration."
+  outcome: "A repository interface for nodes, a migration, and a measurement before and after."
+  how: "Read decision record 0003, then propose the table layout in an issue."
+  path: apps/coordinator/src/domain/nodes.ts
+
+- id: annotation
+  provenance: sample
+  kind: "Research task"
+  who: [researcher, biologist, data, curious]
+  title: "Annotate a dawn chorus"
+  done: "Two people have labelled the same hour separately, and their disagreements are listed beside the labels."
+  need: "Time-stamped labels for sound events, weather and visible behaviour. Interpretation goes in its own layer, so that a reviewer can question it without touching the observations."
+  can: "Birders, ecologists, students and patient listeners."
+  skills: "Careful listening. Species knowledge helps; “unknown” is a valid label."
+  outcome: "A label file, a short protocol and a list of disagreements."
+  how: "Suggest a recording you hold the rights to, or offer to be the second listener."
+  link: {url: "/research", label: "Research page"}
+
+- id: eligibility
+  provenance: sample
+  kind: "Data"
+  who: [researcher, biologist, data]
+  title: "Review a dataset for eligibility"
+  done: "Origin, consent, licence and known gaps each have a written answer, or are marked unknown."
+  need: "Before a dataset is used, somebody has to trace where it came from and what its terms allow. The review covers one public bioacoustic or electrophysiology dataset."
+  can: "Data stewards, librarians and researchers who know the field."
+  skills: "Reading licences and methods sections, metadata standards."
+  outcome: "A one-page record that says eligible, eligible with conditions, or not eligible, with reasons."
+  how: "Name a dataset you know well and any connection you have to it."
+  link: {url: "/research", label: "Research page"}
+
+- id: experiment
+  provenance: sample
+  kind: "Experiment"
+  who: [researcher, developer, biologist]
+  title: "Test whether context improves call classification"
+  done: "The comparison was registered before the run, and the result is published whichever way it falls."
+  need: "A comparison of two small classifiers for animal calls, one given audio alone and one given audio with time, place and behaviour. The analysis plan is fixed in advance."
+  can: "Bioacoustics researchers and machine learning practitioners, ideally in a pair."
+  skills: "Experimental design, statistics, audio models."
+  outcome: "A protocol, code, a result with uncertainty, and a note on leakage between recording sites."
+  how: "Use the proposal form below and mention this entry."
+  link: {url: "/research", label: "Research page"}
+
+- id: essay
+  provenance: sample
+  kind: "Writing"
+  who: [researcher, writer, curious]
+  title: "Write on the word “language”"
+  done: "A reader can state the strongest case for and against using the word outside human beings."
+  need: "An essay of about 2,000 words on what is gained and lost when plant, fungal or animal signals are called language. It should be fair to a view the author does not hold."
+  can: "Writers, philosophers, linguists and scientists."
+  skills: "Clear prose, honest citation."
+  outcome: "An edited essay, with at least one response from a working scientist."
+  how: "Send a paragraph that states your position and the objection that troubles it most."
+  link: {url: "/research", label: "Research page"}
+
+- id: domain
+  provenance: sample
+  kind: "Research task"
+  who: [researcher, biologist]
+  title: "Review claims about plant signalling"
+  done: "Every claim on the page is marked supported, disputed or too strong, with a source for each mark."
+  need: "A domain review of a short text on electrical and chemical signalling in plants. The reviewer checks wording as well as facts, because overstatement is the common error."
+  can: "Plant physiologists, ecologists and graduate students in either field."
+  skills: "Knowledge of the literature and its open disputes."
+  outcome: "A marked-up text and a list of sources, published with the reviewer’s name if they agree."
+  how: "Offer to review, and say what your own work covers."
+  link: {url: "/research", label: "Research page"}
+
+- id: station
+  provenance: sample
+  kind: "Collaboration"
+  who: [researcher, biologist, data]
+  title: "Record one season with a field station"
+  done: "A season of recordings has a written agreement, full metadata and a named steward at the station."
+  need: "A station willing to record sound with weather and activity notes for one season, keep the data on site, and agree what may be derived from it."
+  can: "Field stations, reserves and community monitoring groups."
+  skills: "Field recording, permits, data stewardship."
+  outcome: "A documented local dataset and a shared account of what was hard."
+  how: "Read the partner section below, then open an issue about your site."
+  link: {url: "/contribute#partner", label: "Partner section"}

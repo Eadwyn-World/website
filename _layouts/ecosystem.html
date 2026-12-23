@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+  {% include head.html css="ecosystem.css" %}
+  <body class="eco ground-{{ page.ground | default: 'ink' }}">
+    <a class="skip" href="#main">Skip to content</a>
+    {% include header.html %}
+    <main id="main">
+      {{ content }}
+    </main>
+    {% include footer.html %}
+    <script src="{{ site.github.url }}/assets/js/shell.js" defer></script>
+    {% if page.script %}<script src="{{ site.github.url }}/assets/js/pages/{{ page.script }}.js" defer></script>{% endif %}
+  </body>
+</html>

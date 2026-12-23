@@ -1,0 +1,30 @@
+# Footer columns.
+- name: Model
+  links:
+  - {name: Repository, url: "https://github.com/Eadwyn-World/model"}
+  - {name: Documentation, url: "/model#documentation"}
+  - {name: Releases, url: "/model#releases"}
+  - {name: Report an issue, url: "https://github.com/Eadwyn-World/model/issues"}
+- name: Research
+  links:
+  - {name: Library, url: "/research#library"}
+  - {name: Open questions, url: "/research#questions"}
+  - {name: Datasets, url: "/research#datasets"}
+- name: Ideas
+  links:
+  - {name: Literature, url: "/literature"}
+  - {name: Chapters, url: "/archives"}
+  - {name: Manifesto, url: "/manifesto"}
+- name: Take part
+  links:
+  - {name: Contribute, url: "/contribute"}
+  - {name: How work is reviewed, url: "/contribute#governance"}
+  - {name: About, url: "/about"}
+  - {name: Contact, url: "/contact"}
+- name: Elsewhere
+  links:
+  - {name: GitHub, url: "https://github.com/Eadwyn-World"}
+  - {name: Twitter, url: "https://twitter.com/eadwynworld"}
+  - {name: Instagram, url: "https://instagram.com/eadwynworld"}
+  - {name: Facebook, url: "https://www.facebook.com/eadwynworld"}
+  - {name: Chapter feed (RSS), url: "/feed.xml"}

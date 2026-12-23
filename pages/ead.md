@@ -4,6 +4,7 @@ title: $EAD
 eyebrow: Ecosystem
 subtitle: The living currency of regeneration.
 permalink: /ead
+description: The living currency of regeneration.
 image: ead.png
 hero_image: ead.png
 ---

@@ -1,4 +1,217 @@
 ---
-layout: home
-title: Home
+layout: ecosystem
+description: "An open research initiative exploring the foundations of communication and intelligence across biological life, ecosystems and human language."
+permalink: /
+ground: ink
+image: /assets/img/site/the-world.jpg
+style: home
+script: home
+
+# Entries of _data/research.yml shown under "From the library", by id, in this order.
+highlights: [architecture, shared-representation, node-roles, dawn-chorus]
 ---
+{%- assign base = site.github.url -%}
+{%- assign eco = site.data.ecosystem -%}
+{%- assign domains = site.data.domains.list -%}
+{%- assign signals = domains | where_exp: "d", "d.strip" -%}
+{%- assign words = "no,one,two,three,four,five,six,seven,eight,nine,ten,eleven,twelve" | split: "," -%}
+{%- assign domain_count = words[domains.size] | default: domains.size -%}
+{%- assign signal_count = words[signals.size] | default: signals.size -%}
+
+<section class="hm-hero">
+  <div class="w hm-hero-text">
+    <h1 class="serif">Beyond Human Language.</h1>
+    <p>Eadwyn is an open research initiative exploring the foundations of communication and intelligence across biological life, ecosystems and human language.</p>
+    <div class="btns">
+      <a class="btn pri" href="{{ base }}/research">Explore the Research</a>
+      <a class="btn" href="{{ base }}/model">Explore the Model</a>
+      <a class="link" href="{{ base }}/contribute">Join the Initiative</a>
+    </div>
+  </div>
+  <div class="hm-strip">
+    <div class="w">
+      <div class="hm-traces" role="img" aria-label="{{ signal_count | capitalize }} schematic traces, one for each kind of signal Eadwyn studies: {{ signals | map: 'signal' | join: ', ' | downcase }}">
+        {%- for d in signals %}
+        <div class="hm-trace">
+          <span>{{ d.signal }}</span>
+          <svg class="hm-{{ d.colour }}" aria-hidden="true" viewBox="0 0 1440 52" preserveAspectRatio="xMinYMid slice"><path vector-effect="non-scaling-stroke" d="{{ d.strip }}"/></svg>
+        </div>
+        {%- endfor %}
+      </div>
+      <p class="quiet">{{ signal_count | capitalize }} kinds of signal, drawn on one strip. Schematic, not recorded data.</p>
+    </div>
+  </div>
+</section>
+
+<section class="hm-question">
+  <div class="w">
+    <p class="serif hm-ask">What if intelligence and communication extend far beyond the languages humans understand?</p>
+    <p class="hm-answer">This is a question, not a finding. Living systems plainly exchange signals. How much of that is communication, and whether any of it shares structure with language, is open. Eadwyn exists to ask it carefully, and in public.</p>
+  </div>
+</section>
+
+<section class="hm-domains">
+  <div class="w">
+    <div class="split">
+      <h2 class="d2">{{ domain_count | capitalize }} domains, studied together.</h2>
+      <div class="hm-filter">
+        <p class="body">Each has its own instruments and its own experts. The research sits in what they might have in common. <span data-hm-filter hidden>Choose a property to see which domains share it.</span></p>
+        <div class="chips" role="group" aria-label="Shared property" data-hm-filter hidden>
+          <button class="chip" type="button" data-property="" aria-pressed="true">All {{ domain_count }}</button>
+          {%- for p in site.data.domains.properties %}
+          <button class="chip" type="button" data-property="{{ p | escape }}" aria-pressed="false">{{ p }}</button>
+          {%- endfor %}
+        </div>
+        <p class="hm-sr" aria-live="polite" data-hm-result></p>
+      </div>
+    </div>
+    <div class="hm-grid">
+      {%- for d in domains %}
+      <article class="hm-domain" data-properties="{{ d.properties | join: '|' | escape }}">
+        <svg class="hm-{{ d.colour }}" aria-hidden="true" viewBox="0 0 360 110" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="{{ d.drawing }}"/></svg>
+        <h3 class="d3">{{ d.name }}</h3>
+        <p class="body">{{ d.summary }}</p>
+        <p class="quiet">{{ d.properties | join: ", " }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band hm-sec">
+  <div class="w split">
+    <div class="hm-stack">
+      <h2 class="d2">A foundation model, built in the open.</h2>
+      <p class="body">The aim is a multimodal model that can learn from very different living signals without flattening them into ours. The federation that will train it already runs. The model itself has not been released.</p>
+      <dl class="rows hm-facts">
+        <div><dt>Released models</dt><dd>{{ site.data.model.releases.size | default: 0 | replace: "0", "None yet" }}</dd></div>
+        <div><dt>Runs today</dt><dd>Coordinator, aggregator, governance, inference edge, merge runner</dd></div>
+        <div><dt>Simulated</dt><dd>Local training on each node</dd></div>
+        <div><dt>Planned families</dt><dd>Acoustic, electrophysiological, molecular, ecological, language</dd></div>
+      </dl>
+      <div class="btns">
+        <a class="btn pri" href="{{ eco.repo }}">Open the repository</a>
+        <a class="link" href="{{ base }}/model#documentation">Read the documentation</a>
+      </div>
+    </div>
+    <ol class="rows hm-layers" aria-label="Model architecture">
+      <li>
+        <span class="serif">Multimodal input</span> <span class="status">Proposed</span>
+        <p>Sound, voltage, chemistry, sequence, text, image</p>
+      </li>
+      <li>
+        <span class="serif">Specialised encoders</span> <span class="status">Proposed</span>
+        <p>One per kind of signal, trained where the data lives</p>
+      </li>
+      <li>
+        <span class="serif">Shared representation</span> <span class="status">Proposed</span>
+        <p>A common space, if the evidence supports one</p>
+      </li>
+      <li>
+        <span class="serif">Cross-modal alignment</span> <span class="status">Proposed</span>
+        <p>Testing what corresponds, and what only looks alike</p>
+      </li>
+      <li>
+        <span class="serif">Reasoning and inference</span> <span class="status status-partly">Partly built</span>
+        <p>Answers that name the version that gave them</p>
+      </li>
+      <li>
+        <span class="serif">Knowledge infrastructure</span> <span class="status status-built">Built</span>
+        <p>Provenance, review and federated training</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="hm-sec hm-library">
+  <div class="w">
+    <div class="hm-library-head">
+      <h2 class="d2">From the library</h2>
+      <a class="link" href="{{ base }}/research">Browse all research</a>
+    </div>
+    <div class="rows">
+      {%- for id in page.highlights %}
+      {%- assign r = site.data.research | where: "id", id | first %}
+      {%- if r == nil %}{% continue %}{% endif %}
+      {%- if r.provenance == "sample" and eco.show_samples == false %}{% continue %}{% endif %}
+      <article class="hm-entry">
+        <div class="hm-meta">
+          {% include tag.html kind=r.provenance %}
+          <span>{{ r.type | escape }}, {{ r.field | escape }}</span>
+          <span>{{ r.author | remove: ", [INSTITUTION]" | escape }}<br>{{ r.date }}{% if r.minutes %}, {{ r.minutes }} min{% endif %}</span>
+        </div>
+        <h3 class="d3">{{ r.title | escape }}</h3>
+        <div>
+          <p class="body">{{ r.summary | escape }}</p>
+          {%- if r.url %}
+          <a class="link" href="{% include href.html u=r.url %}" aria-label="{{ r.link | escape }}: {{ r.title | escape }}">{{ r.link }}</a>
+          {%- else %}
+          <a class="link" href="{{ base }}/research#e-{{ r.id }}" aria-label="See it in the library: {{ r.title | escape }}">See it in the library</a>
+          {%- endif %}
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="on-bark hm-sec">
+  <div class="w hm-novel">
+    <img src="{{ base }}/assets/img/site/book-crop.jpg" alt="Cover of The World of Eadwyn by Guillaume Lauzier" width="330" height="520" loading="lazy">
+    <div class="hm-stack">
+      {% include tag.html kind="fiction" %}
+      <h2 class="d2">The same question, asked by a novel.</h2>
+      <p class="serif hm-blurb"><em>The World of Eadwyn</em> imagines cities that breathe, streets that change with the season, and an innovator who learns that resilience matters more than perfection.</p>
+      <p class="hm-aside">Fiction can ask what it would be like to live among other minds. Research has to ask how we would know. We keep the two next to each other, and we label which is which.</p>
+      <div class="btns">
+        <a class="btn pri" href="{{ base }}/literature">Enter the novel</a>
+        <a class="link" href="{{ base }}/archives/the-world">Read a chapter summary</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="on-parchment hm-manifesto">
+  <div class="w">
+    <p class="serif hm-creed">To listen is not yet to understand. We begin by admitting the difference.</p>
+    <div class="split">
+      <p class="hm-creed-note">Our manifesto is seven statements drawn from the novel, on technology, nature and resilience.</p>
+      <div><a class="btn pri" href="{{ base }}/manifesto">Read the Manifesto</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="hm-sec">
+  <div class="w split">
+    <div class="hm-stack">
+      <h2 class="d2">There is work here for you.</h2>
+      <p class="body hm-account">You do not need an account to read anything on this site.</p>
+      <div class="btns">
+        <a class="btn pri" href="{{ base }}/contribute">Become a Contributor</a>
+        <a class="link" href="{{ eco.issues }}">See issues on GitHub</a>
+      </div>
+    </div>
+    <ul class="rows hm-roles">
+      <li>
+        <span class="serif">Researchers and academics</span>
+        <p>Propose questions, publish, review findings, run shared experiments.</p>
+      </li>
+      <li>
+        <span class="serif">Developers and AI engineers</span>
+        <p>Work on services, training and inference. Every change lands as a pull request.</p>
+      </li>
+      <li>
+        <span class="serif">Biologists and ecologists</span>
+        <p>Check interpretations, name the right datasets, say when a claim goes too far.</p>
+      </li>
+      <li>
+        <span class="serif">Data contributors</span>
+        <p>Describe and annotate recordings, with consent, metadata and provenance.</p>
+      </li>
+      <li>
+        <span class="serif">Writers and thinkers</span>
+        <p>Write essays, argue about philosophy, help the literary project grow.</p>
+      </li>
+    </ul>
+  </div>
+</section>

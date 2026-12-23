@@ -1,0 +1,44 @@
+# Main menu. A section with items opens a panel; one without is a plain link.
+# urls starting with "/" are pages on this site.
+- name: Model
+  url: /model
+  about: An open foundation model, in development. The federation platform runs today; nothing has been released yet.
+  items:
+  - {name: Overview, note: "Objective, scope and current status", url: "/model#overview"}
+  - {name: Architecture, note: "Six layers, from signal to inference", url: "/model#architecture"}
+  - {name: Releases, note: "Versioned weights, cards and changelogs", url: "/model#releases"}
+  - {name: Benchmarks, note: "Protocol first, scores when they exist", url: "/model#benchmarks"}
+  - {name: Documentation, note: "Run the platform, read the contracts", url: "/model#documentation"}
+  - {name: GitHub repository, note: "Source, issues and decisions", url: "https://github.com/Eadwyn-World/model"}
+- name: Research
+  url: /research
+  about: A library of documents, methods and open questions across twelve fields.
+  items:
+  - {name: Research areas, note: "Twelve fields, one map", url: "/research#map"}
+  - {name: Library, note: "Search everything we keep", url: "/research#library"}
+  - {name: Experiments, note: "What each record must hold", url: "/research#experiments"}
+  - {name: Datasets, note: "Provenance and licensing first", url: "/research#datasets"}
+  - {name: Research questions, note: "What we do not know yet", url: "/research#questions"}
+  - {name: Propose research, note: "From question to protocol", url: "/contribute#propose"}
+- name: Literature
+  url: /literature
+  about: The World of Eadwyn, a novel by Guillaume Lauzier. Fiction, and labelled as fiction.
+  items:
+  - {name: The Eadwyn novel, note: "Synopsis and the book", url: "/literature"}
+  - {name: The universe, note: "Veymara, the Pods, the journey", url: "/literature#universe"}
+  - {name: Chapters, note: "Read the summaries online", url: "/archives"}
+  - {name: Themes and ideas, note: "What the story asks", url: "/literature#themes"}
+  - {name: The living map, note: "Walk around the regions", url: "/the-world"}
+  - {name: "Eadwyn’s journey", note: "The arc of the story. Contains spoilers", url: "/journey"}
+- name: Manifesto
+  url: /manifesto
+- name: Contribute
+  url: /contribute
+  about: Find something useful to do, and see exactly what it involves.
+  items:
+  - {name: Contribute to research, note: "Questions, reviews, annotation", url: "/contribute#board"}
+  - {name: Contribute to the model, note: "Services, training, contracts", url: "/contribute#board"}
+  - {name: Submit data, note: "Eligibility, consent, metadata", url: "/contribute#data"}
+  - {name: Propose research, note: "From question to protocol", url: "/contribute#propose"}
+  - {name: Open issues, note: "On GitHub", url: "https://github.com/Eadwyn-World/model/issues"}
+  - {name: Become a research partner, note: "Labs, stations, archives", url: "/contribute#partner"}

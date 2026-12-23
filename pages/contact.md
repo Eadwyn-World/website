@@ -4,6 +4,7 @@ title: Contact
 eyebrow: Get in Touch
 subtitle: Questions, collaborations, or just want to talk about the world?
 permalink: /contact
+description: How to reach Eadwyn.
 ---
 
 Reach out through whichever channel is easiest for you:

@@ -1,13 +1,34 @@
-<nav class="nav" aria-label="Primary">
-  <a class="nav-brand" href="{{ site.github.url }}/">EADWYN</a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
-  <div class="nav-links" id="nav-links">
-    {% for item in site.data.settings.menu %}
-      {% assign item_url = '/' | append: item.url %}
-      <a href="{{ site.github.url }}{{ item_url }}"{% if page.url == item_url or page.nav == item.name %} class="on" aria-current="page"{% endif %}>{{ item.name }}</a>
-    {% endfor %}
-    {% for item in site.data.settings.rail %}
-      <a class="mobile-only" href="{{ site.github.url }}/{{ item.url }}">{{ item.name }}</a>
-    {% endfor %}
+{%- comment -%} The ground gives the header its colours: ink, parchment or bark. {%- endcomment -%}
+{%- assign ground = page.ground | default: layout.ground | default: 'ink' -%}
+{%- if page.theme == 'parchment' -%}{%- assign ground = 'parchment' -%}{%- endif -%}
+<header class="eh eh-{{ ground }}" data-header>
+  <div class="eh-bar">
+    <a class="eh-brand" href="{{ site.github.url }}/" aria-label="Eadwyn, home">EADWYN</a>
+    <button class="eh-toggle" type="button" aria-expanded="false" aria-controls="eh-menu">Menu</button>
+    <nav class="eh-menu" id="eh-menu" aria-label="Primary">
+      <ul class="eh-sections">
+        {%- for s in site.data.navigation %}
+        {%- assign here = false %}
+        {%- if page.section == s.name or page.url == s.url %}{% assign here = true %}{% endif %}
+        <li class="eh-section{% if here %} here{% endif %}">
+          <a class="eh-link" href="{% include href.html u=s.url %}"{% if page.url == s.url %} aria-current="page"{% endif %}>{{ s.name }}</a>
+          {%- if s.items %}
+          <button class="eh-more" type="button" aria-expanded="false" aria-controls="eh-{{ s.name | slugify }}"><span class="eh-sr">{{ s.name }} menu</span></button>
+          <div class="eh-panel" id="eh-{{ s.name | slugify }}">
+            <div class="eh-panel-in">
+              <div class="eh-about"><a href="{% include href.html u=s.url %}">{{ s.name }}</a><p>{{ s.about }}</p></div>
+              <ul>
+                {%- for i in s.items %}
+                <li><a href="{% include href.html u=i.url %}"><span class="t">{{ i.name }}</span><span class="d">{{ i.note }}</span></a></li>
+                {%- endfor %}
+              </ul>
+            </div>
+          </div>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+      <a class="eh-github" href="{{ site.data.ecosystem.repo }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="4" cy="3.5" r="1.8"></circle><circle cx="4" cy="12.5" r="1.8"></circle><circle cx="12" cy="5.5" r="1.8"></circle><path d="M4 5.3v5.4M12 7.3c0 3-5 2-7.4 3.8"></path></svg>GitHub</a>
+    </nav>
   </div>
-</nav>
+</header>

@@ -1,0 +1,105 @@
+/* Header and footer, shared by every page. */
+
+.eh {
+  --bg: #0b1511; --fg: #efe6d3; --soft: #b9b4a5; --rule: #2b3a34; --mark: #5ee7de;
+  position: relative;
+  z-index: 40;
+  font-family: Manrope, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--fg);
+  border-bottom: 1px solid var(--rule);
+
+  a, button { color: var(--fg); font-family: inherit; }
+  a { text-decoration: none; }
+  a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--mark); outline-offset: 3px; }
+  ul { margin: 0; padding: 0; list-style: none; }
+}
+.eh-parchment { --bg: #efe6d3; --fg: #1d1a14; --soft: #5a5244; --rule: #cfc4ab; --mark: #2f6b45; }
+.eh-bark { --bg: #1a130c; --fg: #efe6d3; --soft: #c4b59c; --rule: #46372a; --mark: #f0b35a; }
+
+.eh-bar {
+  max-width: 1440px;
+  min-height: 77px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 56px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.eh-brand { padding: 10px 0; font-family: Spectral, Georgia, serif !important; font-weight: 500; font-size: 24px; letter-spacing: .28em; }
+.eh-brand:hover { text-decoration: none !important; }
+.eh-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.eh-toggle { display: none; min-height: 44px; padding: 0 18px; background: none; border: 1px solid var(--fg); font-size: 15px; font-weight: 600; cursor: pointer; }
+.eh-github { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border: 1px solid var(--fg); font-weight: 600; }
+.eh-more { background: none; border: 0; cursor: pointer; }
+.eh-panel { display: none; }
+.eh:not(.js) .eh-more { display: none; } // the panels need the script; the section links do not
+
+@media (min-width: 1081px) {
+  .eh-menu { flex: 1; display: flex; align-items: center; justify-content: flex-end; gap: clamp(24px, 6vw, 96px); }
+  .eh-sections { display: flex; gap: 8px; }
+  .eh-section { display: flex; align-items: center; border-bottom: 2px solid transparent; }
+  .eh-section.here, .eh-section.open { border-bottom-color: var(--mark); }
+  .eh-link { display: flex; align-items: center; min-height: 44px; padding: 0 4px 0 10px; font-weight: 500; }
+  .eh-section:not(:has(.eh-more)) .eh-link { padding-right: 10px; }
+  .eh-more { display: flex; align-items: center; justify-content: center; width: 28px; height: 44px; padding: 0; }
+  .eh-more::after { content: ""; width: 6px; height: 6px; margin-top: -3px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  .eh-section.open .eh-more::after { margin-top: 3px; transform: rotate(-135deg); }
+  .eh-section.open .eh-panel { display: block; }
+  .eh-panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--bg); border-bottom: 1px solid var(--rule); box-shadow: 0 30px 50px rgba(0, 0, 0, .28); }
+  .eh-panel-in { max-width: 1440px; margin: 0 auto; padding: 36px clamp(20px, 4vw, 56px) 44px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; }
+  .eh-panel ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+  .eh-panel li { border-top: 1px solid var(--rule); }
+  .eh-panel li a { display: flex; flex-direction: column; gap: 2px; padding: 12px 0; }
+  .eh-panel .t { font-size: 16px; font-weight: 600; }
+  .eh-panel .d { font-size: 14px; color: var(--soft); }
+  .eh-about a { font-family: Spectral, Georgia, serif; font-size: 36px; line-height: 1.1; }
+  .eh-about p { margin: 14px 0 0; max-width: 34ch; font-size: 16px; color: var(--soft); }
+}
+
+@media (max-width: 1080px) {
+  .eh-bar { flex-wrap: wrap; gap: 0 24px; align-content: center; }
+  .eh-brand, .eh-toggle { margin: 9px 0; }
+  .eh.js .eh-toggle { display: block; }
+  .eh-menu { flex: 0 0 100%; padding: 8px 0 28px; border-top: 1px solid var(--rule); }
+  .eh.js .eh-menu { display: none; }
+  .eh.js.menu-open .eh-menu { display: block; }
+  .eh-section { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--rule); }
+  .eh-link { flex: 1; padding: 11px 0; font-family: Spectral, Georgia, serif !important; font-size: 26px; line-height: 38px; }
+  .eh-more { width: 60px; height: 60px; padding: 0; font-size: 22px; text-align: right; }
+  .eh-more::after { content: "+"; }
+  .eh-section.open .eh-more::after { content: "\2212"; }
+  .eh-section.open .eh-panel { display: block; flex: 0 0 100%; padding-bottom: 16px; }
+  .eh-about, .eh-panel .d { display: none; }
+  .eh-panel li a { display: block; padding: 10px 0; font-size: 16px; color: var(--soft); }
+  .eh-github { justify-content: center; min-height: 48px; margin-top: 22px; background: #5ee7de; border-color: #5ee7de; color: #08221f !important; font-weight: 700; }
+}
+
+.ef {
+  position: relative;
+  z-index: 21; // above the World rail
+  background: #080d0b;
+  color: #efe6d3;
+  font-family: Manrope, system-ui, sans-serif;
+  p { margin: 0; }
+  a { padding: 12px 0; font-size: 15px; line-height: 1.4; color: #efe6d3; text-decoration: none; }
+  a:hover { color: #efe6d3; text-decoration: underline; text-underline-offset: 4px; }
+  a:focus-visible { outline: 2px solid #5ee7de; outline-offset: 3px; }
+  h2 { margin: 0 0 8px; font: 600 14px/1.4 Manrope, system-ui, sans-serif; letter-spacing: 0; color: #a7a495; }
+  nav { display: flex; flex-direction: column; align-items: flex-start; }
+}
+.ef-in { max-width: 1440px; margin: 0 auto; padding: 72px clamp(20px, 4vw, 56px) 36px; }
+.ef-top { display: flex; flex-wrap: wrap; gap: 56px 72px; }
+.ef-id { flex: 1 1 300px; }
+.ef-id p { margin-top: 18px; max-width: 38ch; font-size: 16px; line-height: 1.65; color: #b9b4a5; }
+.ef-brand { font-family: Spectral, Georgia, serif; font-weight: 500; font-size: 30px; letter-spacing: .28em; }
+.ef-cols { flex: 3 1 300px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 36px 28px; }
+.ef-legal { margin-top: 56px !important; padding-top: 24px; border-top: 1px solid #2b3a34; font-size: 14px; color: #a7a495; }
+
+/* Provenance: every entry says what it is */
+.tag { display: inline-block; justify-self: start; align-self: flex-start; padding: 3px 9px; font: 600 13px/1.6 Manrope, system-ui, sans-serif; white-space: nowrap; }
+.tag-fiction { padding: 5px 12px; background: #f0b35a; color: #2b1a05; font-size: 14px; font-weight: 700; }

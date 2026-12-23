@@ -1,0 +1,235 @@
+---
+layout: ecosystem
+---
+{%- comment -%}
+  Template for research articles. Everything is printed from the article's front matter;
+  see _research/shared-representation.html for each field. The article body needs only its text, with
+  <h2 id="..."> on each section (Markdown adds the ids itself). "date" is required for a real article. The contents list and "Cited in" links are read from those headings.
+{%- endcomment -%}
+{%- assign base = site.github.url -%}
+{%- assign eco = site.data.ecosystem -%}
+{%- assign weights = "established,contested,open" | split: "," -%}
+{%- assign heads = content | split: '<h2 id="' -%}
+{%- assign weighed = false -%}
+{%- if content contains 'class="ar-claim"' -%}{%- assign weighed = true -%}{%- endif -%}
+
+<svg class="ar-symbols" aria-hidden="true" width="0" height="0">
+  <symbol id="ar-established" viewBox="0 0 48 36"><path d="M7 20V17L41 7V10M24 12V34M16 34H32"></path><rect x="1" y="20" width="12" height="8" fill="currentColor"></rect><rect x="35" y="10" width="12" height="8"></rect></symbol>
+  <symbol id="ar-contested" viewBox="0 0 48 36"><path d="M7 14V11H41V14M24 12V34M16 34H32"></path><rect x="1" y="14" width="12" height="8" fill="currentColor"></rect><rect x="35" y="14" width="12" height="8" fill="currentColor"></rect></symbol>
+  <symbol id="ar-open" viewBox="0 0 48 36"><path d="M7 14V11H41V14M24 12V34M16 34H32"></path><rect x="1" y="14" width="12" height="8"></rect><rect x="35" y="14" width="12" height="8"></rect></symbol>
+</svg>
+
+<article class="ar" data-article>
+  <header class="ar-head w">
+    <div class="ar-title">
+      <a class="link" href="{{ base }}/research">Research library</a>
+      <h1>{{ page.title }}</h1>
+      {% if page.provenance %}
+      <div class="ar-prov">
+        {% include tag.html kind=page.provenance %}
+        {% if page.provenance_note %}<p>{{ page.provenance_note }}</p>{% endif %}
+      </div>
+      {% endif %}
+    </div>
+    <div class="ar-intro">
+      {% if page.abstract %}
+      <div class="ar-abstract">
+        <h2>Abstract</h2>
+        <p>{{ page.abstract }}</p>
+      </div>
+      {% endif %}
+      <dl class="ar-facts">
+        {% if page.type %}<div><dt>Type</dt><dd>{{ page.type }}</dd></div>{% endif %}
+        {% if page.field %}<div><dt>Field</dt><dd>{{ page.field }}</dd></div>{% endif %}
+        {% if page.authors.size == 1 %}
+        <div><dt>Author</dt><dd>{{ page.authors[0].name }}</dd></div>
+        {% if page.authors[0].affiliation %}<div><dt>Institution</dt><dd>{{ page.authors[0].affiliation }}</dd></div>{% endif %}
+        {% elsif page.authors.size > 1 %}
+        <div><dt>Authors</dt>{% for a in page.authors %}<dd>{{ a.name }}{% if a.affiliation %}, {{ a.affiliation }}{% endif %}</dd>{% endfor %}</div>
+        {% endif %}
+        {% if page.published_on %}<div><dt>Published</dt><dd>{{ page.published_on }}</dd></div>{% elsif page.date %}<div><dt>Published</dt><dd>{{ page.date | date: "%-d %B %Y" }}</dd></div>{% endif %}
+        {% if page.minutes %}<div><dt>Reading time</dt><dd>{{ page.minutes }} {% if page.minutes == 1 %}minute{% else %}minutes{% endif %}</dd></div>{% endif %}
+        {% if page.review %}<div><dt>Review</dt><dd>{{ page.review }}</dd></div>{% endif %}
+      </dl>
+    </div>
+  </header>
+
+  {% if page.plain %}
+  <div class="ar-viewbar" data-js hidden>
+    <div class="w">
+      <div class="ar-switch" role="group" aria-label="Reading view">
+        <button type="button" aria-pressed="true" data-view="paper" data-note="The full text, with figures, notes and citations.">Paper</button>
+        <button type="button" aria-pressed="false" data-view="plain" data-note="A short version for any reader, with no technical terms assumed.">Plain summary</button>
+      </div>
+      <p aria-live="polite" data-view-note>The full text, with figures, notes and citations.</p>
+    </div>
+  </div>
+  {% endif %}
+
+  <div data-panel="paper">
+    {% if weighed %}
+    <section class="ar-weigh w" aria-labelledby="margins">
+      <div class="ar-weigh-head">
+        <h2 id="margins" class="ar-h2">Key claims are weighed in the margin.</h2>
+        <p>Weighed claims are underlined in the text: double, dashed or dotted. <span data-js hidden>Choose a weight to highlight its claims.</span> The weighing is a judgement{% if page.discussion %}, and you can <a href="#discuss">question it</a>{% endif %}.</p>
+      </div>
+      {% comment %} A key to the symbols; article.js turns each entry into a toggle button. {% endcomment %}
+      <div class="ar-weights" role="group" aria-label="Claims by weight" data-weights>
+        {% for k in weights %}
+        {% assign mark = 'class="ar-claim" data-weight="' | append: k | append: '"' %}
+        {% assign parts = content | split: mark %}
+        {% assign n = parts.size | minus: 1 %}
+        <div class="ar-weight" data-weight="{{ k }}">
+          <svg aria-hidden="true" viewBox="0 0 48 36"><use href="#ar-{{ k }}"></use></svg>
+          <span><span class="ar-weight-name">{{ k | capitalize }}, {{ n }} {% if n == 1 %}claim{% else %}claims{% endif %}</span><br>
+          {% case k %}{% when "established" %}Repeated, or shown directly. Evidence sits on one side.{% when "contested" %}Argued over in print or in the field. Evidence sits on both sides.{% when "open" %}No test cited here settles it. Both sides are empty.{% endcase %}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <div class="ar-body w">
+      <nav class="ar-contents" aria-labelledby="contents">
+        <h2 id="contents">Contents</h2>
+        <ul>
+          {% for h in heads offset: 1 %}
+          <li><a href="#{{ h | split: '"' | first }}">{{ h | split: '</h2>' | first | prepend: '<h2 id="' | strip_html }}</a></li>
+          {% endfor %}
+          {% if page.references %}<li><a href="#references">References</a></li>{% endif %}
+          {% if page.citations %}<li><a href="#cite">Cite this</a></li>{% endif %}
+          {% if page.materials %}<li><a href="#materials">Data and code</a></li>{% endif %}
+          {% if page.discussion %}<li><a href="#discuss">Discussion</a></li>{% endif %}
+        </ul>
+      </nav>
+      <div class="ar-text">
+{{ content }}
+      </div>
+    </div>
+  </div>
+
+  {% if page.plain %}
+  <section class="ar-plain w" aria-labelledby="plain" data-panel="plain">
+    <div class="ar-plain-text">
+      <h2 id="plain" class="ar-h2">In plain words</h2>
+      {% for p in page.plain.text %}
+      <p>{{ p }}</p>
+      {% endfor %}
+    </div>
+    {% if page.plain.sure %}
+    <div>
+      <h2 class="ar-h2">How sure are we?</h2>
+      <ul class="ar-sure">
+        {% for k in weights %}{% if page.plain.sure[k] %}
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 48 36"><use href="#ar-{{ k }}"></use></svg>
+          <div><h3>{{ k | capitalize }}</h3><p>{{ page.plain.sure[k] }}</p></div>
+        </li>
+        {% endif %}{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if page.references or page.citations or page.materials %}
+  <div class="ar-back">
+    <div class="w">
+      {% if page.references %}
+      <section class="ar-refs" aria-labelledby="references">
+        <h2 id="references" class="ar-h2">References</h2>
+        <ol>
+          {% for r in page.references %}
+          {% assign cited = nil %}
+          {% if r.cited_in %}{% for h in heads offset: 1 %}{% assign id = h | split: '"' | first %}{% if id == r.cited_in %}{% assign cited = h | split: '</h2>' | first | prepend: '<h2 id="' | strip_html %}{% endif %}{% endfor %}{% endif %}
+          <li id="ref-{{ forloop.index }}">
+            <span class="ar-ref-n">{{ forloop.index }}</span>
+            <div>{{ r.authors | escape }} ({{ r.year }}). {{ r.title | escape }}. <em>{{ r.source | escape }}</em>{% if r.detail %}, {{ r.detail }}{% endif %}.<br>
+              {% if r.doi %}<a href="https://doi.org/{{ r.doi }}">doi:{{ r.doi }}</a>{% elsif r.arxiv %}<a href="https://arxiv.org/abs/{{ r.arxiv }}">arXiv:{{ r.arxiv }}</a>{% elsif r.url %}<a href="{{ r.url }}">{{ r.url_label | default: r.url }}</a>{% endif %}
+              {%- if cited -%}<a class="ar-cited" href="#{{ r.cited_in }}" data-paper-only>Cited in “{{ cited }}”</a>{% endif %}</div>
+          </li>
+          {% endfor %}
+        </ol>
+      </section>
+      {% endif %}
+
+      <div class="ar-side">
+        {% if page.citations %}
+        <section class="ar-cite" aria-labelledby="cite">
+          <h2 id="cite" class="ar-h2">Cite this</h2>
+          {% if page.citation_note %}<p>{{ page.citation_note }}</p>{% endif %}
+          <div class="chips" role="group" aria-label="Citation format" data-js hidden>
+            {% for c in page.citations %}
+            <button class="chip" type="button" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" data-format="{{ forloop.index }}">{{ c.name }}</button>
+            {% endfor %}
+          </div>
+          {% for c in page.citations %}
+          <div class="ar-cite-text" data-citation="{{ forloop.index }}">
+            <label for="ar-cite-{{ forloop.index }}">Citation text, {{ c.name }}</label>
+            <textarea id="ar-cite-{{ forloop.index }}" rows="9" spellcheck="false" readonly>{{ c.text | escape }}</textarea>
+          </div>
+          {% endfor %}
+          <div class="ar-select" data-js hidden>
+            <button class="btn pri" type="button" data-select>Select the text</button>
+            <span aria-live="polite" data-select-note></span>
+          </div>
+        </section>
+        {% endif %}
+
+        {% if page.materials %}
+        <section class="ar-materials" aria-labelledby="materials">
+          <h2 id="materials" class="ar-h2">Data and code</h2>
+          <dl>
+            {% for m in page.materials %}
+            <div><dt>{{ m.name }}</dt><dd>{{ m.text }}{% if m.url %} <a href="{% include href.html u=m.url %}">{{ m.link }}</a>{% endif %}</dd></div>
+            {% endfor %}
+          </dl>
+        </section>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</article>
+
+{% capture related %}
+{% for r in page.related %}
+{% assign entry = site.data.research | where: "id", r.id | first %}
+{% if entry %}{% if entry.provenance != "sample" or eco.show_samples %}
+<li>
+  <div class="ar-next-kind">{% include tag.html kind=entry.provenance %}<span>{% if r.kind %}{{ r.kind }}{% else %}{{ entry.type | escape }}, {{ entry.field | escape }}{% endif %}</span></div>
+  <h3>{{ entry.title | escape }}</h3>
+  <div>
+    <p>{{ r.summary | default: entry.summary }}</p>
+    {% if entry.url %}<a class="link" href="{% include href.html u=entry.url %}">{{ entry.link }}</a>{% else %}<a class="link" href="{{ base }}/research#library">See it in the library</a>{% endif %}
+  </div>
+</li>
+{% endif %}{% endif %}
+{% endfor %}
+{% endcapture %}
+{% if related contains "<li>" %}
+<section class="ar-next w" aria-labelledby="related">
+  <h2 id="related" class="ar-h2">Read next</h2>
+  <ul>{{ related }}</ul>
+</section>
+{% endif %}
+
+{% if page.discussion %}
+<section class="ar-discuss on-ink sec" aria-labelledby="discuss">
+  <div class="w">
+    <div class="ar-discuss-head">
+      <h2 id="discuss" class="d2">Tell us what we have weighed wrongly.</h2>
+      <p>Discussion happens in public, on GitHub. Each entry here opens a prefilled issue that you can edit before posting. You need a GitHub account to post one, and none to read.</p>
+      <div class="btns">
+        <a class="btn pri" href="{{ base }}/contribute">Contribute research</a>
+        <a class="link" href="{{ eco.issues }}">See open issues</a>
+      </div>
+    </div>
+    <ul>
+      {% for d in page.discussion %}
+      <li><a href="{{ eco.new_issue }}?title={{ d.issue_title | url_encode | replace: '+', '%20' }}&amp;body={{ d.issue_body | url_encode | replace: '+', '%20' }}"><span class="ar-discuss-name">{{ d.name }}</span><span>{{ d.text }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
