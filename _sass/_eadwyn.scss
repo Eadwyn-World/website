@@ -391,6 +391,7 @@ a.card:hover { color: var(--bone); transform: translateY(-4px); border-color: rg
 .decl .intro { margin-top: 28px; font-size: 20px; color: rgba(29, 26, 20, .6); letter-spacing: .06em; }
 .breath { position: relative; height: 720px; }
 .breath .fade { background: linear-gradient(180deg, var(--bone), transparent 18%, transparent 82%, var(--bone)); }
+.decl > .tag { margin-top: 24px; justify-self: center; align-self: center; }
 .manifesto-sign { padding: 120px var(--pad-r) 160px var(--pad-l); text-align: center; display: grid; justify-items: center; gap: 30px; }
 .manifesto-sign .hand { font-size: 30px; color: #3a2a1c; }
 
