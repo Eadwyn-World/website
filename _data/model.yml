@@ -369,7 +369,7 @@ reading:
 # Links in the GitHub section. Use path for a file in the repository, url for anything else.
 repository:
   - name: Repository
-    note: 'Eadwyn-World/model: apps, packages and documents'
+    note: 'Our first model repository: apps, packages and documents'
     url: https://github.com/Eadwyn-World/model
   - name: Issues
     note: Bugs, proposals and questions

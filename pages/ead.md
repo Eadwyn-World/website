@@ -1,158 +1,60 @@
 ---
 layout: page
 title: $EAD
-eyebrow: Ecosystem
-subtitle: The living currency of regeneration.
+eyebrow: Proposal
+subtitle: A token earned by contributing.
 permalink: /ead
-description: The living currency of regeneration.
+description: $EAD is a proposed way to recognise contributions to Eadwyn. It is earned by contributing and is not an investment.
 image: ead.png
 hero_image: ead.png
 ---
 
-### *The Currency of Regeneration*
+$EAD is a proposed way to recognise the people who build Eadwyn. You would receive it for work you have done, once that work is reviewed and accepted.
 
----
+**It is not an investment.** It pays no interest, yield or share of profit, and nobody should acquire it expecting to make money.
 
-**EAD** (Eadwyn Autonomous Domain), the living currency born from the *World of Eadwyn* — a universe where nature and technology grow together.  
-Here, every token breathes. Every trade regenerates. Every holder becomes a **Catalyst**, shaping the next evolution of civilization.
+This page is a proposal. Nothing is being offered, and contributing does not create a claim to tokens today.
 
-EAD isn’t just a coin — it’s a **movement** of creators, architects, and innovators turning digital energy into a force for renewal.
+## Where the idea comes from
 
----
+In the novel, *The World of Eadwyn*, [time and effort replace money](/archives/localized-economy). Tending a garden or repairing a building earns a person food, shelter and connection. $EAD borrows that idea for a real project: what counts is what you give, whatever you own.
 
-## EAD as an Eco Coin
+## What would earn it
 
-EAD (Eadwyn Autonomous Domain) is a pioneering eco coin focused on environmental regeneration. Unlike energy-intensive proof-of-work cryptocurrencies, EAD uses Solana's efficient proof-of-stake to minimize carbon footprints. It offsets emissions via partnerships in reforestation, biodiversity protection, renewable energy, and real-world sustainability through Catalyst Pods. Holders earn rewards from staking, trading, and green contributions, with transaction fees supporting eco-projects, grants, and NGOs. EAD bridges blockchain with global regeneration goals, attracting eco-conscious investors and building a "green crypto" ecosystem that aligns finance with planetary health—turning every trade into renewal in the World of Eadwyn.
-
----
-
-## The Vision  
-### *Grow. Regenerate. Evolve.*
-
-EAD represents the **flow of balance** between creation and consumption.  
-Its mission: to build a regenerative economy inspired by Eadwyn’s decentralized world — where time, effort, and contribution fuel prosperity.
-
-> “In Eadwyn, wealth is measured not by what you own, but by what you grow.”
-
----
-
-## The Ecosystem
-
-### **Catalysts — The Collectible Avatars**
-Own and evolve your **Catalyst**, a sci-fi character born from the living fabric of Eadwyn.
-
-- Upgrade traits by staking EAD  
-- Fuse with bio-technologies like *Solar Moss* or *Mycelium Circuits*  
-- Unlock hidden lore as your Catalyst evolves  
-
-Each Catalyst is a **living NFT**, adapting to your actions and connection to the ecosystem.
-
----
-
-### **Tech Seeds & BioMaterials**
-Collect **Tech Seeds**, **BioMaterials**, and **Energy Nodes** — digital artifacts representing regenerative materials and technologies from the Eadwyn world.  
-
-- Combine them to create inventions  
-- Craft digital habitats  
-- Expand the Eadwyn metaverse  
-
-Every discovery contributes to the shared world of regeneration.
-
----
-
-### **Regenerative Staking**
-Stake your EAD to restore harmony.  
-
-The **World Balance Meter** tracks the health of the ecosystem.  
-When balance is sustained, rewards grow.  
-When imbalance rises, the network self-corrects — burning, redistributing, or regenerating tokens.  
-
-**Every transaction regenerates the world.**
-
----
-
-### **Council of Resonance – DAO Governance**
-Holders of EAD form the **Council of Resonance**, guiding the evolution of the Eadwyn universe.
-
-The Council votes on:
-- Which species, materials, and technologies emerge  
-- Which districts expand or transform  
-- Which lore chapters unlock next  
-
-This DAO turns world-building into governance — and governance into art.
-
----
-
-## Tokenomics
-
-| Element | Description |
+| Contribution | Counts when |
 |----------|-------------|
-| **Ticker** | EAD |
-| **Total Supply** | 1,000,000,000 EAD |
-| **Burn Mechanic** | 2% per transaction to regenerate supply |
-| **Staking Rewards** | 10–20% APY, based on ecosystem health |
-| **Governance Allocation** | 20% reserved for Council of Resonance |
-| **Partnership Fund** | 25% for eco-projects, creative grants, and Catalyst Pods |
-| **Community Pool** | 15% distributed to early explorers and lore contributors |
+| **Code** | A pull request is reviewed and merged |
+| **Research** | A question, review or experiment is accepted for the library |
+| **Data** | A dataset or set of annotations is accepted, with its consent and provenance recorded |
+| **Review** | A review is completed, with its reasons written down, whatever the verdict |
+| **Writing** | An essay, a translation or a piece of the novel's world is published |
 
----
+Negative results and careful rejections would count as much as successes. The amount would not depend on what a contribution concludes.
 
-## Catalyst Pods  
-### *From Fiction to Function.*
+## What it would do
 
-Inspired by *Eadwyn World*, **Catalyst Pods** are modular hubs — physical or digital — where innovation meets regeneration.  
-They act as **eco-labs**, data centers, and creative incubators connecting the EAD token economy to real-world sustainability projects.
+- **Keep a record.** It shows who did what, next to the credit each contributor already receives by name.
+- **Give a voice in the world of the novel.** The Council of Resonance would bring contributors together to help choose which places, species and stories come next.
 
-Each Pod gathers data, fosters innovation, and fuels the regenerative network.  
-Own a Pod NFT to sponsor innovation or open one in your city.
+## What it would never do
 
----
+- **Be sold by Eadwyn.** There is no sale, presale or early price.
+- **Pay a return.** There are no staking rewards, burns or trading incentives.
+- **Decide scientific questions.** Holding more $EAD would not make a claim truer or a review count for more. [Reviewers decide on the evidence](/contribute#governance).
+- **Lock anything away.** Reading, using and contributing to Eadwyn stay open to people who hold none.
 
-## Roadmap
+## What is still open
 
-### **Phase I – Genesis Launch**
-- Release of EAD Token  
-- Mint of 1,111 Genesis Catalysts  
-- DAO and community setup  
+- How much each kind of contribution earns, and who decides.
+- Whether it can be passed from one person to another.
+- Where the record is kept, and whether it needs a blockchain at all.
+- How to correct a mistake or withdraw an award.
+- What the law requires where contributors live.
 
-### **Phase II – Regenerative Growth**
-- Catalyst Pods activation  
-- BioMaterial NFT crafting  
-- EAD staking and Balance Meter live  
+## An earlier version of this page
 
-### **Phase III – Expansion Era**
-- Eadwyn Metaverse alpha  
-- Governance-based lore expansions  
-- Partnerships with eco and ReFi networks  
+It described staking rewards, a token burn, collectible NFTs and a launch date. Those plans have been dropped, and nothing in them should be relied on.
 
-### **Phase IV – The Pulse Network**
-- Real-world Catalyst Pods in major cities  
-- Integration with regenerative data projects  
-- Full convergence of story, art, and economy  
+## Take part
 
----
-
-## Join the Regeneration
-
-**Twitter / X:** [@EadwynWorld](https://twitter.com/eadwynworld)  
-**Token Launch:** Q1 2026  
-**Chain:** Solana – ultra-efficient, eco-friendly, and built for speed
-
-> “EAD is not about speculation — it’s about regeneration.”
-
----
-
-## Design Aesthetic
-
-- **Theme:** Bio-digital symbiosis — a night forest lit from within  
-- **Palette:** Deep forest ink, bone, glowing teal (AI) and warm amber (BI)  
-- **Typography:** Spectral for statements, Manrope for everything that works  
-- **Motion:** Slow and breathing — nodes pulse on a 4-second heartbeat, spores drift  
-- **Hero Visual:** A seed pulsing with light, morphing into a living city  
-- **Call to Action:** *Plant Your Catalyst* | *Join the Council*
-
----
-
-### The Future Is Growing  
-Be part of a world where technology breathes, architecture lives, and currency regenerates.  
-Welcome to **EAD — The Eadwyn Coin.**
+You do not need $EAD to begin. [See the open work](/contribute), or [tell us what you think of this proposal](/contact).
