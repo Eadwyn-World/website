@@ -3,9 +3,6 @@ disqus:
   comments: false
   disqus_shortname: 'millennial-3'
 
-# If you are not using Google Analytics, please change 'google-ID' to an empty string
-google-ID: 'UA-112060364-2'
-
 # World rail: the vertical index on the left edge of the pages about the novel's world
 rail:
 - {name: 'Map',                 url: 'map'}
