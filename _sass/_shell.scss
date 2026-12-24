@@ -99,6 +99,7 @@
 .ef-brand { font-family: Spectral, Georgia, serif; font-weight: 500; font-size: 30px; letter-spacing: .28em; }
 .ef-cols { flex: 3 1 300px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 36px 28px; }
 .ef-legal { margin-top: 56px !important; padding-top: 24px; border-top: 1px solid #2b3a34; font-size: 14px; color: #a7a495; }
+.ef-legal a { display: inline-block; margin-left: 12px; padding: 12px 0; color: inherit; text-decoration: underline; text-underline-offset: 4px; }
 
 /* Provenance: every entry says what it is */
 .tag { display: inline-block; justify-self: start; align-self: flex-start; padding: 3px 9px; font: 600 13px/1.6 Manrope, system-ui, sans-serif; white-space: nowrap; }

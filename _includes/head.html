@@ -10,7 +10,6 @@
   {% if page.style %}<link rel="stylesheet" href="{{ site.github.url }}/assets/css/pages/{{ page.style }}.css">{% endif %}
   {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
   {% feed_meta %}
-  {% include google-analytics.html %}
   {% if page.noindex or page.published_on %}
   {%- comment -%} jekyll-seo-tag would stamp an undated article with the build date, as if it were published. {%- endcomment -%}
   <title>{{ page.title }} | {{ site.title }}</title>

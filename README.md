@@ -14,6 +14,7 @@ The site at [eadwyn.com](https://eadwyn.com), built with Jekyll on GitHub Pages.
 | Community: who needs whom, people, discussions, events | `_data/community_needs.yml`, `_data/members.yml`, `_data/discussions.yml`, `_data/events.yml` |
 | Contributor note choices | `_data/profile_options.yml` |
 | Home page domains | `_data/domains.yml` |
+| Privacy notice (update it before adding any script, embed or form) | `pages/privacy.md` |
 | Themes and chapter notes of the novel | `_data/themes.yml`, `_data/chapters.yml`, `_posts/` |
 
 Each file starts with a comment on how to add an entry. Pages with `layout: ecosystem` load `assets/css/pages/<style>.css` and `assets/js/pages/<script>.js`; what they share is in `_sass/ecosystem/_base.scss`. Mark real, sample and fictional content with `_includes/tag.html`.
@@ -34,7 +35,6 @@ If you like my work then please consider supporting me with [Ko-fi](https://ko-f
 
 * Support for Jekyll's built-in Sass/SCSS preprocessor and data files for making customizing easier.
 
-* [Google Analytics](https://www.google.com/analytics/) support.
 
 * Commenting support powered by [Disqus](https://disqus.com/).
 
@@ -62,9 +62,8 @@ If you like my work then please consider supporting me with [Ko-fi](https://ko-f
 4. [Features](#features)
    1. [Design Considerations](#design-considerations)
    2. [Disqus](#disqus)
-   3. [Google Analytics](#google-analytics)
-   4. [RSS Feeds](#rss-feeds)
-   5. [Social Media Icons](#social-media-icons)
+   3. [RSS Feeds](#rss-feeds)
+   4. [Social Media Icons](#social-media-icons)
    6. [MathJax](#mathjax)
    7. [Syntax Highlighting](#syntax-highlighting)
    8. [Markdown](#markdown)
@@ -195,10 +194,6 @@ Millennial was designed to be a minimalist theme in order for the focus to remai
 ### Disqus
 
 Millennial supports comments at the end of posts through [Disqus](https://disqus.com/). In order to activate Disqus commenting, set `disqus.comments` to true in the `_data/settings.yml` file. If you do not have a Disqus account already, you will have to set one up, and create a profile for your website. You will be given a `disqus_shortname` that will be used to generate the appropriate comments sections for your site. More information on [how to set up Disqus](http://www.perfectlyrandom.org/2014/06/29/adding-disqus-to-your-jekyll-powered-github-pages/).
-
-### Google Analytics
-
-It is possible to track your site statistics through [Google Analytics](https://www.google.com/analytics/). Similar to Disqus, you will have to create an account for Google Analytics, and enter the correct Google ID for your site under `google-ID` in the `settings.yml` file. More information on [how to set up Google Analytics](https://michaelsoolee.com/google-analytics-jekyll/). Note: If you are not using Google Analytics, please change `google-ID` to an empty string.
 
 ### RSS Feeds
 
